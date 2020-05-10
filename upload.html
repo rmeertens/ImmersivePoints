@@ -1,0 +1,248 @@
+<html>
+
+<head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-161822888-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'UA-161822888-1');
+
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <title>Upload immersive pointcloud</title>
+
+    <style>
+        body {
+            padding-bottom: 2rem;
+        }
+
+        h3 {
+            margin-top: 2rem;
+        }
+
+        .row {
+            margin-bottom: 0rem;
+        }
+
+        .row .row {
+            margin-top: 0rem;
+            margin-bottom: 0;
+        }
+
+        [class*="col-"] {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            background-color: rgba(86, 61, 124, .15);
+            border: 1px solid rgba(86, 61, 124, .2);
+        }
+
+        hr {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .col-sm-16 {
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <a class="navbar-brand" href="/index.html">😎ImmersivePoints.com</a>
+
+
+            <div class="navbar-nav">
+                <a class="nav-item nav-link" href="/index.html">Home</a>
+                <a class="nav-item nav-link active" href="/upload.html">Upload <span class="sr-only">(current)</span></a>
+                <a class="nav-item nav-link" href="/pricing.html">Pricing</a>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container">
+
+        <div id="app">
+            <br>
+            <h1>Upload your own!</h1>
+            <div id="explain">
+                Want to see your own pointcloud in virtual reality? Upload your binary file here! <br>
+
+                All binary files are expected to be in float32. <br>
+
+
+                The binary file is expected to be in float32, and consist of XYZH values, or XYZRGB values <br>
+
+                X, Y, and Z are floating point numbers in any range, but it's wise to position them around the point of origin of the virtual reality environment. <br>
+                The H-value signifies the hue of that point, which should be between 0.0 and 1.0 according to <a href=https://threejs.org/docs/#api/en/math/Color.setHSL>this specification</a>. Note that saturation and lightness are currently always set to 1.0. This means your file exists of the following columns: <br>
+                    <div class="row">
+                        <div class="col-sm-16">X (forwards) float32</div>
+                        <div class="col-sm-16">Y (upwards) float32</div>
+                        <div class="col-sm-16">Z (left) float32</div>
+                        <div class="col-sm-16">Hue (between 0 and 1) float32</div>
+                    </div>
+
+
+                    For the colour version:
+
+                    <div class="row">
+                        <div class="col-sm-16">X (forwards) float32</div>
+                        <div class="col-sm-16">Y (upwards) float32</div>
+                        <div class="col-sm-16">Z (left) float32</div>
+                        <div class="col-sm-16">Red (between 0 and 1) float32</div>
+                        <div class="col-sm-16">Green (between 0 and 1) float32</div>
+                        <div class="col-sm-16">Blue (between 0 and 1) float32</div>
+                    </div>
+
+                    <h3> Get inspired by these examples</h3>
+                    Want to see some examples on how to export pointclouds? Take a look at:
+
+                    <ul>
+                        <li><a href="https://github.com/rmeertens/ImmersivePoints/blob/master/export_subsample.ipynb">Subsample a big numpy file for display in virtual reality </a></li>
+                        <li> <a href="https://github.com/rmeertens/ImmersivePoints/blob/master/export_csv.ipynb">Export a CSV file.</a></li>
+                        <li><a href="https://github.com/rmeertens/ImmersivePoints/blob/master/export_ply.ipynb">Export a PLY file</a>,</li>
+                        <li><a href="https://github.com/rmeertens/ImmersivePoints/blob/master/export_AEV_data.ipynb"> Export data from a self-driving car</a></li>
+                    </ul>
+            </div>
+
+
+            <div>
+                <h2>🛠 Now upload yourself</h2>
+                <h3>🔧 Step 1: Select your cloud type:</h3>
+                <input type="radio" id="xyzi" value="xyzi" v-model="picked">
+                <label for="xyzi">xyzi</label>
+                <br>
+                <input type="radio" id="xyzrgb" value="xyzrgb" v-model="picked">
+
+                <label for="xyzrgb">xyzrgb</label>
+            </div>
+
+            <h3>🔨 Step 2: Select your file:</h3>
+            <div v-if="!image">
+                <input type="file" @change="onFileChange">
+            </div>
+            <div v-else>
+                <!--img :src="image" /-->
+                <button v-if="!uploadURL" @click="removeImage">🚨 Remove pointcloud</button>
+                <button v-if="!uploadURL" @click="uploadImage">🔩 Step 3: Upload pointcloud</button>
+            </div>
+            <h3 v-if="uploadURL">🥳 Success! Point cloud uploaded to the server.</h3>
+            <h3 v-if="errorMessage">{{errorMessage}}</h3>
+            <h3 v-if="readyToUploadMessage">{{readyToUploadMessage}}</h3>
+            <h3 v-if="resultURL">🦾 Ready to visualize in a few seconds at this address: <a href={{resultURL}}>{{resultURL}}</a></h3>
+        </div>
+    </main>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+    <script>
+        const MAX_IMAGE_SIZE = 310000000
+        const API_ENDPOINT = 'https://w7kziwky2h.execute-api.us-east-1.amazonaws.com/default/uploadFilesToS3Python'
+
+        function formatBytes(a, b) {
+            if (0 == a) return "0 Bytes";
+            var c = 1024,
+                d = b || 2,
+                e = ["Bytes", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"],
+                f = Math.floor(Math.log(a) / Math.log(c));
+            return parseFloat((a / Math.pow(c, f)).toFixed(d)) + " " + e[f]
+        }
+
+        new Vue({
+            el: "#app",
+            data: {
+                image: '',
+                uploadURL: '',
+                errorMessage: '',
+                readyToUploadMessage: '',
+                resultURL: '',
+                picked: 'xyzi'
+            },
+            methods: {
+                onFileChange(e) {
+                    let files = e.target.files || e.dataTransfer.files
+                    if (!files.length) return
+                    this.createImage(files[0])
+                },
+                createImage(file) {
+                    // var image = new Image()
+                    let reader = new FileReader()
+                    reader.onload = (e) => {
+                        if (file.size > MAX_IMAGE_SIZE) {
+                            return alert('Pointcloud is loo large - ' + formatBytes(MAX_IMAGE_SIZE) + ' maximum')
+                        }
+
+                        console.log(file);
+                        console.log(formatBytes(file.size, 2));
+                        this.readyToUploadMessage = '🦾 Ready to upload ' + file.name + ' of ' + formatBytes(file.size, 2) + " to a publicly available data storage for visualization in virtual reality";
+                        this.image = e.target.result
+                    }
+                    reader.readAsDataURL(file)
+                },
+                removeImage: function(e) {
+                    console.log('Remove clicked')
+                    this.image = ''
+                    this.uploadURL = ''
+                    this.errorMessage = ''
+                    this.readyToUploadMessage = ''
+                    this.resultURL = ''
+                },
+                uploadImage: async function(e) {
+                    console.log('Upload clicked')
+                    var x = this.picked;
+                    console.log(x);
+                    // Get the presigned URL
+
+                    const response = await axios({
+                        method: 'GET',
+                        url: API_ENDPOINT + "?mode=" + x,
+
+                    })
+                    console.log(response)
+
+                    this.readyToUploadMessage = ''
+                    this.resultURL = "https://immersivepoints.com/oculus.html?name=" + response.data.name;
+
+                    console.log('Uploading: ', this.image)
+                    let binary = atob(this.image.split(',')[1])
+                    let array = []
+                    for (var i = 0; i < binary.length; i++) {
+                        array.push(binary.charCodeAt(i))
+                    }
+                    let blobData = new Blob([new Uint8Array(array)], {
+                        //                        type: 'image/jpeg'
+                        type: ''
+                    })
+                    console.log('Uploading to: ', response.data.uploadURL)
+                    const result = await fetch(response.data.uploadURL, {
+                        method: 'PUT',
+                        body: blobData
+                    })
+                    console.log('Result: ', result)
+                    if (result.ok) {
+                        // Final URL for the user doesn't need the query string params
+                        this.uploadURL = response.data.uploadURL.split('?')[0];
+                    } else {
+                        this.errorMessage = "Error occured" + result.statusText;
+                    }
+                }
+            }
+        })
+
+    </script>
+
+</body>
+
+</html>
