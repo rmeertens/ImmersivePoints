@@ -338,14 +338,10 @@ var movingSpeed = 0.0;
 
 var cursor = new THREE.Vector3();
 
-var nodes = new Array();
-        
 var realcont1;
 var realcont1connected = false;
 var realcont2;
 var realcont2connected = false;
-        
-var colorBuffer;
         
 var user = new THREE.Group();     
 
@@ -378,6 +374,7 @@ function setAxes(name){
     }
     axes = key;
     world.quaternion.setFromRotationMatrix(AXES[axes].matrix);
+    requestRender();
 }
 setAxes(getQueryVariable('axes', 'flu'));
 
@@ -454,6 +451,7 @@ function setPointSizeFactor(factor){
     if(value){
         value.textContent = Math.round(pointSizeFactor * 100) + '%';
     }
+    requestRender();
     showControllerMessage('Point size ' + Math.round(pointSizeFactor * 100) + '%');
 }
 
@@ -502,6 +500,30 @@ function createPointSizeControls(){
             setPointSizeFactor(1);
         }
     });
+}
+
+// Rendering on demand. Outside VR the scene is only drawn again after something changed (the
+// camera moved, data arrived, a sequence stepped, the window resized), so a still view of a
+// large cloud costs no GPU time. Anything that changes what is on screen calls requestRender().
+var needsRender = true;
+function requestRender(){
+    needsRender = true;
+}
+
+// Adds a loaded object to the data frame and draws it.
+function addToWorld(object){
+    world.add(object);
+    requestRender();
+}
+
+// Builds a point cloud from { positions, colors } Float32Arrays, which the geometry uses
+// directly (no copies).
+function buildPoints(cloud, pointSize){
+    var geometry = new THREE.BufferGeometry();
+    geometry.setAttribute( 'position', new THREE.BufferAttribute( cloud.positions, 3 ) );
+    geometry.setAttribute( 'color', new THREE.BufferAttribute( cloud.colors, 3 ) );
+    geometry.computeBoundingSphere();
+    return new THREE.Points( geometry, pointsMaterial(pointSize) );
 }
 
 // Sequence playback (see js/sequence.js)
@@ -584,7 +606,7 @@ else if(base64_str){
     }
     else{
         var tempPoints = getPointsFromBase64String(base64_str, "XYZI");
-        world.add(tempPoints);
+        addToWorld(tempPoints);
         hideLoadingOverlay();
     }
 }
@@ -632,7 +654,7 @@ function loadSceneConfig(decodedData){
                 }
                 else{
                     var tempPoints = getPointsFromBase64String(pointToLoad["base64"], pointToLoad["type"], pointSize);
-                    world.add(tempPoints);
+                    addToWorld(tempPoints);
                     hideLoadingOverlay();
                 }
             }
@@ -707,8 +729,8 @@ Example JSON:
 */        
 
 /*
-For the points you can have either XYZI points, or XYZRGB points.
-This means you either have input as a float32 array with 4 columns, or 6 columns (encoding the RGB colours).
+Points are rows of big-endian float32 values: XYZ (3 columns, colored by height), XYZI (4 columns)
+or XYZRGB (6 columns, colors between 0 and 1).
 For the XYZI points the intensity part is encoded as Hue (between 0 and 1) as a float32
 
 Points can also be a Cloudini compressed point cloud (https://github.com/facontidavide/cloudini),
@@ -738,30 +760,25 @@ Opacity (between 0 and 1) float32
 */
 
         
+// Boxes of the same color and opacity share one material (most scenes use a color per class).
+var boxMaterials = {};
+function boxMaterial(red, green, blue, opacity){
+    var key = red + ',' + green + ',' + blue + ',' + opacity;
+    if(!boxMaterials[key]){
+        boxMaterials[key] = new THREE.MeshPhongMaterial({
+            color: new THREE.Color(red, green, blue),
+            opacity: opacity,
+            transparent: true,
+        });
+    }
+    return boxMaterials[key];
+}
+
 function get_bbox_vehicle(posx, posy, posz, sizex, sizey, sizez, rotationx, rotationy, rotationz, red, green, blue, opacity){
-    var geometry = new THREE.BoxGeometry( sizex, sizey, sizez);
-
-    var material = new THREE.MeshPhongMaterial({
-      color: new THREE.Color(red, green, blue),
-      opacity: opacity,
-      transparent: true,
-    });
-
-    // parent
-    var parent = new THREE.Object3D();
-    parent.rotation.x = rotationx;
-    parent.rotation.y = rotationy;
-    parent.rotation.z = rotationz;
-
-    parent.position.x = posx;
-    parent.position.y = posy;
-    parent.position.z = posz;
-
-    // mesh
-    var mesh1 = new THREE.Mesh( geometry, material );
-    
-    parent.add( mesh1 );
-    return parent;
+    var mesh = new THREE.Mesh( new THREE.BoxGeometry( sizex, sizey, sizez ), boxMaterial(red, green, blue, opacity) );
+    mesh.rotation.set(rotationx, rotationy, rotationz);
+    mesh.position.set(posx, posy, posz);
+    return mesh;
 }
         
 
@@ -790,7 +807,7 @@ function loadObject(object){
 
             gltf.scene.quaternion.setFromRotationMatrix(AXES[axes].model);
             holder.add( gltf.scene );
-            world.add( holder );
+            addToWorld( holder );
         }, function ( error ) {
             console.error( 'Could not read the model ' + url + ':', error );
         } );
@@ -811,29 +828,27 @@ function buildBoxes(floats){
     var points_per_row = 13;
     var group = new THREE.Group();
     for(var row=0; row + points_per_row <= floats.length; row=row+points_per_row) {
-        var b = floats.subarray(row, row + points_per_row);
-        group.add(get_bbox_vehicle(b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], b[10], b[11], b[12]));
+        group.add(get_bbox_vehicle(
+            floats[row], floats[row+1], floats[row+2], floats[row+3], floats[row+4], floats[row+5], floats[row+6],
+            floats[row+7], floats[row+8], floats[row+9], floats[row+10], floats[row+11], floats[row+12]));
     }
     return group;
 }
 
-// Builds line segments from float32 rows of X1, Y1, Z1, X2, Y2, Z2.
+// Builds line segments from float32 rows of X1, Y1, Z1, X2, Y2, Z2. The rows are already
+// the vertex list (two XYZ vertices per segment), so the geometry uses them as they are.
+var lineMaterial = new THREE.LineBasicMaterial( { color: 0xffffff } );
 function buildLines(floats){
-    var vertices = [];
-    for(var row=0; row + 6 <= floats.length; row=row+6) {
-        vertices.push(new THREE.Vector3(floats[row], floats[row+1], floats[row+2]));
-        vertices.push(new THREE.Vector3(floats[row+3], floats[row+4], floats[row+5]));
-    }
-    var geometry = new THREE.BufferGeometry().setFromPoints(vertices);
-    var material = new THREE.LineBasicMaterial( { color: 0xffffff } );
-    return new THREE.LineSegments( geometry, material );
+    var geometry = new THREE.BufferGeometry();
+    geometry.setAttribute( 'position', new THREE.BufferAttribute( floats.subarray(0, floats.length - floats.length % 6), 3 ) );
+    return new THREE.LineSegments( geometry, lineMaterial );
 }
 
 function startLoadingBoxes(url, version){
     download(url, { version: version }).then(function(result){
         var boxes = buildBoxes(readImmersiveFloats(result.buffer));
         console.log("Loaded num bboxes " + boxes.children.length + (result.fromCache ? " (from cache)" : ""));
-        world.add(boxes);
+        addToWorld(boxes);
     }).catch(function(error){
         console.error('Could not load boxes from ' + url + ':', error);
     });
@@ -843,7 +858,7 @@ function startLoadingLines(url, version){
     download(url, { version: version }).then(function(result){
         var line = buildLines(readImmersiveFloats(result.buffer));
         console.log("Loaded num line segments " + line.geometry.attributes.position.count / 2 + (result.fromCache ? " (from cache)" : ""));
-        world.add( line );
+        addToWorld( line );
     }).catch(function(error){
         console.error('Could not load lines from ' + url + ':', error);
     });
@@ -921,99 +936,24 @@ function _base64ToArrayBuffer(base64) {
     return bytes.buffer;
 }
 
-// Given a so-called dataviwe object (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView)
-// and the length of the array this function will return a new filled array from the dataview
-// given that the dataview contains float32 values. 
-function dataViewToFloat32Array(dataview, lengthArray){
-     var ints = new Float32Array(lengthArray);
-     for (var i = 0; i < ints.length; i++) {
-         ints[i] = dataview.getFloat32(i * 4);
-     }
-    return ints;
-}
-    
-        
-function fillNodes(nodes, ints, pointsPerRow){
-    for(var row=0; row < ints.length; row=row+pointsPerRow) {
-        nodes[row/pointsPerRow] = new Array();
-        for(var p=0; p < pointsPerRow; p++){ //xyz...
-            nodes[row/pointsPerRow][p] = ints[row+p] 
-        }
-    }
-}
-        
-function getPointsFromBase64String(buffer, pointType, pointSize){
+function getPointsFromBase64String(base64, pointType, pointSize){
     try {
         updateLoadingProgress(50, 'Decoding base64 data...');
 
-        // Validate input
-        if (!buffer || buffer.length === 0) {
+        if (!base64 || base64.length === 0) {
             throw new Error('Empty base64 data provided');
         }
-
-        buffer = _base64ToArrayBuffer(buffer);
-
-        // Validate decoded buffer
-        if (!buffer || buffer.byteLength === 0) {
+        var buffer = _base64ToArrayBuffer(base64);
+        if (buffer.byteLength === 0) {
             throw new Error('Invalid base64 encoding - decoded to 0 bytes');
         }
 
         updateLoadingProgress(70, 'Processing point cloud...');
-
-        var dataview = new DataView(buffer);
-
-        // Validate point type
-        const points_per_row = get_points_per_row(pointType);
-        if (!points_per_row) {
-            throw new Error(`Unknown point type: ${pointType}. Expected XYZ, XYZI, or XYZRGB`);
-        }
-
-        // Check if data size is valid
-        const expectedBytesPerPoint = points_per_row * 4; // 4 bytes per float32
-        if (buffer.byteLength < expectedBytesPerPoint) {
-            throw new Error(`Data too small: ${buffer.byteLength} bytes (need at least ${expectedBytesPerPoint} bytes for one ${pointType} point)`);
-        }
-
-        if ((buffer.byteLength / 4) % points_per_row !== 0) {
-            throw new Error(`Invalid data format: ${buffer.byteLength} bytes cannot be evenly divided into ${pointType} points (${points_per_row} floats per point)`);
-        }
-
-        // Note: divide by 4 because of float32 has 4 bytes
-        var ints = dataViewToFloat32Array(dataview, buffer.byteLength / 4)
-
-        if (!ints || ints.length === 0) {
-            throw new Error('Failed to parse float32 data from buffer');
-        }
-
-        var tempNodes = new Array();
-        fillNodes(tempNodes, ints, points_per_row);
-
-        if (tempNodes.length === 0) {
-            throw new Error('No valid points extracted from data');
-        }
-
-        console.log("Loaded num points " + tempNodes.length)
+        var cloud = floatsToPointArrays(readImmersiveFloats(buffer), pointType, AXES[axes].upIndex);
+        console.log("Loaded num points " + cloud.count)
 
         updateLoadingProgress(85, 'Building 3D geometry...');
-
-        var temp = getPositionsAndColors(tempNodes, pointType);
-
-        if (!temp.positions || temp.positions.length === 0) {
-            throw new Error('Failed to extract point positions');
-        }
-
-        if (!temp.colors || temp.colors.length === 0) {
-            throw new Error('Failed to extract point colors');
-        }
-
-        var geometry = new THREE.BufferGeometry();
-        geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( temp.positions, 3 ) );
-        colorBuffer = new THREE.Float32BufferAttribute( temp.colors, 3 );
-
-        geometry.setAttribute( 'color', colorBuffer );
-        geometry.computeBoundingSphere();
-
-        var tempPoints = new THREE.Points( geometry, pointsMaterial(pointSize) );
+        var tempPoints = buildPoints(cloud, pointSize);
 
         updateLoadingProgress(100, 'Ready!');
 
@@ -1063,14 +1003,8 @@ function addCloudiniPoints(buffer, sourceLabel, pointSize){
         console.log("Loaded num points " + cloud.count + " from Cloudini v" + decoded.info.version +
             " (" + decoded.info.compression_opt + "), colored by " + cloud.colorSource);
 
-        var geometry = new THREE.BufferGeometry();
-        geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( cloud.positions, 3 ) );
-        colorBuffer = new THREE.Float32BufferAttribute( cloud.colors, 3 );
-        geometry.setAttribute( 'color', colorBuffer );
-        geometry.computeBoundingSphere();
-
-        points = new THREE.Points( geometry, pointsMaterial(pointSize) );
-        world.add( points );
+        points = buildPoints(cloud, pointSize);
+        addToWorld( points );
 
         setTimeout(() => {
             hideLoadingOverlay();
@@ -1083,48 +1017,6 @@ function addCloudiniPoints(buffer, sourceLabel, pointSize){
         );
     });
 }
-
-function get_points_per_row(pointType){
-    if(pointType == "XYZ"){
-        return 3;
-    }
-    else if(pointType == "XYZI"){
-        return 4;
-    }
-    else if(pointType == "XYZRGB"){
-        return 6;
-    }
-    else {
-        console.error('Unknown point type:', pointType);
-        return null; // Return null for unknown types
-    }
-}
-
-function getPositionsAndColors(nodes, pointType){
-    var positions = [];
-    var colors = [];
-    var color = new THREE.Color();
-
-    for ( var i = 0; i < nodes.length; i ++ ) {
-        // positions
-        var x = nodes[i][0];
-        var y = nodes[i][1];
-        var z = nodes[i][2];
-        positions.push( x, y, z );
-
-        if(pointType == "XYZI"){
-            color.setHSL(nodes[i][3], 1.0, 0.5);
-            colors.push( color.r, color.g, color.b );
-        }
-        else if(pointType == "XYZRGB"){
-            colors.push( nodes[i][3], nodes[i][4], nodes[i][5] );
-        }
-    }
-    return {
-        positions: positions,
-        colors: colors
-    };
-}        
 
 function updateLoadingProgress(percent, message) {
     const progressBar = document.getElementById('progress-bar');
@@ -1276,60 +1168,14 @@ function addPointsFromBuffer(buffer, url, pointType, pointSize)
             return;
         }
 
-        // Check minimum size (at least one point)
-        const minSize = get_points_per_row(pointType) * 4; // 4 bytes per float32
-        if (buffer.byteLength < minSize) {
-            throw new Error(`Data too small: ${buffer.byteLength} bytes (expected at least ${minSize} bytes for one ${pointType} point)`);
-        }
-
-        // Check if data size is valid for point type
-        const points_per_row = get_points_per_row(pointType);
-        if ((buffer.byteLength / 4) % points_per_row !== 0) {
-            throw new Error(`Invalid data format: ${buffer.byteLength} bytes cannot be evenly divided into ${pointType} points (${points_per_row} floats per point)`);
-        }
-
-        var dataview = new DataView(buffer);
-
-        // Note: divide by 4 because of float32 has 4 bytes
-        var ints = dataViewToFloat32Array(dataview, buffer.byteLength / 4)
-
-        // Validate parsed data
-        if (!ints || ints.length === 0) {
-            throw new Error('Failed to parse point cloud data');
-        }
-
-        fillNodes(nodes, ints, points_per_row);
-
-        if (nodes.length === 0) {
-            throw new Error('No valid points found in data');
-        }
-
-        console.log("Loaded num points " + nodes.length + " of point type " + pointType + " with ppr: " + points_per_row)
+        // Big-endian float32 rows go straight into typed arrays: no per-point objects.
+        var cloud = floatsToPointArrays(readImmersiveFloats(buffer), pointType, AXES[axes].upIndex);
+        console.log("Loaded num points " + cloud.count + " of point type " + pointType)
 
         updateLoadingProgress(100, 'Building 3D geometry...');
 
-        var particles = nodes.length;
-        var geometry = new THREE.BufferGeometry();
-
-        var temp = getPositionsAndColors(nodes, pointType);
-
-        // Validate positions and colors
-        if (!temp.positions || temp.positions.length === 0) {
-            throw new Error('Failed to extract point positions');
-        }
-
-        if (!temp.colors || temp.colors.length === 0) {
-            throw new Error('Failed to extract point colors');
-        }
-
-        geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( temp.positions, 3 ) );
-        colorBuffer = new THREE.Float32BufferAttribute( temp.colors, 3 );
-
-        geometry.setAttribute( 'color', colorBuffer );
-        geometry.computeBoundingSphere();
-
-        points = new THREE.Points( geometry, pointsMaterial(pointSize) );
-        world.add( points );
+        points = buildPoints(cloud, pointSize);
+        addToWorld( points );
 
         // Hide loading overlay after a short delay
         setTimeout(() => {
@@ -1370,11 +1216,7 @@ function loadPointsEntry(entry){
         }
         return floatsToPointArrays(readImmersiveFloats(buffer), type, AXES[axes].upIndex);
     }).then(function(cloud){
-        var geometry = new THREE.BufferGeometry();
-        geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( cloud.positions, 3 ) );
-        geometry.setAttribute( 'color', new THREE.Float32BufferAttribute( cloud.colors, 3 ) );
-        geometry.computeBoundingSphere();
-        return new THREE.Points( geometry, pointsMaterial(entry.pointSize) );
+        return buildPoints(cloud, entry.pointSize);
     });
 }
 
@@ -1500,6 +1342,7 @@ function sequenceStatusText(player){
 }
 
 function updateSequenceUI(player){
+    requestRender();
     var bar = document.getElementById('sequence-controls');
     if(!bar){
         return;
@@ -1682,7 +1525,9 @@ function init() {
     controls.autoRotate=autoRotate;
     controls.target.set( 0, 0, 0 );
     controls.keyPanSpeed = 28.0;
+    controls.addEventListener( 'change', requestRender );  // also fires while auto-rotating
     controls.update();
+    renderer.xr.addEventListener( 'sessionend', requestRender );
     
 
     // Add the virtual reality button to the site. 
@@ -1712,15 +1557,21 @@ function onWindowResize(){
     camera.updateProjectionMatrix();
 
     renderer.setSize( window.innerWidth, window.innerHeight );
+    requestRender();
 
 }        
     
+// Reused every frame, so the render loop allocates nothing.
+var forward = new THREE.Vector3();
+var right = new THREE.Vector3();
+
 function animate() {
     renderer.setAnimationLoop( function () {
         controls.update();
 
         var dt = clock.getDelta();
-        if (renderer.xr.isPresenting) {
+        var presenting = renderer.xr.isPresenting;
+        if (presenting) {
             if (realcont1connected) handleControllerButtons(realcont1, 'controller1', dt);
             if (realcont2connected) handleControllerButtons(realcont2, 'controller2', dt);
         }
@@ -1731,27 +1582,25 @@ function animate() {
         updatePointViewport();
 
         // Only process VR controller input when in an active XR session
-        if (renderer.xr.isPresenting) {
+        if (presenting) {
             // Get camera direction for movement
             let xrCamera = renderer.xr.getCamera(camera);
             if (xrCamera) {
                 let e = xrCamera.matrixWorld.elements;
                 
                 // Forward/backward direction (where camera is looking)
-                let forward = new THREE.Vector3(-e[8], -e[9], -e[10]).normalize();
+                forward.set(-e[8], -e[9], -e[10]).normalize();
                 // Right direction (perpendicular to forward)
-                let right = new THREE.Vector3(e[0], e[1], e[2]).normalize();
+                right.set(e[0], e[1], e[2]).normalize();
 
                 // Trigger movement (forward/backward based on which trigger)
                 if (movingSpeed != 0.0){
-                    let direction = forward.clone().multiplyScalar(movingSpeed * 0.05);
-                    user.position.add(direction);
+                    user.position.addScaledVector(forward, movingSpeed * 0.05);
                 }
                 
                 // Joystick movement from left controller
                 if (realcont1connected && realcont1.gamepad) {
-                    let gamepad = realcont1.gamepad;
-                    let axes = gamepad.axes;
+                    let axes = realcont1.gamepad.axes;
                     if (axes.length >= 4) {
                         // Left stick: axes[2] = left/right, axes[3] = forward/backward
                         let moveX = axes[2];  // left/right
@@ -1759,18 +1608,15 @@ function animate() {
                         
                         // Apply deadzone
                         if (Math.abs(moveX) > 0.1 || Math.abs(moveZ) > 0.1) {
-                            let movement = new THREE.Vector3();
-                            movement.add(right.clone().multiplyScalar(moveX * 0.03));
-                            movement.add(forward.clone().multiplyScalar(-moveZ * 0.03));
-                            user.position.add(movement);
+                            user.position.addScaledVector(right, moveX * 0.03);
+                            user.position.addScaledVector(forward, -moveZ * 0.03);
                         }
                     }
                 }
                 
                 // Right controller joystick rotates the view
                 if (realcont2connected && realcont2.gamepad) {
-                    let gamepad = realcont2.gamepad;
-                    let axes = gamepad.axes;
+                    let axes = realcont2.gamepad.axes;
                     if (axes.length >= 4) {
                         // Right stick: axes[2] = rotate left/right
                         let rotateY = axes[2];
@@ -1784,7 +1630,11 @@ function animate() {
             }
         }
         
-        renderer.render( scene, camera );
+        // In VR every frame is drawn (the head moves); on a screen only when something changed.
+        if (presenting || needsRender) {
+            needsRender = false;
+            renderer.render( scene, camera );
+        }
     } );
 }
 

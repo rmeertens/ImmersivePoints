@@ -184,14 +184,25 @@ function findField(info, ...names) {
     return null;
 }
 
+// One channel of hueToRGB: k is the hue in twelfths (0..12), shifted per channel.
+function hueChannel(k) {
+    let t = k - 3 < 9 - k ? k - 3 : 9 - k;
+    if (t > 1) t = 1;
+    else if (t < -1) t = -1;
+    return 0.5 - 0.5 * t;
+}
+
 // HSL -> RGB with saturation 1 and lightness 0.5 (matches THREE.Color.setHSL(h, 1, 0.5)).
+// Called once per point, so it avoids closures, and the modulo for hues already in 0..1.
 export function hueToRGB(h, out, i) {
-    h = ((h % 1) + 1) % 1;
-    const k = (n) => (n + h * 12) % 12;
-    const f = (n) => 0.5 - 0.5 * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
-    out[i] = f(0);
-    out[i + 1] = f(8);
-    out[i + 2] = f(4);
+    if (!(h >= 0 && h < 1)) h = ((h % 1) + 1) % 1;
+    const r = h * 12;
+    let g = r + 8, b = r + 4; // green and blue are a third of a turn away
+    if (g >= 12) g -= 12;
+    if (b >= 12) b -= 12;
+    out[i] = hueChannel(r);
+    out[i + 1] = hueChannel(g);
+    out[i + 2] = hueChannel(b);
 }
 
 // Robust range (1st..99th percentile) of a scalar, sampled for speed.
