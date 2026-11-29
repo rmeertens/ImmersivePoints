@@ -2,7 +2,7 @@
 
 **Explore point clouds in 3D, including in VR and in Python**
 
-ImmersivePoints is a Python package and web application that lets you visualize 3D point clouds in VR and Jupyter notebooks. Whether you're working with LiDAR data, 3D scans, ML embeddings, or any spatial data, ImmersivePoints makes it easy to see your data in an immersive, natural way.
+ImmersivePoints is a web viewer, with Python helpers, that lets you visualize 3D point clouds in VR, in the browser and in Jupyter notebooks. Whether you're working with LiDAR data, 3D scans, ML embeddings, or any spatial data, ImmersivePoints makes it easy to see your data in an immersive, natural way.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.6+](https://img.shields.io/badge/python-3.6+-blue.svg)](https://www.python.org/downloads/)
@@ -13,7 +13,7 @@ ImmersivePoints is a Python package and web application that lets you visualize 
 
 - **🎮 VR Visualization**: View point clouds in virtual reality (Oculus Quest, PC VR headsets)
 - **📊 Jupyter Integration**: Render point clouds inline in notebooks with a single function call
-- **🎨 Flexible Formats**: Support for XYZ, XYZI (with hue coloring), and XYZRGB point clouds
+- **🎨 Flexible Formats**: Support for XYZ, XYZI (with hue coloring), and XYZRGB point clouds, plus 3D boxes, lines and glTF models
 - **🗜️ Cloudini Compression**: Load [Cloudini](https://github.com/facontidavide/cloudini) compressed `.cldn` files directly, and convert to and from Cloudini in the browser
 - **⚡ Fast**: Efficient binary format and Three.js renderer for smooth performance
 
@@ -43,6 +43,30 @@ ImmersivePoints is a Python package and web application that lets you visualize 
 
 [**→ View more examples on immersivepoints.meertens.dev**](https://immersivepoints.meertens.dev/)
 
+## Quick start
+
+There is nothing to install or upload: the viewer is driven entirely by its URL.
+
+**From Python** (needs only numpy), with the standalone helper [`examples/viewer_link.py`](examples/viewer_link.py):
+
+```python
+import numpy as np
+from viewer_link import fit_to_view, hue_from_values, viewer_link
+
+xyz = fit_to_view(my_xyz)                        # (N, 3): centered and scaled for a good first view
+hue = hue_from_values(my_values)                 # (N,): a value per point -> hue
+print(viewer_link(np.column_stack([xyz, hue])))  # a link with the points inside it
+```
+
+That embeds the points in the link, which works up to about 30k points. For more, write a file, host it anywhere that serves HTTPS with CORS allowed, and link to it:
+
+```python
+points.astype(">f4").tofile("scan.xyzi")         # big-endian float32, one row per point
+print(viewer_link(url="https://example.com/scan.xyzi"))
+```
+
+**From a file you already host**: open `https://immersivepoints.meertens.dev/oculus.html?url=<your file URL>`.
+
 ## Examples
 
 The [`examples/`](examples/) directory contains comprehensive tutorials:
@@ -59,6 +83,9 @@ The [`examples/`](examples/) directory contains comprehensive tutorials:
 - **[`Astyx dataset lidar and radar.ipynb`](examples/Astyx%20dataset%20lidar%20and%20radar.ipynb)** - Sensor fusion visualization
 - **[`Export PandaSet.ipynb`](examples/Export%20PandaSet.ipynb)** - PandaSet with semantic labels
 
+### 🧪 Projects with real datasets
+Molecular structures, star catalogs, city-scale LiDAR, ML embeddings and sports tracking: see [`examples/README.md`](examples/README.md).
+
 ---
 
 ## Supported Data Formats
@@ -67,11 +94,22 @@ ImmersivePoints supports three point cloud formats:
 
 | Format | Columns | Description |
 |--------|---------|-------------|
-| **XYZ** | 3 | `[x, y, z]` - Positions only (auto-colored) |
+| **XYZ** | 3 | `[x, y, z]` - Positions only (colored by height, blue low to red high) |
 | **XYZI** | 4 | `[x, y, z, hue]` - Positions + hue (0.0-1.0) |
 | **XYZRGB** | 6 | `[x, y, z, r, g, b]` - Positions + RGB (0.0-1.0) |
 
-All coordinates should be `float32` numpy arrays.
+A file is those rows written as **big-endian float32**, with no header: `points.astype(">f4").tofile("scan.xyzi")` in numpy. The viewer takes the format from the extension (`.xyzi`, `.cldn`, anything else is XYZRGB), from `&mode=`, or from `"type"` in a JSON config.
+
+### Boxes, lines and models
+
+A JSON config (see [Scene config](#scene-config)) can add these to a scene. Box and line files are big-endian float32 too:
+
+| File | Values per row | Row |
+|------|----------------|-----|
+| **Boxes** | 13 | center `x, y, z`, size `x, y, z` (length, width, height), rotation around `x, y, z` in radians, `r, g, b`, opacity (colors and opacity 0.0-1.0) |
+| **Lines** | 6 | segment start `x, y, z`, end `x, y, z` |
+
+Models are glTF or GLB files, placed with `position`, `rotation` and `scale`.
 
 ### Coordinate system
 
@@ -113,7 +151,7 @@ Explore pre-loaded datasets:
 
 ### Your own files
 
-Host the file anywhere that serves it over HTTPS with CORS allowed, then open `https://immersivepoints.meertens.dev/oculus.html?url=<your file URL>`. Presigned or other URLs with their own query string can be pasted unencoded, as long as `url=` comes last (or is followed only by `mode`, `showAxes` or `autoRotate`). Add `&mode=xyzi`, `xyzrgb` or `cloudini` when the file extension doesn't give the format.
+Host the file anywhere that serves it over HTTPS with CORS allowed, then open `https://immersivepoints.meertens.dev/oculus.html?url=<your file URL>`. Presigned or other URLs with their own query string can be pasted unencoded, as long as `url=` comes last (or is followed only by other viewer parameters, such as `mode`, `frames`, `pointSize` or `version`). Add `&mode=xyzi`, `xyzrgb` or `cloudini` when the file extension doesn't give the format.
 
 ### Sequences
 
@@ -122,6 +160,82 @@ Play a series of point clouds over time, such as a lidar recording. Export one f
 `https://immersivepoints.meertens.dev/oculus.html?url=https://example.com/scan_{i:04}.xyzi&frames=0-199&fps=10`
 
 For per-frame boxes and lines, a static map, or files that aren't numbered, use a JSON config with a `sequence` or `frames` entry, passed as `jsonb64=` or hosted and passed with `config=<url>`. See [Sequences](https://immersivepoints.meertens.dev/upload.html#sequences) for the format. Space and the arrow keys control playback on desktop; in VR, A/X plays and pauses and B/Y steps.
+
+## Reference
+
+### URL parameters
+
+Parameters go after `?`, or after `#` to keep the data out of server requests and logs (and free of server URL length limits).
+
+| Parameter | Meaning |
+|-----------|---------|
+| `url=<file URL>` | A hosted point cloud. With `{i}` in it, a sequence (needs `frames=`). |
+| `name=<file>` | Older form of `url=`; a bare file name refers to the example bucket. |
+| `mode=xyzi`, `xyzrgb` or `cloudini` | Format of the `url=` file when its extension doesn't give it. |
+| `jsonb64=<base64>` | A scene config (JSON, base64-encoded). |
+| `config=<URL>` | The same scene config, hosted as a JSON file. |
+| `base64=<base64>` | Inline XYZI points (or an inline Cloudini file). |
+| `frames=0-199`, `fps=10` | Frames of a `url=` sequence (a range, or a count such as `200`), and playback speed. |
+| `pointSize=0.02` | Point diameter in data units. |
+| `version=<text>` | Keep the files in the viewer's browser until the version changes. |
+| `axes=threejs` | Read the data as X right, Y up, Z toward the viewer (older files). |
+| `showAxes=true` | Draw the axes: X red, Y green, Z blue. |
+| `autoRotate=true` | Rotate the view on desktop. |
+
+### Scene config
+
+`jsonb64=` and `config=` take a JSON object. Every key is optional:
+
+```json
+{
+  "points":  [{"source": "url", "url": "https://example.com/scan.xyzi", "type": "XYZI", "pointSize": 0.03},
+              {"source": "base64", "base64": "<big-endian float32 rows>", "type": "XYZRGB"}],
+  "bboxes":  [{"source": "url", "url": "https://example.com/scan.bbox"}],
+  "lines":   [{"source": "url", "url": "https://example.com/scan.lines"}],
+  "objects": [{"source": "url", "url": "https://example.com/car.glb",
+               "position": [1, 2, 0], "rotation": [0, 0, 1.57], "scale": [1, 1, 1]}],
+  "pointSize": 0.02, "version": "3", "axes": "flu"
+}
+```
+
+`"type"` is `XYZ`, `XYZI`, `XYZRGB` or `CLOUDINI`. Outside a sequence, only the first `bboxes` and the first `lines` entry are loaded, and only from a URL. Sequences add `"sequence"` or `"frames"`, plus `"fps"`, `"loop"` and `"autoplay"`: see [Sequences](https://immersivepoints.meertens.dev/upload.html#sequences).
+
+### Controls
+
+| | Desktop | VR |
+|---|---------|----|
+| Look around | Drag to rotate, right-drag or arrow keys to pan, scroll to zoom | Move your head; one thumbstick turns |
+| Move | | The other thumbstick; one trigger flies forward, the other backward |
+| Point size | `+` / `-` / `0`, or the Point size buttons | Hold the right grip (bigger) or left grip (smaller) |
+| Sequences | Space plays and pauses, left and right arrows step | A/X plays and pauses, B/Y steps |
+
+### Performance
+
+- Standalone headsets stay smooth up to about 500k points; subsample beyond that ([`export_subsample.ipynb`](examples/export_subsample.ipynb), or `subsample()` in `viewer_link.py`).
+- Download time usually dominates: Cloudini files are several times smaller, and `version=` skips the download on later visits.
+- Points inside the link cost about 28 characters per XYZI point and 43 per XYZRGB point: host a file beyond about 30k points.
+- On a screen the viewer only redraws when the view or the data changes, so an open tab with a still view uses no GPU time.
+
+## Development
+
+The site is static and has no build step. Serve the repository root and open the viewer:
+
+```bash
+python3 -m http.server 8000       # then http://localhost:8000/oculus.html
+python3 examples/viewer_link.py   # smoke test of the Python helper: prints a demo link
+```
+
+Use `localhost` rather than a LAN address: versioned caching and WebXR need a secure context. three.js is loaded from a CDN; the `three.js` git submodule is not used by any page and does not need to be initialized.
+
+| Path | Contents |
+|------|----------|
+| [`oculus.html`](oculus.html) | The viewer: URL parsing, scene loading, rendering, desktop and VR controls |
+| [`js/sequence.js`](js/sequence.js) | Raw float rows to position and color arrays, and sequence playback |
+| [`js/cloudini.js`](js/cloudini.js) | Cloudini encoding and decoding (WebAssembly build in [`js/vendor/cloudini/`](js/vendor/cloudini/)) |
+| [`js/filecache.js`](js/filecache.js) | Downloads with progress, and the versioned cache |
+| [`upload.html`](upload.html) | "Your files": hosting, link building, Cloudini conversion, sequences, caching |
+| [`index.html`](index.html), [`examples.html`](examples.html), [`for-ai-agents.html`](for-ai-agents.html), [`llms.txt`](llms.txt) | Landing page, example gallery, and the guides for agents |
+| [`examples/`](examples/) | Notebooks and `viewer_link.py` |
 
 ## Documentation
 
