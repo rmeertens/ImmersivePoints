@@ -1,0 +1,1290 @@
+{
+ "title": "Simulated lidar drive",
+ "version": 1,
+ "pointSize": 0.05,
+ "fps": 10.0,
+ "loop": true,
+ "autoplay": true,
+ "frames": [
+  {
+   "label": "t = 0.0 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_000.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_000.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 0.1 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_001.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_001.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 0.2 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_002.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_002.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 0.3 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_003.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_003.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 0.4 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_004.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_004.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 0.5 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_005.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_005.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 0.6 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_006.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_006.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 0.7 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_007.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_007.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 0.8 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_008.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_008.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 0.9 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_009.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_009.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.0 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_010.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_010.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.1 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_011.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_011.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.2 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_012.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_012.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.3 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_013.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_013.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.4 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_014.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_014.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.5 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_015.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_015.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.6 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_016.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_016.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.7 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_017.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_017.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.8 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_018.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_018.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 1.9 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_019.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_019.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.0 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_020.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_020.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.1 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_021.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_021.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.2 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_022.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_022.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.3 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_023.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_023.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.4 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_024.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_024.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.5 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_025.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_025.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.6 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_026.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_026.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.7 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_027.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_027.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.8 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_028.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_028.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 2.9 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_029.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_029.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.0 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_030.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_030.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.1 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_031.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_031.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.2 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_032.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_032.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.3 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_033.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_033.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.4 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_034.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_034.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.5 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_035.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_035.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.6 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_036.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_036.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.7 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_037.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_037.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.8 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_038.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_038.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 3.9 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_039.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_039.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.0 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_040.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_040.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.1 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_041.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_041.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.2 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_042.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_042.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.3 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_043.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_043.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.4 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_044.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_044.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.5 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_045.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_045.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.6 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_046.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_046.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.7 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_047.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_047.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.8 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_048.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_048.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 4.9 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_049.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_049.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.0 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_050.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_050.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.1 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_051.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_051.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.2 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_052.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_052.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.3 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_053.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_053.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.4 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_054.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_054.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.5 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_055.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_055.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.6 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_056.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_056.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.7 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_057.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_057.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.8 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_058.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_058.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 5.9 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_059.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_059.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.0 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_060.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_060.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.1 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_061.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_061.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.2 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_062.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_062.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.3 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_063.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_063.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.4 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_064.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_064.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.5 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_065.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_065.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.6 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_066.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_066.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.7 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_067.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_067.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.8 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_068.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_068.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 6.9 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_069.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_069.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.0 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_070.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_070.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.1 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_071.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_071.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.2 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_072.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_072.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.3 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_073.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_073.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.4 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_074.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_074.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.5 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_075.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_075.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.6 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_076.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_076.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.7 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_077.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_077.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.8 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_078.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_078.bbox"
+    }
+   ]
+  },
+  {
+   "label": "t = 7.9 s",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/frame_079.cldn",
+     "type": "CLOUDINI"
+    }
+   ],
+   "bboxes": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/boxes_079.bbox"
+    }
+   ]
+  }
+ ]
+}
