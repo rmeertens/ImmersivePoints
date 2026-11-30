@@ -3,7 +3,7 @@
 //
 //   node examples/sequences/compress_frames.mjs <folder> [resolution in meters, default 0.005]
 
-import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, unlinkSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -40,6 +40,20 @@ for (const name of files) {
     unlinkSync(path);
     rawBytes += raw.length;
     packedBytes += packed.length;
+}
+// Point the folder's scene config at the compressed frames, e.g. after generate_sequences.py --raw.
+const scenePath = join(folder, 'scene.json');
+if (existsSync(scenePath)) {
+    const scene = JSON.parse(readFileSync(scenePath, 'utf8'));
+    for (const frame of scene.frames || []) {
+        for (const entry of frame.points || []) {
+            if (entry.url && entry.url.endsWith('.xyzrgb')) {
+                entry.url = entry.url.replace(/\.xyzrgb$/, '.cldn');
+                entry.type = 'CLOUDINI';
+            }
+        }
+    }
+    writeFileSync(scenePath, JSON.stringify(scene, null, 1) + '\n');
 }
 const mb = (n) => (n / 1e6).toFixed(1) + ' MB';
 console.log(`${basename(folder)}: compressed ${files.length} frames, ${mb(rawBytes)} -> ${mb(packedBytes)}`);
