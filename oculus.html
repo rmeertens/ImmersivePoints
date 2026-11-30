@@ -519,11 +519,22 @@ function addToWorld(object){
 // Builds a point cloud from { positions, colors } Float32Arrays, which the geometry uses
 // directly (no copies).
 function buildPoints(cloud, pointSize){
+    var colors = cloud.colors;
+    if (!(colors instanceof Uint8Array)) {
+        colors = new Uint8Array(cloud.colors.length);
+        for (var i = 0; i < colors.length; i++) colors[i] = Math.min(255, Math.max(0, cloud.colors[i] * 255 + 0.5));
+    }
     var geometry = new THREE.BufferGeometry();
-    geometry.setAttribute( 'position', new THREE.BufferAttribute( cloud.positions, 3 ) );
-    geometry.setAttribute( 'color', new THREE.BufferAttribute( cloud.colors, 3 ) );
+    geometry.setAttribute( 'position', new THREE.BufferAttribute( cloud.positions, 3 ).onUpload( releaseArray ) );
+    geometry.setAttribute( 'color', new THREE.BufferAttribute( colors, 3, true ).onUpload( releaseArray ) );
     geometry.computeBoundingSphere();
     return new THREE.Points( geometry, pointsMaterial(pointSize) );
+}
+
+// Once a cloud is on the GPU its arrays are not read again, so they can be freed: for a
+// large cloud that halves the memory the page needs.
+function releaseArray(){
+    this.array = null;
 }
 
 // Sequence playback (see js/sequence.js)
@@ -949,7 +960,7 @@ function getPointsFromBase64String(base64, pointType, pointSize){
         }
 
         updateLoadingProgress(70, 'Processing point cloud...');
-        var cloud = floatsToPointArrays(readImmersiveFloats(buffer), pointType, AXES[axes].upIndex);
+        var cloud = floatsToPointArrays(buffer, pointType, AXES[axes].upIndex);
         console.log("Loaded num points " + cloud.count)
 
         updateLoadingProgress(85, 'Building 3D geometry...');
@@ -1169,7 +1180,7 @@ function addPointsFromBuffer(buffer, url, pointType, pointSize)
         }
 
         // Big-endian float32 rows go straight into typed arrays: no per-point objects.
-        var cloud = floatsToPointArrays(readImmersiveFloats(buffer), pointType, AXES[axes].upIndex);
+        var cloud = floatsToPointArrays(buffer, pointType, AXES[axes].upIndex);
         console.log("Loaded num points " + cloud.count + " of point type " + pointType)
 
         updateLoadingProgress(100, 'Building 3D geometry...');
@@ -1214,7 +1225,7 @@ function loadPointsEntry(entry){
                 return cloudToPoints(decoded.info, decoded.data, { upIndex: AXES[axes].upIndex });
             });
         }
-        return floatsToPointArrays(readImmersiveFloats(buffer), type, AXES[axes].upIndex);
+        return floatsToPointArrays(buffer, type, AXES[axes].upIndex);
     }).then(function(cloud){
         return buildPoints(cloud, entry.pointSize);
     });
