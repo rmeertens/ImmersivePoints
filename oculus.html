@@ -1788,6 +1788,7 @@ function init() {
     var vrButton = VRButton.createButton( renderer );
     vrButton.style.background = 'rgba(20, 30, 70, 0.85)';
     document.body.appendChild( vrButton );
+    fadeOutVRButtonWithoutVR( vrButton );
     createPointSizeControls();
     createViewControls();
     
@@ -1807,6 +1808,25 @@ function init() {
     window.addEventListener( 'resize', onWindowResize, false );
 }
         
+
+// Without VR (a desktop browser without a headset, or no WebXR at all) the button only says
+// "VR NOT SUPPORTED" or "WEBXR NOT AVAILABLE": show that for 3 seconds, then fade it out.
+function fadeOutVRButtonWithoutVR( button ){
+    var check = ( 'xr' in navigator )
+        ? navigator.xr.isSessionSupported( 'immersive-vr' ).catch( function(){ return false; } )
+        : Promise.resolve( false );
+    check.then( function ( supported ) {
+        if ( supported ) {
+            return;
+        }
+        setTimeout( function () {
+            button.style.transition = 'opacity 1s';
+            button.style.opacity = '0';
+            button.style.pointerEvents = 'none';
+            setTimeout( function () { button.style.display = 'none'; }, 1000 );
+        }, 3000 );
+    } );
+}
 
 function onWindowResize(){
 
