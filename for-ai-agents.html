@@ -678,6 +678,7 @@ print(link)</code></pre>
                                 <tr><td><code>pointSize</code></td><td>Point diameter in scene units, drawn at true size. Default <code>0.02</code>. Replaces a top-level <code>"pointSize"</code> in the config, not per-cloud ones.</td></tr>
                                 <tr><td><code>pointShape</code></td><td><code>square</code> (default), <code>circle</code>, <code>sphere</code> (lit balls, good for depth), <code>diamond</code>, <code>ring</code>, <code>cross</code> or <code>star</code>. Also <code>"pointShape"</code> at the top level of the config.</td></tr>
                                 <tr><td><code>background</code></td><td>Background color, any CSS color: <code>black</code>, <code>white</code>, <code>202020</code> (hex without <code>#</code>, which would start the fragment), <code>rgb(32,32,32)</code>. Default dark blue. Also <code>"background"</code> at the top level of the config.</td></tr>
+                                <tr><td><code>settings</code></td><td>Which settings the viewer's Settings menu offers: <code>false</code> for none (the menu is hidden), or a list of <code>pointSize</code>, <code>pointShape</code> and <code>background</code>, such as <code>pointSize,background</code>. All by default. Also <code>"settings"</code> at the top level of the config: <code>false</code>, <code>true</code> or a list such as <code>["pointSize"]</code>.</td></tr>
                                 <tr><td><code>version</code></td><td>Any text, such as <code>3</code> or a date. Viewers keep the files in their browser and load them from there until the version changes; a new version makes them download again. Also <code>"version"</code> in the config, at the top level or per entry. Without it nothing is cached.</td></tr>
                                 <tr><td><code>frames</code>, <code>fps</code></td><td>Play a sequence: <code>url=https://host/scan_{i:04}.xyzi&amp;frames=0-199&amp;fps=10</code> loads one file per frame. See <a href="/upload.html#sequences">Sequences</a> for per-frame boxes and lines.</td></tr>
                                 <tr><td><code>config</code></td><td>URL of a hosted JSON config (same format as <code>jsonb64</code>), for scenes too big for a link.</td></tr>
@@ -700,7 +701,8 @@ print(link)</code></pre>
   <span class="s">"objects"</span>: [{<span class="s">"source"</span>: <span class="s">"url"</span>, <span class="s">"url"</span>: <span class="s">"https://.../car.glb"</span>,
                <span class="s">"position"</span>: [0, 0, 0], <span class="s">"rotation"</span>: [0, 0, 0], <span class="s">"scale"</span>: [1, 1, 1]}],
   <span class="s">"pointShape"</span>: <span class="s">"circle"</span>,                        <span class="c">// optional, default "square"</span>
-  <span class="s">"background"</span>: <span class="s">"#000000"</span>                        <span class="c">// optional, default dark blue</span>
+  <span class="s">"background"</span>: <span class="s">"#000000"</span>,                       <span class="c">// optional, default dark blue</span>
+  <span class="s">"settings"</span>: [<span class="s">"pointSize"</span>]                     <span class="c">// optional: false, true (default) or a list</span>
 }</code></pre>
                     </div>
                     <p class="small text-muted">The comments are for reading only: JSON itself does not allow them.</p>

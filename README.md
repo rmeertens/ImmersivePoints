@@ -129,6 +129,10 @@ The background is blue by default. Set it with `&background=` or `"background"` 
 
 While viewing, the Shape menu and Background color picker in the same settings menu change both, as do the `S` and `B` keys (with Shift to go back) and, in VR, pressing the right (shape) or left (background) thumbstick.
 
+### Settings menu
+
+The Settings button on the bar at the bottom opens a menu with the point size, shape and background when you hover over it (or tap it). To show fewer settings, or none, add `"settings"` to a JSON config: `false` for none, `true` for all (the default), or a list such as `["pointSize", "background"]` (the names are `pointSize`, `pointShape` and `background`). In a link, use `&settings=false` or `&settings=pointSize,background`. A setting that is left out is gone from the menu and its keys and VR buttons do nothing, so viewers see the scene as you set it up. With no settings the Settings button is hidden, and without a sequence so is the bar. URL parameters win over the config.
+
 ### Caching with a version
 
 Add `&version=3` to a link, or `"version"` to a JSON config, and viewers keep the files in their browser: the next visit loads them without downloading. Change the version after updating a file and every viewer downloads it again and discards the old copy. A top-level `"version"` covers every file in the config; a `"version"` on one entry covers just that file. Without a version nothing is cached. See [Caching](https://immersivepoints.meertens.dev/upload.html#caching).
@@ -191,6 +195,7 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 | `pointSize=0.02` | Point diameter in data units. |
 | `pointShape=circle` | Point shape: `square` (default), `circle`, `sphere`, `diamond`, `ring`, `cross` or `star`. |
 | `background=black` | Background color: a CSS color name, a hex value (`202020`, or `%23202020` with the `#` encoded), `rgb()` or `hsl()`. |
+| `settings=false` | Which settings viewers can change: `false` for none, or a list such as `pointSize,background`. All by default. |
 | `version=<text>` | Keep the files in the viewer's browser until the version changes. |
 | `axes=threejs` | Read the data as X right, Y up, Z toward the viewer (older files). |
 | `showAxes=true` | Draw the axes: X red, Y green, Z blue. |
@@ -208,7 +213,8 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
   "lines":   [{"source": "url", "url": "https://example.com/scan.lines"}],
   "objects": [{"source": "url", "url": "https://example.com/car.glb",
                "position": [1, 2, 0], "rotation": [0, 0, 1.57], "scale": [1, 1, 1]}],
-  "pointSize": 0.02, "pointShape": "circle", "background": "#000000", "version": "3", "axes": "flu"
+  "pointSize": 0.02, "pointShape": "circle", "background": "#000000", "settings": ["pointSize"],
+  "version": "3", "axes": "flu"
 }
 ```
 

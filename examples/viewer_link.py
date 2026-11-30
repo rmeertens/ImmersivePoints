@@ -97,7 +97,7 @@ def encode_points(points):
 
 def viewer_link(points=None, url=None, point_type=None, point_size=None,
                 bboxes_url=None, lines_url=None, auto_rotate=False, show_axes=False, version=None,
-                point_shape=None, background=None):
+                point_shape=None, background=None, settings=None):
     """Build a viewer link.
 
     points: numpy array embedded in the link itself (good up to roughly 30k points).
@@ -105,6 +105,8 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
     point_size: point diameter in scene units (the viewer's default is 0.02).
     point_shape: "square" (the default), "circle", "sphere", "diamond", "ring", "cross" or "star".
     background: background color, any CSS color such as "black", "#202020" or "rgb(32, 32, 32)".
+    settings: which settings viewers can change in the viewer's Settings menu: False for none,
+            True for all (the viewer's default), or a list of "pointSize", "pointShape", "background".
     version: any text; viewers cache hosted files (url=, bboxes_url=, lines_url=) until it changes.
             Bump it whenever you replace those files. Inline points are in the link and never cached.
     The data goes after '#', so it never reaches a web server and has no server URL limit.
@@ -129,6 +131,8 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
         config["pointShape"] = str(point_shape)
     if background is not None:
         config["background"] = str(background)
+    if settings is not None:
+        config["settings"] = settings if isinstance(settings, bool) else [str(s) for s in settings]
     if bboxes_url:
         config["bboxes"] = [{"source": "url", "url": bboxes_url}]
     if lines_url:
