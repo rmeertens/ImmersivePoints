@@ -632,20 +632,21 @@
             <p>Play a series of point clouds over time, such as one lidar sweep per frame. Export one file per frame with the frame number in its name, then put <code>{i}</code> where the number goes. Use <code>{i:04}</code> for zero-padded numbers like <code>0007</code>.</p>
             <pre>oculus.html?url=https://example.com/scan_{i:04}.xyzi&amp;frames=0-199&amp;fps=10</pre>
             <p><code>frames</code> is an inclusive range (<code>0-199</code>) or a count starting at 0 (<code>200</code>). <code>fps</code> defaults to 10.</p>
-            <p>To add boxes and lines per frame, or a static map that stays visible, use a JSON config with a <code>sequence</code> entry. Pass it as <code>jsonb64</code>, or host the JSON file next to your frames and pass its URL with <code>config=</code>, which keeps long sequences out of the link:</p>
+            <p>To add boxes, lines and <a href="#paths">paths</a> per frame, or a static map that stays visible, use a JSON config with a <code>sequence</code> entry. Pass it as <code>jsonb64</code>, or host the JSON file next to your frames and pass its URL with <code>config=</code>, which keeps long sequences out of the link:</p>
             <pre>oculus.html?config=https://example.com/drive.json</pre>
             <pre>{
   "points": [ { "source": "url", "url": "https://example.com/map.xyzrgb", "type": "XYZRGB" } ],
   "sequence": {
     "points": { "url": "https://example.com/scan_{i:04}.xyzi", "type": "XYZI" },
     "bboxes": { "url": "https://example.com/boxes_{i:04}.bbox" },
+    "paths": { "url": "https://example.com/tracks_{i:04}.path", "type": "IXYZ" },
     "start": 0,
     "count": 200
   },
   "fps": 10,
   "loop": true
 }</pre>
-            <p>If your files aren't numbered, list them instead. Every frame uses the same fields as a static scene, and an optional <code>label</code> (such as a timestamp) is shown next to the frame number:</p>
+            <p>If your files aren't numbered, list them instead. Every frame uses the same fields as a static scene, an optional <code>label</code> (such as a timestamp) is shown next to the frame number, and an optional <code>time</code> sets the time that <a href="#paths">timed paths</a> are shown up to:</p>
             <pre>{
   "frames": [
     { "label": "12:00:00.0", "points": [ { "source": "url", "url": "https://example.com/a.xyzi", "type": "XYZI" } ] },
@@ -696,6 +697,13 @@
     {
       "source": "url",
       "url": "https://example.com/boxes.bbox"
+    }
+  ],
+  "paths": [
+    {
+      "source": "url",
+      "url": "https://example.com/odometry.path",
+      "type": "IXYZ"
     }
   ],
   "objects": [
@@ -752,6 +760,39 @@
                     <tr><td class="field-name">X2, Y2, Z2</td><td class="field-type">float32 × 3</td><td>End point of the line</td></tr>
                 </tbody>
             </table>
+        </div>
+
+        <hr>
+
+        <h2 id="paths">Paths (trajectories)</h2>
+        <p>A path shows where something has been, such as your robot's odometry or the tracks of vehicles and people you observed. The viewer draws a tube through the poses, a dot at every pose and an arrow at the newest one, pointing the way it was going. Add paths to a JSON config with a <code>"paths"</code> list:</p>
+        <div class="format-card">
+            <pre>"paths": [
+  { "points": [[0, 0, 0], [1, 0, 0], [2, 0.5, 0]], "color": "orange" },
+  { "source": "url", "url": "https://example.com/tracks.path", "type": "IXYZT", "trail": 3 }
+]</pre>
+            <p><code>"points"</code> is one path given inline, as <code>[x, y, z]</code> rows or <code>[x, y, z, t]</code> rows with a time. A file (<code>url</code> or <code>base64</code>) holds big-endian float32 rows:</p>
+            <table class="format-table">
+                <thead><tr><th>Type</th><th>Values per row</th><th>Row</th></tr></thead>
+                <tbody>
+                    <tr><td class="field-name">XYZ</td><td class="field-type">3</td><td>x, y, z: a single path, in order</td></tr>
+                    <tr><td class="field-name">IXYZ</td><td class="field-type">4</td><td>track id, x, y, z: one path per track id (the default)</td></tr>
+                    <tr><td class="field-name">IXYZT</td><td class="field-type">5</td><td>track id, x, y, z, time: poses are sorted by time</td></tr>
+                </tbody>
+            </table>
+            <p>The rows of a track don't need to be next to each other, so a tracker's output written frame by frame works as it is:</p>
+            <pre>np.column_stack([track_ids, xyz, timestamps]).astype('&gt;f4').tofile('tracks.path')</pre>
+            <table class="format-table">
+                <thead><tr><th>Option</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td class="field-name">color</td><td class="field-type">CSS color or [r, g, b]</td><td>One color for every track in the entry. Without it, each track id gets its own color.</td></tr>
+                    <tr><td class="field-name">width</td><td class="field-type">number &gt; 0</td><td>Tube diameter in your data's units. Default 2.5 × the <a href="#point-size">point size</a>.</td></tr>
+                    <tr><td class="field-name">markers, markerSize</td><td class="field-type">false, number</td><td><code>"markers": false</code> hides the dots at the poses; <code>markerSize</code> is their diameter (default 2 × width).</td></tr>
+                    <tr><td class="field-name">arrow, arrowSize</td><td class="field-type">false, number</td><td><code>"arrow": false</code> hides the arrow at the newest pose; <code>arrowSize</code> is its length (default 6 × width).</td></tr>
+                    <tr><td class="field-name">trail</td><td class="field-type">number &gt; 0</td><td>In a sequence: show only the last this-many time units of each timed path, fading the older part.</td></tr>
+                </tbody>
+            </table>
+            <p class="mb-0"><strong>Paths over time.</strong> In a <a href="#sequences">sequence</a>, a pose with a time appears once the sequence reaches that time, so timed paths grow while it plays. A frame's time is its <code>"time"</code> in the config, otherwise its position in the sequence (0 for the first frame). Paths without times always show in full. For data that moves with the vehicle, give paths per frame instead: <code>"paths"</code> in a frame, or <code>sequence.paths</code> with a <code>{i}</code> URL. The <a href="/oculus.html?config=/examples/sequences/lidar_drive/scene.json">lidar drive example</a> shows the car's odometry and the recent tracks of everything around it this way.</p>
         </div>
 
         <hr>

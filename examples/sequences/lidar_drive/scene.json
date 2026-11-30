@@ -2,7 +2,7 @@
  "title": "Simulated lidar drive",
  "version": 1,
  "pointSize": 0.05,
- "fps": 10.0,
+ "fps": 10,
  "loop": true,
  "autoplay": true,
  "frames": [
@@ -20,6 +20,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_000.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_000.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_000.path"
+    }
    ]
   },
   {
@@ -35,6 +52,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_001.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_001.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_001.path"
     }
    ]
   },
@@ -52,6 +86,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_002.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_002.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_002.path"
+    }
    ]
   },
   {
@@ -67,6 +118,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_003.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_003.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_003.path"
     }
    ]
   },
@@ -84,6 +152,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_004.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_004.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_004.path"
+    }
    ]
   },
   {
@@ -99,6 +184,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_005.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_005.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_005.path"
     }
    ]
   },
@@ -116,6 +218,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_006.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_006.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_006.path"
+    }
    ]
   },
   {
@@ -131,6 +250,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_007.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_007.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_007.path"
     }
    ]
   },
@@ -148,6 +284,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_008.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_008.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_008.path"
+    }
    ]
   },
   {
@@ -163,6 +316,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_009.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_009.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_009.path"
     }
    ]
   },
@@ -180,6 +350,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_010.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_010.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_010.path"
+    }
    ]
   },
   {
@@ -195,6 +382,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_011.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_011.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_011.path"
     }
    ]
   },
@@ -212,6 +416,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_012.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_012.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_012.path"
+    }
    ]
   },
   {
@@ -227,6 +448,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_013.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_013.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_013.path"
     }
    ]
   },
@@ -244,6 +482,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_014.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_014.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_014.path"
+    }
    ]
   },
   {
@@ -259,6 +514,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_015.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_015.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_015.path"
     }
    ]
   },
@@ -276,6 +548,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_016.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_016.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_016.path"
+    }
    ]
   },
   {
@@ -291,6 +580,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_017.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_017.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_017.path"
     }
    ]
   },
@@ -308,6 +614,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_018.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_018.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_018.path"
+    }
    ]
   },
   {
@@ -323,6 +646,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_019.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_019.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_019.path"
     }
    ]
   },
@@ -340,6 +680,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_020.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_020.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_020.path"
+    }
    ]
   },
   {
@@ -355,6 +712,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_021.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_021.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_021.path"
     }
    ]
   },
@@ -372,6 +746,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_022.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_022.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_022.path"
+    }
    ]
   },
   {
@@ -387,6 +778,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_023.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_023.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_023.path"
     }
    ]
   },
@@ -404,6 +812,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_024.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_024.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_024.path"
+    }
    ]
   },
   {
@@ -419,6 +844,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_025.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_025.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_025.path"
     }
    ]
   },
@@ -436,6 +878,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_026.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_026.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_026.path"
+    }
    ]
   },
   {
@@ -451,6 +910,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_027.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_027.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_027.path"
     }
    ]
   },
@@ -468,6 +944,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_028.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_028.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_028.path"
+    }
    ]
   },
   {
@@ -483,6 +976,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_029.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_029.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_029.path"
     }
    ]
   },
@@ -500,6 +1010,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_030.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_030.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_030.path"
+    }
    ]
   },
   {
@@ -515,6 +1042,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_031.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_031.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_031.path"
     }
    ]
   },
@@ -532,6 +1076,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_032.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_032.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_032.path"
+    }
    ]
   },
   {
@@ -547,6 +1108,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_033.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_033.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_033.path"
     }
    ]
   },
@@ -564,6 +1142,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_034.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_034.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_034.path"
+    }
    ]
   },
   {
@@ -579,6 +1174,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_035.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_035.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_035.path"
     }
    ]
   },
@@ -596,6 +1208,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_036.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_036.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_036.path"
+    }
    ]
   },
   {
@@ -611,6 +1240,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_037.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_037.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_037.path"
     }
    ]
   },
@@ -628,6 +1274,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_038.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_038.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_038.path"
+    }
    ]
   },
   {
@@ -643,6 +1306,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_039.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_039.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_039.path"
     }
    ]
   },
@@ -660,6 +1340,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_040.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_040.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_040.path"
+    }
    ]
   },
   {
@@ -675,6 +1372,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_041.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_041.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_041.path"
     }
    ]
   },
@@ -692,6 +1406,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_042.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_042.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_042.path"
+    }
    ]
   },
   {
@@ -707,6 +1438,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_043.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_043.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_043.path"
     }
    ]
   },
@@ -724,6 +1472,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_044.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_044.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_044.path"
+    }
    ]
   },
   {
@@ -739,6 +1504,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_045.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_045.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_045.path"
     }
    ]
   },
@@ -756,6 +1538,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_046.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_046.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_046.path"
+    }
    ]
   },
   {
@@ -771,6 +1570,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_047.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_047.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_047.path"
     }
    ]
   },
@@ -788,6 +1604,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_048.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_048.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_048.path"
+    }
    ]
   },
   {
@@ -803,6 +1636,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_049.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_049.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_049.path"
     }
    ]
   },
@@ -820,6 +1670,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_050.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_050.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_050.path"
+    }
    ]
   },
   {
@@ -835,6 +1702,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_051.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_051.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_051.path"
     }
    ]
   },
@@ -852,6 +1736,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_052.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_052.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_052.path"
+    }
    ]
   },
   {
@@ -867,6 +1768,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_053.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_053.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_053.path"
     }
    ]
   },
@@ -884,6 +1802,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_054.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_054.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_054.path"
+    }
    ]
   },
   {
@@ -899,6 +1834,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_055.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_055.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_055.path"
     }
    ]
   },
@@ -916,6 +1868,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_056.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_056.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_056.path"
+    }
    ]
   },
   {
@@ -931,6 +1900,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_057.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_057.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_057.path"
     }
    ]
   },
@@ -948,6 +1934,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_058.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_058.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_058.path"
+    }
    ]
   },
   {
@@ -963,6 +1966,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_059.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_059.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_059.path"
     }
    ]
   },
@@ -980,6 +2000,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_060.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_060.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_060.path"
+    }
    ]
   },
   {
@@ -995,6 +2032,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_061.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_061.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_061.path"
     }
    ]
   },
@@ -1012,6 +2066,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_062.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_062.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_062.path"
+    }
    ]
   },
   {
@@ -1027,6 +2098,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_063.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_063.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_063.path"
     }
    ]
   },
@@ -1044,6 +2132,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_064.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_064.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_064.path"
+    }
    ]
   },
   {
@@ -1059,6 +2164,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_065.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_065.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_065.path"
     }
    ]
   },
@@ -1076,6 +2198,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_066.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_066.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_066.path"
+    }
    ]
   },
   {
@@ -1091,6 +2230,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_067.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_067.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_067.path"
     }
    ]
   },
@@ -1108,6 +2264,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_068.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_068.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_068.path"
+    }
    ]
   },
   {
@@ -1123,6 +2296,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_069.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_069.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_069.path"
     }
    ]
   },
@@ -1140,6 +2330,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_070.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_070.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_070.path"
+    }
    ]
   },
   {
@@ -1155,6 +2362,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_071.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_071.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_071.path"
     }
    ]
   },
@@ -1172,6 +2396,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_072.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_072.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_072.path"
+    }
    ]
   },
   {
@@ -1187,6 +2428,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_073.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_073.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_073.path"
     }
    ]
   },
@@ -1204,6 +2462,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_074.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_074.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_074.path"
+    }
    ]
   },
   {
@@ -1219,6 +2494,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_075.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_075.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_075.path"
     }
    ]
   },
@@ -1236,6 +2528,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_076.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_076.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_076.path"
+    }
    ]
   },
   {
@@ -1251,6 +2560,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_077.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_077.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_077.path"
     }
    ]
   },
@@ -1268,6 +2594,23 @@
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_078.bbox"
     }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_078.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_078.path"
+    }
    ]
   },
   {
@@ -1283,6 +2626,23 @@
     {
      "source": "url",
      "url": "/examples/sequences/lidar_drive/boxes_079.bbox"
+    }
+   ],
+   "paths": [
+    {
+     "type": "IXYZ",
+     "color": "#ff9f1a",
+     "width": 0.15,
+     "markers": false,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/odometry_079.path"
+    },
+    {
+     "type": "IXYZ",
+     "width": 0.08,
+     "markerSize": 0.2,
+     "source": "url",
+     "url": "/examples/sequences/lidar_drive/tracks_079.path"
     }
    ]
   }

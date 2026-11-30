@@ -397,6 +397,7 @@
         import { isCloudini, decodeCloudini, cloudToPoints, readImmersiveFloats } from './js/cloudini.js';
         import { SequencePlayer, expandFrames, isFrameTemplate, parseFrameRange, floatsToPointArrays } from './js/sequence.js';
         import { download, normalizeVersion } from './js/filecache.js';
+        import { tracksFromFloats, tracksFromInline, trackColor, trackSpans, ALWAYS } from './js/paths.js';
 
 var camera, scene, renderer;
 var geometry, material, mesh;
@@ -987,6 +988,9 @@ function loadSceneConfig(decodedData){
             startLoadingBoxes(boxesToLoad['url'], versionFor(boxesToLoad));
         }
     }
+    if(Array.isArray(decodedData.paths)){
+        startLoadingPaths(decodedData.paths);
+    }
     if("objects" in decodedData){
         var objectsToLoad = decodedData['objects']; 
         startLoadingObjects(objectsToLoad); 
@@ -1155,6 +1159,224 @@ function buildLines(floats){
     var geometry = new THREE.BufferGeometry();
     geometry.setAttribute( 'position', new THREE.BufferAttribute( floats.subarray(0, floats.length - floats.length % 6), 3 ) );
     return new THREE.LineSegments( geometry, lineMaterial );
+}
+
+// ---------- Paths: trajectories of a robot or of tracked objects (see js/paths.js) ----------
+
+// Each path is a tube through its poses (a cylinder per segment), a dot at every pose and an
+// arrow at the newest one, plus a thin line along the tube that stays visible from far away.
+// Every part carries [appear, disappear, stamp] times; a shader hides what the sequence hasn't
+// reached yet (and, with a trail, what is too old), so playing a sequence costs no rebuilding.
+
+// The current sequence time. Without a sequence it stays at PATH_NO_CLOCK: everything shows.
+var PATH_NO_CLOCK = 1.0e37;
+var pathClock = { value: PATH_NO_CLOCK };
+
+var PATH_GLSL_VERTEX = [
+    'vPathFade = 1.0;',
+    'bool pathLive = pathClock < 1.0e36;',
+    'float pathNow = pathLive ? pathClock : 1.0e37;',
+    'float pathAge = pathNow - pathSpan.z;',
+    'if ( pathNow < pathSpan.x || pathNow >= pathSpan.y || ( pathLive && pathAge > pathTrail ) ) {',
+    '    gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 );',  // outside the view: not drawn
+    '} else if ( pathLive && pathTrail < 1.0e36 && pathSpan.z < 1.0e36 ) {',
+    '    vPathFade = 1.0 - 0.65 * clamp( pathAge / max( pathTrail, 1.0e-6 ), 0.0, 1.0 );',  // older is darker
+    '}'
+].join('\n');
+
+function patchPathShader(shader, trail){
+    shader.uniforms.pathClock = pathClock;
+    shader.uniforms.pathTrail = trail;
+    shader.vertexShader = 'attribute vec3 pathSpan;\nuniform float pathClock;\nuniform float pathTrail;\nvarying float vPathFade;\n' +
+        shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n' + PATH_GLSL_VERTEX);
+    shader.fragmentShader = 'varying float vPathFade;\n' +
+        shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vPathFade;');
+}
+
+var pathGeometries = null;
+function getPathGeometries(){
+    if(!pathGeometries){
+        var cone = new THREE.ConeBufferGeometry(0.5, 1, 12);
+        cone.translate(0, 0.5, 0);  // base at the pose, tip one unit ahead along +Y
+        pathGeometries = {
+            segment: new THREE.CylinderBufferGeometry(0.5, 0.5, 1, 8, 1, true),
+            marker: new THREE.IcosahedronBufferGeometry(0.5, 1),
+            arrow: cone
+        };
+    }
+    return pathGeometries;
+}
+
+// A path color from the config: a CSS color, or [r, g, b] in 0..1.
+function pathColorOption(value){
+    if(Array.isArray(value) && value.length >= 3){
+        return new THREE.Color(Number(value[0]), Number(value[1]), Number(value[2]));
+    }
+    var css = parseCssColor(value);
+    if(!css){
+        console.warn('Ignoring path color ' + JSON.stringify(value) + ': use a CSS color or [r, g, b] between 0 and 1');
+        return null;
+    }
+    return new THREE.Color(css);
+}
+
+var pathUp = new THREE.Vector3(0, 1, 0);
+var pathTmp = { a: new THREE.Vector3(), b: new THREE.Vector3(), dir: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3(), m: new THREE.Matrix4() };
+
+// One instanced mesh per part, with the item spans as a per-instance attribute.
+function pathMesh(geometry, count, material){
+    var g = geometry.clone();
+    var spans = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
+    g.setAttribute('pathSpan', spans);
+    var mesh = new THREE.InstancedMesh(g, material, count);
+    mesh.frustumCulled = false;  // the bounds are those of one instance, not of the path
+    return mesh;
+}
+
+// The direction of travel at pose i: from the previous pose that differs from it, or for the
+// first pose toward the next one. Returns false for a path that never moves.
+function pathDirection(positions, i, out){
+    var n = positions.length / 3;
+    for(var j = i - 1; j >= 0; j--){
+        out.set(positions[i * 3] - positions[j * 3], positions[i * 3 + 1] - positions[j * 3 + 1], positions[i * 3 + 2] - positions[j * 3 + 2]);
+        if(out.lengthSq() > 1e-12){ return true; }
+    }
+    for(var k = i + 1; k < n; k++){
+        out.set(positions[k * 3] - positions[i * 3], positions[k * 3 + 1] - positions[i * 3 + 1], positions[k * 3 + 2] - positions[i * 3 + 2]);
+        if(out.lengthSq() > 1e-12){ return true; }
+    }
+    return false;
+}
+
+function buildPaths(tracks, entry){
+    entry = entry || {};
+    var width = positiveNumber(entry.width) || 2.5 * defaultPointSize;
+    var markerSize = entry.markers === false ? 0 : (positiveNumber(entry.markerSize) || 2 * width);
+    var arrowSize = entry.arrow === false ? 0 : (positiveNumber(entry.arrowSize) || 6 * width);
+    var trail = { value: positiveNumber(entry.trail) || PATH_NO_CLOCK };
+    var fixedColor = entry.color !== undefined ? pathColorOption(entry.color) : null;
+
+    var parts = tracks.map(function(track){ return { track: track, spans: trackSpans(track) }; });
+    var counts = { segment: 0, marker: 0, arrow: 0 };
+    parts.forEach(function(part){
+        counts.segment += part.spans.segments.length;
+        counts.marker += part.spans.markers.length;
+        counts.arrow += part.spans.arrows.length;
+    });
+
+    var group = new THREE.Group();
+    var solid = new THREE.MeshLambertMaterial({ color: 0xffffff });
+    solid.onBeforeCompile = function(shader){ patchPathShader(shader, trail); };
+    var lineMaterial = new THREE.LineBasicMaterial({ vertexColors: true });
+    lineMaterial.onBeforeCompile = function(shader){ patchPathShader(shader, trail); };
+
+    var geometries = getPathGeometries();
+    var meshes = {
+        segment: counts.segment ? pathMesh(geometries.segment, counts.segment, solid) : null,
+        marker: (counts.marker && markerSize) ? pathMesh(geometries.marker, counts.marker, solid) : null,
+        arrow: (counts.arrow && arrowSize) ? pathMesh(geometries.arrow, counts.arrow, solid) : null
+    };
+    var linePositions = new Float32Array(counts.segment * 6);
+    var lineColors = new Float32Array(counts.segment * 6);
+    var lineSpans = new Float32Array(counts.segment * 6);
+    var next = { segment: 0, marker: 0, arrow: 0 };
+    var t = pathTmp;
+
+    function place(kind, matrix, color, span){
+        var mesh = meshes[kind];
+        if(!mesh){ return; }
+        var i = next[kind]++;
+        mesh.setMatrixAt(i, matrix);
+        mesh.setColorAt(i, color);
+        mesh.geometry.attributes.pathSpan.setXYZ(i, span[0], span[1], span[2]);
+    }
+
+    parts.forEach(function(part){
+        var p = part.track.positions;
+        var color = fixedColor || new THREE.Color().fromArray(trackColor(part.track.id));
+        part.spans.segments.forEach(function(seg){
+            t.a.fromArray(p, seg[0] * 3);
+            t.b.fromArray(p, seg[1] * 3);
+            t.dir.subVectors(t.b, t.a);
+            var length = t.dir.length();
+            var k = next.segment;
+            linePositions.set([t.a.x, t.a.y, t.a.z, t.b.x, t.b.y, t.b.z], k * 6);
+            lineColors.set([color.r, color.g, color.b, color.r, color.g, color.b], k * 6);
+            lineSpans.set([seg[2], seg[3], seg[4], seg[2], seg[3], seg[4]], k * 6);
+            if(length > 1e-9){
+                t.q.setFromUnitVectors(pathUp, t.dir.divideScalar(length));
+            }
+            else{
+                t.q.identity();
+            }
+            t.s.set(width, length > 1e-9 ? length : 0, width);
+            t.m.compose(t.a.add(t.b).multiplyScalar(0.5), t.q, t.s);
+            place('segment', t.m, color, seg.slice(2));
+        });
+        part.spans.markers.forEach(function(marker){
+            t.a.fromArray(p, marker[0] * 3);
+            t.q.identity();
+            t.s.set(markerSize, markerSize, markerSize);
+            t.m.compose(t.a, t.q, t.s);
+            place('marker', t.m, color, marker.slice(1));
+        });
+        part.spans.arrows.forEach(function(arrow){
+            t.a.fromArray(p, arrow[0] * 3);
+            var moving = pathDirection(p, arrow[0], t.dir);
+            t.q.setFromUnitVectors(pathUp, moving ? t.dir.normalize() : pathUp);
+            var size = moving ? arrowSize : 0;  // a pose that never moves has no direction
+            t.s.set(size * 0.7, size, size * 0.7);
+            t.m.compose(t.a, t.q, t.s);
+            place('arrow', t.m, color, arrow.slice(1));
+        });
+    });
+
+    ['segment', 'marker', 'arrow'].forEach(function(kind){
+        if(meshes[kind]){
+            meshes[kind].instanceMatrix.needsUpdate = true;
+            group.add(meshes[kind]);
+        }
+    });
+    if(counts.segment){
+        var lineGeometry = new THREE.BufferGeometry();
+        lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+        lineGeometry.setAttribute('color', new THREE.BufferAttribute(lineColors, 3));
+        lineGeometry.setAttribute('pathSpan', new THREE.BufferAttribute(lineSpans, 3));
+        var line = new THREE.LineSegments(lineGeometry, lineMaterial);
+        line.frustumCulled = false;
+        group.add(line);
+    }
+    group.userData.trackCount = tracks.length;
+    return group;
+}
+
+// Reads one "paths" entry: inline "points", or float32 rows from a url or base64.
+// `index` is the entry's place in its list, the track id (and so the color) of inline points.
+function loadPathTracks(entry, index){
+    if(Array.isArray(entry.points)){
+        var id = entry.id !== undefined ? Number(entry.id) : index;
+        return Promise.resolve(tracksFromInline(entry.points, isFinite(id) ? id : index));
+    }
+    return entryBuffer(entry).then(function(buffer){
+        return tracksFromFloats(readImmersiveFloats(buffer), entry.type || 'IXYZ');
+    });
+}
+
+function loadPathEntry(entry, index){
+    return loadPathTracks(entry, index).then(function(tracks){
+        return buildPaths(tracks, entry);
+    });
+}
+
+function startLoadingPaths(entries){
+    entries.forEach(function(entry, index){
+        loadPathEntry(entry, index).then(function(group){
+            console.log('Loaded ' + group.userData.trackCount + ' path(s) from ' + (entry.url || (entry.points ? 'inline points' : 'base64')));
+            addToWorld(group);
+        }).catch(function(error){
+            console.error('Could not load paths from ' + (entry.url || 'an inline entry') + ':', error);
+        });
+    });
 }
 
 function startLoadingBoxes(url, version){
@@ -1506,9 +1728,9 @@ function addPointsFromBuffer(buffer, url, pointType, pointSize)
 }
 
 
-// ---------- Sequences: frames of points, boxes and lines that play over time ----------
+// ---------- Sequences: frames of points, boxes, lines and paths that play over time ----------
 
-// The bytes of one points/bboxes/lines entry: from its url, or inline base64.
+// The bytes of one points/bboxes/lines/paths entry: from its url, or inline base64.
 function entryBuffer(entry){
     if(entry.source === 'base64' || (!entry.url && entry.base64)){
         return Promise.resolve(_base64ToArrayBuffer(entry.base64));
@@ -1545,6 +1767,9 @@ function loadSequenceFrame(frame){
     });
     (frame.lines || []).forEach(function(entry){
         jobs.push(entryBuffer(entry).then(function(buffer){ group.add(buildLines(readImmersiveFloats(buffer))); }));
+    });
+    (frame.paths || []).forEach(function(entry, index){
+        jobs.push(loadPathEntry(entry, index).then(function(paths){ group.add(paths); }));
     });
     return Promise.all(jobs).then(function(){ return group; });
 }
@@ -1655,6 +1880,7 @@ function sequenceStatusText(player){
 }
 
 function updateSequenceUI(player){
+    pathClock.value = player.time();
     requestRender();
     var bar = document.getElementById('sequence-controls');
     if(!bar){

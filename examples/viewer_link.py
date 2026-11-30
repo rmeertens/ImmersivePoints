@@ -95,9 +95,27 @@ def encode_points(points):
     return base64.b64encode(pts.astype(">f4").tobytes()).decode("ascii"), point_type
 
 
+def encode_paths(paths):
+    """Encode paths (trajectories) for a "paths" entry: (base64 string, path type).
+
+    paths: one (N, 3) array of x, y, z poses in order, or (N, 4) with a time per pose as the
+           last column, or a list of such arrays: one track each, numbered 0, 1, 2, ... (which
+           also picks their colors). With times, a path grows as a sequence plays.
+    """
+    if isinstance(paths, np.ndarray) and paths.ndim == 2:
+        paths = [paths]
+    tracks = [np.asarray(p, dtype=np.float64) for p in paths]
+    columns = {t.shape[1] for t in tracks if t.ndim == 2}
+    if len(columns) != 1 or columns - {3, 4} or any(t.ndim != 2 for t in tracks):
+        raise ValueError("every path must be an (N, 3) array of x, y, z, or all (N, 4) with a time column")
+    rows = np.vstack([np.column_stack([np.full(len(t), i), t]) for i, t in enumerate(tracks)])
+    path_type = "IXYZT" if columns == {4} else "IXYZ"
+    return base64.b64encode(rows.astype(">f4").tobytes()).decode("ascii"), path_type
+
+
 def viewer_link(points=None, url=None, point_type=None, point_size=None,
                 bboxes_url=None, lines_url=None, auto_rotate=False, show_axes=False, version=None,
-                point_shape=None, background=None):
+                point_shape=None, background=None, paths=None, path_trail=None):
     """Build a viewer link.
 
     points: numpy array embedded in the link itself (good up to roughly 30k points).
@@ -105,6 +123,9 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
     point_size: point diameter in scene units (the viewer's default is 0.02).
     point_shape: "square" (the default), "circle", "sphere", "diamond", "ring", "cross" or "star".
     background: background color, any CSS color such as "black", "#202020" or "rgb(32, 32, 32)".
+    paths:  trajectories drawn as tubes with an arrow at the end, such as odometry or tracked
+            objects: an (N, 3) array, or a list of them (see encode_paths).
+    path_trail: in a sequence, keep only the last this-many time units of each timed path.
     version: any text; viewers cache hosted files (url=, bboxes_url=, lines_url=) until it changes.
             Bump it whenever you replace those files. Inline points are in the link and never cached.
     The data goes after '#', so it never reaches a web server and has no server URL limit.
@@ -133,6 +154,11 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
         config["bboxes"] = [{"source": "url", "url": bboxes_url}]
     if lines_url:
         config["lines"] = [{"source": "url", "url": lines_url}]
+    if paths is not None:
+        data, path_type = encode_paths(paths)
+        config["paths"] = [{"source": "base64", "base64": data, "type": path_type}]
+        if path_trail is not None:
+            config["paths"][0]["trail"] = float(path_trail)
 
     params = {"jsonb64": base64.b64encode(json.dumps(config).encode()).decode("ascii")}
     if auto_rotate:
