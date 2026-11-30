@@ -135,6 +135,8 @@ The viewer also reads [Cloudini](https://github.com/facontidavide/cloudini) comp
 
 Encoding and decoding use the official Cloudini WebAssembly build (release 1.5.0, Apache-2.0), vendored in [`js/vendor/cloudini/`](js/vendor/cloudini/). The wrapper is [`js/cloudini.js`](js/cloudini.js).
 
+That build has 128 MB of memory for the compressed and the decompressed cloud together, so a single `.cldn` file can hold about 5 million points (about 3 million to compress in the browser). For bigger clouds use the uncompressed formats: a 51-million-point `.xyzrgb` file (1.2 GB) loads from a local server in about 10 seconds in desktop Chrome and uses about 1.2 GB of memory once loaded.
+
 
 ## Live Examples
 
