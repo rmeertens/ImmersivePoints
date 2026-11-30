@@ -1,0 +1,458 @@
+"""Generates the example point cloud sequences shown on the ImmersivePoints site.
+
+Each sequence is written to its own folder next to this script:
+
+    lidar_drive/    a simulated 32-beam lidar on a car driving down a city street, with boxes
+                    around the other cars, cyclists and pedestrians in every frame
+    galaxy_merger/  two disk galaxies flying past each other and pulling out tidal tails
+    ocean_waves/    a patch of ocean whose waves loop seamlessly
+
+A folder holds one point cloud per frame (frame_000.cldn, ...), one box file per frame where
+there are boxes, and scene.json, the scene config the viewer opens with
+oculus.html?config=/examples/sequences/<name>/scene.json
+
+Everything is synthetic and seeded, so running the script again gives the same files. Points use
+X forward, Y left, Z up (ROS REP 103), like the viewer. Frames are written as big-endian float32
+XYZRGB rows, then compressed to Cloudini (.cldn) with compress_frames.mjs, which needs Node.js 18+.
+Pass --raw to keep the uncompressed .xyzrgb files instead.
+
+    python3 examples/sequences/generate_sequences.py [--raw] [names ...]
+"""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE_PATH = '/examples/sequences'  # where the folders are served on the site
+
+
+def write_floats(path, rows):
+    np.asarray(rows, dtype=np.float32).astype('>f4').tofile(path)
+
+
+def write_scene(name, frames, fps, title, point_size, extra=None):
+    """Writes scene.json: an explicit "frames" list, so every frame can carry a time label."""
+    config = {
+        'title': title,
+        'version': 1,
+        'pointSize': point_size,
+        'fps': fps,
+        'loop': True,
+        'autoplay': True,
+        'frames': frames,
+    }
+    config.update(extra or {})
+    with open(os.path.join(HERE, name, 'scene.json'), 'w') as f:
+        json.dump(config, f, indent=1)
+        f.write('\n')
+
+
+def frame_entry(name, index, label, has_boxes=False):
+    url = '%s/%s/frame_%03d.cldn' % (SITE_PATH, name, index)
+    frame = {'label': label, 'points': [{'source': 'url', 'url': url, 'type': 'CLOUDINI'}]}
+    if has_boxes:
+        frame['bboxes'] = [{'source': 'url', 'url': '%s/%s/boxes_%03d.bbox' % (SITE_PATH, name, index)}]
+    return frame
+
+
+def fresh_dir(name):
+    path = os.path.join(HERE, name)
+    shutil.rmtree(path, ignore_errors=True)
+    os.makedirs(path)
+    return path
+
+
+# ---------------------------------------------------------------------------------------------
+# Lidar drive: ray casting a simple street made of boxes, cylinders and spheres
+# ---------------------------------------------------------------------------------------------
+
+SENSOR_HEIGHT = 1.9
+CLASS_COLORS = {
+    'car': (0.15, 0.75, 1.0, 0.25),
+    'cyclist': (1.0, 0.8, 0.1, 0.3),
+    'pedestrian': (1.0, 0.3, 0.6, 0.3),
+}
+
+
+def ray_boxes(origin, dirs, boxes):
+    """Distance along each ray to the nearest of the yawed boxes, and which box (or -1).
+
+    boxes: array of rows (cx, cy, cz, length, width, height, yaw) in world coordinates.
+    """
+    n = dirs.shape[0]
+    best_t = np.full(n, np.inf)
+    best_i = np.full(n, -1)
+    for start in range(0, len(boxes), 16):
+        chunk = boxes[start:start + 16]
+        c, s = np.cos(chunk[:, 6]), np.sin(chunk[:, 6])
+        # Rotate the ray into each box frame (inverse yaw).
+        ox = origin[0] - chunk[:, 0]
+        oy = origin[1] - chunk[:, 1]
+        oz = origin[2] - chunk[:, 2]
+        lox = (c * ox + s * oy)[:, None]
+        loy = (-s * ox + c * oy)[:, None]
+        loz = oz[:, None]
+        ldx = c[:, None] * dirs[None, :, 0] + s[:, None] * dirs[None, :, 1]
+        ldy = -s[:, None] * dirs[None, :, 0] + c[:, None] * dirs[None, :, 1]
+        ldz = np.broadcast_to(dirs[None, :, 2], ldx.shape)
+        half = chunk[:, 3:6] / 2
+        with np.errstate(divide='ignore', invalid='ignore'):
+            tmin = np.full(ldx.shape, -np.inf)
+            tmax = np.full(ldx.shape, np.inf)
+            for o, d, h in ((lox, ldx, half[:, 0:1]), (loy, ldy, half[:, 1:2]), (loz, ldz, half[:, 2:3])):
+                t1 = (-h - o) / d
+                t2 = (h - o) / d
+                tmin = np.maximum(tmin, np.minimum(t1, t2))
+                tmax = np.minimum(tmax, np.maximum(t1, t2))
+        hit = (tmax >= tmin) & (tmin > 0.05)
+        t = np.where(hit, tmin, np.inf)
+        idx = np.argmin(t, axis=0)
+        tt = t[idx, np.arange(n)]
+        better = tt < best_t
+        best_t[better] = tt[better]
+        best_i[better] = idx[better] + start
+    return best_t, best_i
+
+
+def ray_cylinders(origin, dirs, cyls):
+    """Vertical cylinders: rows (cx, cy, radius, z_bottom, z_top)."""
+    n = dirs.shape[0]
+    best_t = np.full(n, np.inf)
+    best_i = np.full(n, -1)
+    if len(cyls) == 0:
+        return best_t, best_i
+    ox = (origin[0] - cyls[:, 0])[:, None]
+    oy = (origin[1] - cyls[:, 1])[:, None]
+    dx, dy, dz = dirs[None, :, 0], dirs[None, :, 1], dirs[None, :, 2]
+    a = dx * dx + dy * dy
+    b = 2 * (ox * dx + oy * dy)
+    cc = ox * ox + oy * oy - (cyls[:, 2] ** 2)[:, None]
+    disc = b * b - 4 * a * cc
+    with np.errstate(invalid='ignore', divide='ignore'):
+        t = np.where(disc > 0, (-b - np.sqrt(disc)) / (2 * a), np.inf)
+    z = origin[2] + np.where(np.isfinite(t), t, 0) * dz
+    ok = (disc > 0) & (t > 0.05) & (z >= cyls[:, 3:4]) & (z <= cyls[:, 4:5])
+    t = np.where(ok, t, np.inf)
+    idx = np.argmin(t, axis=0)
+    best_t = t[idx, np.arange(n)]
+    best_i = np.where(np.isfinite(best_t), idx, -1)
+    return best_t, best_i
+
+
+def ray_spheres(origin, dirs, spheres):
+    """Spheres (or, with a z scale, ellipsoids): rows (cx, cy, cz, radius, z_scale)."""
+    n = dirs.shape[0]
+    if len(spheres) == 0:
+        return np.full(n, np.inf), np.full(n, -1)
+    zs = spheres[:, 4:5]
+    o = (origin[None, :] - spheres[:, :3])
+    ox, oy, oz = o[:, 0:1], o[:, 1:2], o[:, 2:3] / zs
+    dx, dy, dz = dirs[None, :, 0], dirs[None, :, 1], dirs[None, :, 2] / zs
+    a = dx * dx + dy * dy + dz * dz
+    b = 2 * (ox * dx + oy * dy + oz * dz)
+    cc = ox * ox + oy * oy + oz * oz - spheres[:, 3:4] ** 2
+    disc = b * b - 4 * a * cc
+    with np.errstate(invalid='ignore'):
+        t = np.where(disc > 0, (-b - np.sqrt(disc)) / (2 * a), np.inf)
+    t = np.where(t > 0.05, t, np.inf)
+    idx = np.argmin(t, axis=0)
+    best_t = t[idx, np.arange(n)]
+    return best_t, np.where(np.isfinite(best_t), idx, -1)
+
+
+def build_street(rng):
+    """The static world: buildings, parked cars, trees and street lights. Ego lane at y = -1.75."""
+    boxes, colors, cyls, cyl_colors, spheres, sphere_colors = [], [], [], [], [], []
+    labeled = []  # static boxes that get a bounding box (parked cars)
+    for side in (-1, 1):
+        x = -40.0
+        while x < 170:
+            length = rng.uniform(8, 22)
+            depth = rng.uniform(8, 14)
+            height = rng.uniform(6, 22)
+            setback = 10.0 + rng.uniform(0, 1.5)
+            boxes.append((x + length / 2, side * (setback + depth / 2), height / 2, length, depth, height, 0.0))
+            base = rng.choice([(0.85, 0.75, 0.6), (0.75, 0.7, 0.7), (0.9, 0.85, 0.8), (0.65, 0.55, 0.5)])
+            colors.append(np.array(base) * rng.uniform(0.85, 1.05))
+            x += length + rng.uniform(1.5, 7)
+        # Parked cars along the curb, with gaps.
+        x = -35.0
+        while x < 160:
+            if rng.random() < 0.6:
+                length = rng.uniform(4.0, 4.8)
+                boxes.append((x, side * 4.6, 0.75, length, 1.85, 1.5, rng.normal(0, 0.03)))
+                colors.append(rng.choice([(0.8, 0.1, 0.1), (0.9, 0.9, 0.92), (0.15, 0.15, 0.2),
+                                          (0.2, 0.35, 0.7), (0.55, 0.55, 0.6), (0.1, 0.45, 0.25)]))
+                labeled.append(('car', len(boxes) - 1))
+            x += rng.uniform(5.5, 8.0)
+        # Trees and street lights on the sidewalk.
+        for x in np.arange(-36, 165, 11.0) + rng.uniform(-1, 1):
+            if rng.random() < 0.8:
+                cyls.append((x, side * 7.2, 0.18, 0.0, 3.0))
+                cyl_colors.append((0.45, 0.3, 0.18))
+                r = rng.uniform(1.4, 2.2)
+                spheres.append((x, side * 7.2, 3.0 + r * 0.8, r, 0.85))
+                sphere_colors.append(np.array((0.2, 0.6, 0.2)) * rng.uniform(0.8, 1.2))
+        for x in np.arange(-30, 165, 25.0):
+            cyls.append((x + 5.5, side * 6.3, 0.09, 0.0, 6.5))
+            cyl_colors.append((0.8, 0.8, 0.85))
+    return {
+        'boxes': np.array(boxes), 'box_colors': np.array(colors), 'labeled': labeled,
+        'cyls': np.array(cyls), 'cyl_colors': np.array(cyl_colors),
+        'spheres': np.array(spheres), 'sphere_colors': np.array(sphere_colors),
+    }
+
+
+def moving_agents(t):
+    """Cars, a cyclist and pedestrians at time t: (class, box row, color)."""
+    agents = []
+    # Lead car in the ego lane, slowly pulling away; oncoming traffic in the other lane.
+    agents.append(('car', (14.0 + 0.6 * t + 9.0 * t, -1.75, 0.78, 4.6, 1.9, 1.55, 0.0), (0.95, 0.95, 0.95)))
+    for i, x0 in enumerate((60.0, 95.0, 130.0, 170.0)):
+        agents.append(('car', (x0 - 11.0 * t, 1.75, 0.8, 4.5, 1.85, 1.6, np.pi), [(0.7, 0.1, 0.1), (0.1, 0.2, 0.5), (0.9, 0.6, 0.1), (0.3, 0.3, 0.3)][i]))
+    agents.append(('car', (85.0 - 9.0 * t, 1.75, 1.5, 9.5, 2.5, 3.0, np.pi), (0.95, 0.85, 0.2)))  # a van
+    agents.append(('cyclist', (30.0 + 5.0 * t, -3.6, 0.85, 1.8, 0.6, 1.7, 0.0), (0.2, 0.2, 0.2)))
+    for i, (x0, y0, vx, vy) in enumerate(((20, -7.8, 1.3, 0), (45, 7.6, -1.2, 0), (60, -7.4, -1.4, 0),
+                                          (78, -6.5, 0.1, 1.4), (79, -6.2, 0.0, 1.3), (110, 7.8, 1.1, 0))):
+        x, y = x0 + vx * t, y0 + vy * t
+        agents.append(('pedestrian', (x, y, 0.88, 0.6, 0.6, 1.76, np.arctan2(vy, vx)), (0.9, 0.35, 0.5)))
+    return agents
+
+
+def lidar_drive(frames=80, rate=10.0):
+    name = 'lidar_drive'
+    out = fresh_dir(name)
+    rng = np.random.default_rng(7)
+    street = build_street(rng)
+
+    elevations = np.radians(np.concatenate([np.linspace(-24.0, -8.0, 14), np.linspace(-7.0, 10.0, 18)]))
+    azimuths = np.radians(np.arange(0.0, 360.0, 0.35))
+    el, az = np.meshgrid(elevations, azimuths, indexing='ij')
+    dirs = np.stack([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)], axis=-1).reshape(-1, 3)
+
+    ego_speed = 8.0
+    scene_frames = []
+    for f in range(frames):
+        t = f / rate
+        ego = np.array([ego_speed * t, -1.75, SENSOR_HEIGHT])
+        agents = moving_agents(t)
+        ped_rows = [a for a in agents if a[0] == 'pedestrian']
+        box_agents = [a for a in agents if a[0] != 'pedestrian']
+        boxes = np.vstack([street['boxes'], np.array([a[1] for a in box_agents])])
+        box_colors = np.vstack([street['box_colors'], np.array([a[2] for a in box_agents])])
+        # Pedestrians are a body cylinder and a head sphere.
+        cyls = np.vstack([street['cyls'], np.array([(p[1][0], p[1][1], 0.22, 0.0, 1.5) for p in ped_rows])])
+        cyl_colors = np.vstack([street['cyl_colors'], np.array([p[2] for p in ped_rows])])
+        spheres = np.vstack([street['spheres'], np.array([(p[1][0], p[1][1], 1.62, 0.13, 1.0) for p in ped_rows])])
+        sphere_colors = np.vstack([street['sphere_colors'], np.array([(0.95, 0.75, 0.6)] * len(ped_rows))])
+
+        # Only test what is in range.
+        near = np.abs(boxes[:, 0] - ego[0]) < 90
+        t_box, i_box = ray_boxes(ego, dirs, boxes[near])
+        box_colors_near = box_colors[near]
+        t_cyl, i_cyl = ray_cylinders(ego, dirs, cyls)
+        t_sph, i_sph = ray_spheres(ego, dirs, spheres)
+        with np.errstate(divide='ignore'):
+            t_ground = np.where(dirs[:, 2] < 0, -ego[2] / dirs[:, 2], np.inf)
+
+        candidates = np.stack([t_ground, t_box, t_cyl, t_sph])
+        kind = np.argmin(candidates, axis=0)
+        dist = candidates[kind, np.arange(len(dirs))]
+        keep = dist < 70.0
+        kind, dist, d = kind[keep], dist[keep], dirs[keep]
+        dist = dist + rng.normal(0, 0.015, dist.shape)
+        local = d * dist[:, None]
+        world = local + ego
+
+        color = np.zeros((len(dist), 3))
+        g = kind == 0
+        wy = world[g, 1]
+        wx = world[g, 0]
+        road = np.full((g.sum(), 3), 0.33)
+        road[np.abs(wy) > 6.0] = 0.62  # sidewalk
+        marking = ((np.abs(wy) < 0.08) & ((wx % 6.0) < 3.0)) | (np.abs(np.abs(wy) - 5.9) < 0.08)
+        crossing = (np.abs(wx - 78.5) < 2.0) & (np.abs(wy) < 6.0) & ((wy % 1.0) < 0.5)
+        road[marking | crossing] = 0.95
+        color[g] = road
+        color[kind == 1] = box_colors_near[i_box[keep][kind == 1]]
+        color[kind == 2] = cyl_colors[i_cyl[keep][kind == 2]]
+        color[kind == 3] = sphere_colors[i_sph[keep][kind == 3]]
+        # Darken with distance, like lidar intensity falling off with range.
+        color *= (1.0 - 0.45 * np.clip(dist / 70.0, 0, 1))[:, None]
+        color = np.clip(color * rng.uniform(0.92, 1.05, (len(dist), 1)), 0, 1)
+
+        local[:, 2] = world[:, 2]  # height above the road, so the road is the floor in VR
+        write_floats(os.path.join(out, 'frame_%03d.xyzrgb' % f), np.hstack([local, color]))
+
+        # Boxes, in the same frame as the points, for everything labeled within 60 m.
+        rows = []
+        labeled = [(cls, street['boxes'][i]) for cls, i in street['labeled']] + [(a[0], np.array(a[1])) for a in agents]
+        for cls, b in labeled:
+            dx, dy = b[0] - ego[0], b[1] - ego[1]
+            if dx * dx + dy * dy > 60 ** 2:
+                continue
+            r, gg, bb, a = CLASS_COLORS[cls]
+            rows.append((dx, dy, b[2], b[3], b[4], b[5], 0.0, 0.0, b[6], r, gg, bb, a))
+        write_floats(os.path.join(out, 'boxes_%03d.bbox' % f), rows)
+        scene_frames.append(frame_entry(name, f, 't = %.1f s' % t, has_boxes=True))
+        print('\r%s: frame %d/%d, %d points' % (name, f + 1, frames, len(dist)), end='', flush=True)
+    print()
+    write_scene(name, scene_frames, rate, 'Simulated lidar drive', 0.05)
+
+
+# ---------------------------------------------------------------------------------------------
+# Galaxy merger: stars as test particles around two softened point masses (Toomre & Toomre)
+# ---------------------------------------------------------------------------------------------
+
+def disk(rng, n, mass, radius, center, velocity, normal):
+    """Stars on circular orbits in a disk around `center`, in the plane with the given normal."""
+    r = radius * np.sqrt(rng.uniform(0.04, 1.0, n))
+    phi = rng.uniform(0, 2 * np.pi, n)
+    normal = np.asarray(normal, float) / np.linalg.norm(normal)
+    a = np.cross(normal, [0.0, 0.0, 1.0] if abs(normal[2]) < 0.9 else [1.0, 0.0, 0.0])
+    a /= np.linalg.norm(a)
+    b = np.cross(normal, a)
+    pos = r[:, None] * (np.cos(phi)[:, None] * a + np.sin(phi)[:, None] * b)
+    pos += normal * rng.normal(0, 0.02 * radius, n)[:, None]
+    speed = np.sqrt(mass * r ** 2 / (r ** 2 + SOFTENING ** 2) ** 1.5)
+    vel = speed[:, None] * (-np.sin(phi)[:, None] * a + np.cos(phi)[:, None] * b)
+    return pos + center, vel + velocity, r / radius
+
+
+SOFTENING = 0.15
+
+
+def galaxy_merger(frames=120, rate=15.0):
+    name = 'galaxy_merger'
+    out = fresh_dir(name)
+    rng = np.random.default_rng(3)
+    masses = np.array([1.0, 0.5])
+    cores = np.array([[-3.0, -1.0, 0.0], [3.0, 1.0, 0.0]])
+    # A close, slightly bound passage: the cores swing past each other and later fall back together.
+    v = 0.36
+    core_vel = np.array([[v * 0.33, v * 0.0, 0.0], [-v * 0.66, -v * 0.0, 0.0]]) + np.array([[0, 0.12, 0], [0, -0.24, 0]])
+    core_vel[:, 0] *= 1.0
+    pa, va, ra = disk(rng, 6500, masses[0], 1.6, cores[0], core_vel[0], (0.0, 0.25, 1.0))
+    pb, vb, rb = disk(rng, 3500, masses[1], 1.1, cores[1], core_vel[1], (0.6, -0.3, 0.75))
+    pos = np.vstack([pa, pb])
+    vel = np.vstack([va, vb])
+
+    # Colors: the big galaxy blue-white with a yellow core, the small one orange.
+    col_a = np.where(ra[:, None] < 0.25, [1.0, 0.9, 0.6], [0.6, 0.75, 1.0]) * rng.uniform(0.7, 1.0, (len(ra), 1))
+    col_b = np.where(rb[:, None] < 0.25, [1.0, 0.85, 0.5], [1.0, 0.55, 0.25]) * rng.uniform(0.7, 1.0, (len(rb), 1))
+    colors = np.clip(np.vstack([col_a, col_b]), 0, 1)
+
+    def accel(p, c):
+        acc = np.zeros_like(p)
+        for k in range(len(masses)):
+            d = c[k] - p
+            acc += masses[k] * d / ((d ** 2).sum(-1, keepdims=True) + SOFTENING ** 2) ** 1.5
+        return acc
+
+    def core_accel(c):
+        acc = np.zeros_like(c)
+        for i in range(len(masses)):
+            for k in range(len(masses)):
+                if i != k:
+                    d = c[k] - c[i]
+                    acc[i] += masses[k] * d / ((d ** 2).sum() + SOFTENING ** 2) ** 1.5
+        return acc
+
+    dt, substeps = 0.01, 15
+    scale = 1.2  # simulation units to meters: the galaxies start about 10 m apart
+    # The orbit is simulated in the x-y plane; turn it to stand up in front of the default
+    # desktop camera (which looks along +X), tilted back a little, at eye height.
+    tilt = np.radians(25)
+    to_scene = np.array([[0, -np.sin(tilt), -np.cos(tilt)], [1, 0, 0], [0, np.cos(tilt), -np.sin(tilt)]])
+    lift = np.array([0.0, 0.0, 1.5])
+    scene_frames = []
+    for f in range(frames):
+        center = (masses[:, None] * cores).sum(0) / masses.sum()
+        xyz = (pos - center) @ to_scene.T * scale + lift
+        write_floats(os.path.join(out, 'frame_%03d.xyzrgb' % f), np.hstack([xyz, colors]))
+        scene_frames.append(frame_entry(name, f, 'step %d' % (f * substeps)))
+        for _ in range(substeps):  # leapfrog
+            vel += 0.5 * dt * accel(pos, cores)
+            core_vel += 0.5 * dt * core_accel(cores)
+            pos += dt * vel
+            cores += dt * core_vel
+            vel += 0.5 * dt * accel(pos, cores)
+            core_vel += 0.5 * dt * core_accel(cores)
+        print('\r%s: frame %d/%d' % (name, f + 1, frames), end='', flush=True)
+    print()
+    write_scene(name, scene_frames, rate, 'Galaxy merger', 0.03)
+
+
+# ---------------------------------------------------------------------------------------------
+# Ocean waves: Gerstner waves whose periods divide the loop length, so the last frame meets the first
+# ---------------------------------------------------------------------------------------------
+
+def ocean_waves(frames=60, rate=15.0, size=40.0, grid=170):
+    name = 'ocean_waves'
+    out = fresh_dir(name)
+    rng = np.random.default_rng(11)
+    loop = frames / rate
+    g = 9.81
+    xs = np.linspace(-size / 2, size / 2, grid)
+    gx, gy = np.meshgrid(xs, xs, indexing='ij')
+    gx = gx + rng.uniform(-0.05, 0.05, gx.shape)
+    gy = gy + rng.uniform(-0.05, 0.05, gy.shape)
+    waves = []
+    for harmonic, amplitude in ((1, 0.55), (1, 0.35), (2, 0.22), (2, 0.18), (3, 0.1), (4, 0.06), (5, 0.04), (6, 0.03)):
+        omega = 2 * np.pi * harmonic / loop
+        k = omega ** 2 / g  # deep water dispersion
+        heading = rng.uniform(-0.7, 0.7) + (0.4 if harmonic > 2 else 0.0)
+        steepness = min(0.8, 0.55 / (k * amplitude * 8))
+        waves.append((k, omega, np.cos(heading), np.sin(heading), amplitude, steepness, rng.uniform(0, 2 * np.pi)))
+
+    # Teal rather than blue, so the water stands out against the blue background.
+    deep = np.array([0.04, 0.28, 0.30])
+    shallow = np.array([0.15, 0.70, 0.65])
+    foam = np.array([0.92, 0.97, 1.0])
+    scene_frames = []
+    for f in range(frames):
+        t = f / rate
+        x, y, z = gx.copy(), gy.copy(), np.zeros_like(gx)
+        for k, omega, dx, dy, amp, q, phase in waves:
+            theta = k * (dx * gx + dy * gy) - omega * t + phase
+            x += q * amp * dx * np.cos(theta)
+            y += q * amp * dy * np.cos(theta)
+            z += amp * np.sin(theta)
+        h = np.clip((z + 0.8) / 1.6, 0, 1)[..., None]
+        color = deep + (shallow - deep) * h
+        color = color + (foam - color) * np.clip((z - 0.55) / 0.35, 0, 1)[..., None]
+        rows = np.stack([x.ravel(), y.ravel(), z.ravel() - 1.2], -1)  # the sea 1.2 m below the floor
+        write_floats(os.path.join(out, 'frame_%03d.xyzrgb' % f), np.hstack([rows, color.reshape(-1, 3)]))
+        scene_frames.append(frame_entry(name, f, 't = %.2f s' % t))
+    print('%s: %d frames, %d points each' % (name, frames, grid * grid))
+    write_scene(name, scene_frames, rate, 'Ocean waves', 0.05)
+
+
+# Each sequence with the Cloudini resolution (largest rounding step of x, y and z, in meters).
+SEQUENCES = {'lidar_drive': (lidar_drive, 0.01), 'galaxy_merger': (galaxy_merger, 0.005), 'ocean_waves': (ocean_waves, 0.01)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('names', nargs='*', help='sequences to generate: %s (default: all)' % ', '.join(SEQUENCES))
+    parser.add_argument('--raw', action='store_true', help='keep uncompressed .xyzrgb frames instead of .cldn')
+    args = parser.parse_args()
+    unknown = sorted(set(args.names) - set(SEQUENCES))
+    if unknown:
+        parser.error('unknown sequence %s' % ', '.join(unknown))
+    for name in args.names or SEQUENCES:
+        generate, resolution = SEQUENCES[name]
+        generate()
+        sys.stdout.flush()
+        if not args.raw:
+            subprocess.run(['node', os.path.join(HERE, 'compress_frames.mjs'), os.path.join(HERE, name), str(resolution)], check=True)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

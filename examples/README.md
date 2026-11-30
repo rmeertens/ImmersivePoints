@@ -92,6 +92,17 @@ jupyter notebook sports_tracking_visualization.ipynb
 
 ---
 
+## Sequences
+
+[`sequences/generate_sequences.py`](sequences/generate_sequences.py) makes the animated examples on the site: a simulated lidar drive with per-frame boxes, a galaxy merger and looping ocean waves. Each folder holds one Cloudini file per frame and a `scene.json` that the viewer opens with `oculus.html?config=/examples/sequences/<name>/scene.json`. It needs NumPy, and Node.js 18+ for the Cloudini compression.
+
+```bash
+python3 examples/sequences/generate_sequences.py            # all three
+python3 examples/sequences/generate_sequences.py ocean_waves
+```
+
+---
+
 ## Legacy Examples
 
 These examples were created for the original version of ImmersivePoints:

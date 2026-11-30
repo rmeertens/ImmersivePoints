@@ -200,6 +200,63 @@
 
                 <hr class="my-5">
 
+                <h2>Sequence Examples</h2>
+                <p class="lead">Point clouds that change over time. Each frame is its own file, listed in a scene config that the viewer plays back. Press space to pause and the arrow keys to step; in VR, A/X pauses and B/Y steps.</p>
+                <p>All three are synthetic, made by <a href="https://github.com/rmeertens/ImmersivePoints/blob/master/examples/sequences/generate_sequences.py">generate_sequences.py</a>, which shows how to write the frames and the config. See <a href="upload.html#sequences">Sequences</a> for the format.</p>
+
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <img src="images/sequence_lidar.gif" class="card-img-top" loading="lazy" decoding="async" alt="Simulated lidar sequence with moving cars, cyclists and pedestrians">
+                            <div class="card-body">
+                                <h5 class="card-title">🚗 Lidar Drive</h5>
+                                <p class="card-text">A simulated 32-beam lidar on a car driving through a city street, with a box around every car, cyclist and pedestrian in each frame. The road is the floor, so in VR you stand in the street.</p>
+                                <ul class="small">
+                                    <li>80 frames at 10 fps</li>
+                                    <li>Points and boxes for every frame</li>
+                                    <li>Boxes colored by class: car, cyclist, pedestrian</li>
+                                </ul>
+                                <a href="oculus.html?config=/examples/sequences/lidar_drive/scene.json" class="btn btn-primary">View in VR</a>
+                                <a href="https://github.com/rmeertens/ImmersivePoints/blob/master/examples/sequences/lidar_drive/scene.json" class="btn btn-outline-secondary">Scene config</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <img src="images/sequence_galaxy.gif" class="card-img-top" loading="lazy" decoding="async" alt="Two galaxies colliding">
+                            <div class="card-body">
+                                <h5 class="card-title">🌌 Galaxy Merger</h5>
+                                <p class="card-text">Two disk galaxies swing past each other and pull out long tidal tails, from a small N-body simulation.</p>
+                                <ul class="small">
+                                    <li>120 frames at 15 fps</li>
+                                    <li>10,000 stars, colored by galaxy</li>
+                                    <li>Yellow cores, so you can follow each galaxy</li>
+                                </ul>
+                                <a href="oculus.html?config=/examples/sequences/galaxy_merger/scene.json" class="btn btn-primary">View in VR</a>
+                                <a href="https://github.com/rmeertens/ImmersivePoints/blob/master/examples/sequences/galaxy_merger/scene.json" class="btn btn-outline-secondary">Scene config</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <img src="images/sequence_ocean.gif" class="card-img-top" loading="lazy" decoding="async" alt="Animated ocean waves">
+                            <div class="card-body">
+                                <h5 class="card-title">🌊 Ocean Waves</h5>
+                                <p class="card-text">A 40 by 40 meter patch of ocean, seen from just above the water, with foam on the crests.</p>
+                                <ul class="small">
+                                    <li>60 frames at 15 fps that loop seamlessly</li>
+                                    <li>28,900 points per frame</li>
+                                    <li>Eight wave trains added together</li>
+                                </ul>
+                                <a href="oculus.html?config=/examples/sequences/ocean_waves/scene.json" class="btn btn-primary">View in VR</a>
+                                <a href="https://github.com/rmeertens/ImmersivePoints/blob/master/examples/sequences/ocean_waves/scene.json" class="btn btn-outline-secondary">Scene config</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
                 <h2>Getting Started</h2>
                 <p>All examples include automatic package installation and inline visualization. Simply open the notebook and run the cells!</p>
 

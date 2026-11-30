@@ -1,0 +1,1210 @@
+{
+ "title": "Galaxy merger",
+ "version": 1,
+ "pointSize": 0.03,
+ "fps": 15.0,
+ "loop": true,
+ "autoplay": true,
+ "frames": [
+  {
+   "label": "step 0",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_000.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 15",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_001.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 30",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_002.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 45",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_003.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 60",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_004.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 75",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_005.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 90",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_006.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 105",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_007.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 120",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_008.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 135",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_009.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 150",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_010.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 165",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_011.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 180",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_012.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 195",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_013.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 210",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_014.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 225",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_015.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 240",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_016.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 255",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_017.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 270",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_018.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 285",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_019.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 300",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_020.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 315",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_021.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 330",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_022.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 345",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_023.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 360",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_024.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 375",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_025.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 390",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_026.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 405",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_027.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 420",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_028.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 435",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_029.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 450",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_030.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 465",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_031.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 480",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_032.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 495",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_033.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 510",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_034.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 525",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_035.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 540",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_036.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 555",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_037.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 570",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_038.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 585",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_039.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 600",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_040.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 615",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_041.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 630",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_042.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 645",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_043.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 660",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_044.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 675",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_045.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 690",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_046.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 705",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_047.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 720",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_048.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 735",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_049.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 750",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_050.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 765",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_051.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 780",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_052.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 795",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_053.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 810",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_054.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 825",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_055.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 840",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_056.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 855",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_057.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 870",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_058.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 885",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_059.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 900",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_060.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 915",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_061.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 930",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_062.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 945",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_063.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 960",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_064.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 975",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_065.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 990",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_066.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1005",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_067.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1020",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_068.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1035",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_069.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1050",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_070.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1065",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_071.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1080",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_072.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1095",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_073.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1110",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_074.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1125",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_075.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1140",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_076.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1155",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_077.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1170",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_078.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1185",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_079.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1200",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_080.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1215",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_081.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1230",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_082.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1245",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_083.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1260",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_084.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1275",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_085.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1290",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_086.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1305",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_087.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1320",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_088.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1335",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_089.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1350",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_090.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1365",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_091.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1380",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_092.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1395",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_093.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1410",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_094.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1425",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_095.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1440",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_096.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1455",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_097.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1470",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_098.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1485",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_099.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1500",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_100.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1515",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_101.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1530",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_102.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1545",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_103.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1560",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_104.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1575",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_105.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1590",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_106.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1605",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_107.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1620",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_108.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1635",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_109.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1650",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_110.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1665",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_111.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1680",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_112.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1695",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_113.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1710",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_114.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1725",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_115.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1740",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_116.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1755",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_117.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1770",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_118.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  },
+  {
+   "label": "step 1785",
+   "points": [
+    {
+     "source": "url",
+     "url": "/examples/sequences/galaxy_merger/frame_119.cldn",
+     "type": "CLOUDINI"
+    }
+   ]
+  }
+ ]
+}
