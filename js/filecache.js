@@ -128,13 +128,25 @@ async function fetchBytes(url, options) {
         }
     }
     const reader = response.body.getReader();
+    // With a known size the data goes straight into one buffer, instead of being kept as chunks
+    // and copied at the end, which needs twice the memory. Content-Length is the compressed
+    // size when the server compresses the response, so then this falls back to chunks.
+    let whole = total && !response.headers.get('Content-Encoding') ? new Uint8Array(total) : null;
     const chunks = [];
     let received = 0;
     try {
         for (;;) {
             const { done, value } = await reader.read();
             if (done) break;
-            chunks.push(value);
+            if (whole && received + value.length <= whole.length) {
+                whole.set(value, received);
+            } else {
+                if (whole) {
+                    chunks.push(whole.subarray(0, received));
+                    whole = null;
+                }
+                chunks.push(value);
+            }
             received += value.length;
             arm();
             if (options.onProgress && total) options.onProgress(Math.min(100, (received / total) * 100));
@@ -144,6 +156,7 @@ async function fetchBytes(url, options) {
     } finally {
         clearTimeout(timer);
     }
+    if (whole) return received === whole.length ? whole.buffer : whole.slice(0, received).buffer;
     const bytes = new Uint8Array(received);
     let offset = 0;
     for (const chunk of chunks) {

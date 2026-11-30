@@ -108,6 +108,8 @@ export function expandFrames(config) {
 }
 
 // Converts ImmersivePoints floats (XYZ, XYZI or XYZRGB rows) to position and color arrays.
+// `floats` is a Float32Array or the raw file (big-endian float32, as an ArrayBuffer or view),
+// which is read in place so a large cloud is not copied first. Colors come out as RGB bytes.
 // XYZ points are colored by height, blue (low) to red (high). upIndex is the up axis:
 // 2 for Z up (the default), 1 for Y up.
 export function floatsToPointArrays(floats, pointType, upIndex) {
@@ -115,24 +117,31 @@ export function floatsToPointArrays(floats, pointType, upIndex) {
     var type = String(pointType || '').toUpperCase();
     var ppr = POINTS_PER_ROW[type];
     if (!ppr) throw new Error('Unknown point type "' + pointType + '": expected XYZ, XYZI, XYZRGB or CLOUDINI');
-    if (floats.length === 0) throw new Error('The point cloud is empty');
-    if (floats.length % ppr !== 0) {
-        throw new Error((floats.length * 4) + ' bytes cannot be divided into ' + type + ' points (' + ppr + ' float32 values each)');
+    var view = floats instanceof Float32Array ? null
+        : ArrayBuffer.isView(floats) ? new DataView(floats.buffer, floats.byteOffset, floats.byteLength)
+        : new DataView(floats);
+    var bytes = view ? view.byteLength : floats.length * 4;
+    if (bytes % 4 !== 0) throw new Error('File size (' + bytes + ' bytes) is not a multiple of 4: not a float32 file');
+    var length = bytes / 4;
+    if (length === 0) throw new Error('The point cloud is empty');
+    if (length % ppr !== 0) {
+        throw new Error(bytes + ' bytes cannot be divided into ' + type + ' points (' + ppr + ' float32 values each)');
     }
-    var count = floats.length / ppr;
+    var get = view ? function (k) { return view.getFloat32(k * 4, false); } : function (k) { return floats[k]; };
+    var count = length / ppr;
     var positions = new Float32Array(count * 3);
-    var colors = new Float32Array(count * 3);
+    var colors = new Uint8Array(count * 3);
+    var rgb = new Float32Array(3);
     for (var i = 0; i < count; i++) {
         var row = i * ppr;
-        positions[i * 3] = floats[row];
-        positions[i * 3 + 1] = floats[row + 1];
-        positions[i * 3 + 2] = floats[row + 2];
+        positions[i * 3] = get(row);
+        positions[i * 3 + 1] = get(row + 1);
+        positions[i * 3 + 2] = get(row + 2);
         if (type === 'XYZI') {
-            hueToRGB(floats[row + 3], colors, i * 3);
+            hueToRGB(get(row + 3), rgb, 0);
+            setColor(colors, i * 3, rgb[0], rgb[1], rgb[2]);
         } else if (type === 'XYZRGB') {
-            colors[i * 3] = floats[row + 3];
-            colors[i * 3 + 1] = floats[row + 4];
-            colors[i * 3 + 2] = floats[row + 5];
+            setColor(colors, i * 3, get(row + 3), get(row + 4), get(row + 5));
         }
     }
     if (type === 'XYZ') {
@@ -142,10 +151,18 @@ export function floatsToPointArrays(floats, pointType, upIndex) {
         var span = range[1] - range[0] || 1;
         for (var p = 0; p < count; p++) {
             var t = Math.min(1, Math.max(0, (heights[p] - range[0]) / span));
-            hueToRGB(0.7 * (1 - t), colors, p * 3);
+            hueToRGB(0.7 * (1 - t), rgb, 0);
+            setColor(colors, p * 3, rgb[0], rgb[1], rgb[2]);
         }
     }
     return { count: count, positions: positions, colors: colors };
+}
+
+// Stores an RGB color in 0..1 as bytes.
+function setColor(colors, i, r, g, b) {
+    colors[i] = Math.min(255, Math.max(0, r * 255 + 0.5));
+    colors[i + 1] = Math.min(255, Math.max(0, g * 255 + 0.5));
+    colors[i + 2] = Math.min(255, Math.max(0, b * 255 + 0.5));
 }
 
 // Loads frames in the background and steps through them over time.
