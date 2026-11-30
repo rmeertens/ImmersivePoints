@@ -116,7 +116,7 @@ def encode_paths(paths):
 def viewer_link(points=None, url=None, point_type=None, point_size=None,
                 bboxes_url=None, lines_url=None, auto_rotate=False, show_axes=False, version=None,
                 point_shape=None, background=None, paths=None, path_trail=None, legend=None,
-                shapes=None):
+                shapes=None, texts=None):
     """Build a viewer link.
 
     points: numpy array embedded in the link itself (good up to roughly 30k points).
@@ -130,6 +130,8 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
     shapes: circles, rectangles, polygons and lines between points, as a list of dicts, e.g.
             [{"type": "circle", "center": [0, 0, 0], "radius": [10, 20, 30], "label": True}]
             for distance rings, or {"type": "rectangle", "corners": [[x1, y1, z], [x2, y2, z]]}.
+    texts:  words placed in the scene, e.g. [{"text": "Loading dock", "position": [12, -4, 2]}];
+            add "flat": True to lay one on the ground, "size" for a height in scene units.
     legend: labeled colors shown in the top right, e.g. {"Car": "#26bfff", "Odometry": "orange"},
             or a list of {"label", "color", "shape"} dicts (shape: square, circle or line).
     version: any text; viewers cache hosted files (url=, bboxes_url=, lines_url=) until it changes.
@@ -163,6 +165,9 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
     if shapes:
         config["shapes"] = [dict(s, **{k: np.asarray(v).tolist() for k, v in s.items()
                                        if isinstance(v, np.ndarray)}) for s in shapes]
+    if texts:
+        config["texts"] = [dict(t, **{k: np.asarray(v).tolist() for k, v in t.items()
+                                      if isinstance(v, np.ndarray)}) for t in texts]
     if legend:
         config["legend"] = ([{"label": str(k), "color": v} for k, v in legend.items()]
                             if isinstance(legend, dict) else list(legend))

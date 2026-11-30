@@ -802,6 +802,33 @@
 
         <hr>
 
+        <h2 id="texts">Text</h2>
+        <p>Words placed in the scene. Add them to a JSON config with a <code>"texts"</code> list:</p>
+        <div class="format-card">
+            <pre>"texts": [
+  { "text": "Loading dock", "position": [12, -4, 2] },
+  { "text": "Car 12\nspeed 8.2 m/s", "position": [20, 3, 2], "color": "#26bfff",
+    "background": "rgba(0, 0, 0, 0.6)", "anchor": "left", "align": "left" },
+  { "text": "LANE 1", "position": [5, -1.75, 0.05], "flat": true, "size": 1.5, "color": "yellow" }
+]</pre>
+            <table class="format-table">
+                <thead><tr><th>Field</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td class="field-name">text</td><td class="field-type">text</td><td>The words. <code>\n</code> starts a new line.</td></tr>
+                    <tr><td class="field-name">position</td><td class="field-type">[x, y, z]</td><td>Where it goes, in your data's axes.</td></tr>
+                    <tr><td class="field-name">color</td><td class="field-type">CSS color or [r, g, b]</td><td>Text color. Default white, with a dark outline.</td></tr>
+                    <tr><td class="field-name">background</td><td class="field-type">CSS color</td><td>A box behind the text, such as <code>rgba(0, 0, 0, 0.6)</code>.</td></tr>
+                    <tr><td class="field-name">size</td><td class="field-type">number &gt; 0</td><td>Height of one line in your data's units. Without it, text keeps the same size on screen.</td></tr>
+                    <tr><td class="field-name">flat, yaw</td><td class="field-type">true, radians</td><td>Lay the text on the ground like a road marking, reading left to right for someone facing forward, turned by <code>yaw</code>. Flat text is sized in your data's units (default 1).</td></tr>
+                    <tr><td class="field-name">anchor</td><td class="field-type">bottom, center, top, left, right, bottom-left, ...</td><td>Which point of the text sits on <code>position</code>. Default <code>bottom</code>.</td></tr>
+                    <tr><td class="field-name">align</td><td class="field-type">left, center, right</td><td>How several lines line up. Default <code>center</code>.</td></tr>
+                </tbody>
+            </table>
+            <p class="mb-0">A frame of a <a href="#sequences">sequence</a> can have its own <code>"texts"</code>, for per-frame notes such as track ids. Shapes have their own <a href="#shapes">labels</a>.</p>
+        </div>
+
+        <hr>
+
         <h2 id="paths">Paths (trajectories)</h2>
         <p>A path shows where something has been, such as your robot's odometry or the tracks of vehicles and people you observed. The viewer draws a tube through the poses, a dot at every pose and an arrow at the newest one, pointing the way it was going. Add paths to a JSON config with a <code>"paths"</code> list:</p>
         <div class="format-card">

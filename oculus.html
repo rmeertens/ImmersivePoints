@@ -1316,6 +1316,9 @@ function loadSceneConfig(decodedData){
     if(decodedData.shapes !== undefined){
         addShapes(decodedData.shapes);
     }
+    if(decodedData.texts !== undefined){
+        addTexts(decodedData.texts);
+    }
     if("objects" in decodedData){
         var objectsToLoad = decodedData['objects']; 
         startLoadingObjects(objectsToLoad); 
@@ -1686,27 +1689,71 @@ function buildPaths(tracks, entry){
 var LABEL_SCREEN_SIZE = 0.025;
 
 // size: the label's height in scene units, or null to keep it the same size on screen.
-function labelSprite(text, color, size){
-    var fontSize = 64, pad = 14;
+// Draws text on a canvas: one or more lines ('\n' splits them), in `color` (a THREE.Color),
+// with a dark outline, or on a box of `background` (a CSS color) when one is given.
+// Returns the canvas and its number of lines.
+var TEXT_FONT_SIZE = 64;
+var TEXT_PAD = 14;
+var TEXT_LINE_HEIGHT = Math.round(TEXT_FONT_SIZE * 1.2);
+
+// The height in scene units of a drawn text, given the height of a one-line text: more lines
+// make it taller, but each line stays the same size.
+function textHeight(canvas, oneLine){
+    return oneLine * canvas.height / (TEXT_LINE_HEIGHT + 2 * TEXT_PAD);
+}
+function textCanvas(text, color, background, align){
+    var pad = TEXT_PAD, lineHeight = TEXT_LINE_HEIGHT;
+    var lines = String(text).split(/\r?\n/);
     var canvas = document.createElement('canvas');
     var ctx = canvas.getContext('2d');
-    var font = 'bold ' + fontSize + 'px -apple-system, "Segoe UI", Arial, sans-serif';
+    var font = 'bold ' + TEXT_FONT_SIZE + 'px -apple-system, "Segoe UI", Arial, sans-serif';
     ctx.font = font;
-    canvas.width = Math.ceil(ctx.measureText(text).width) + pad * 2;
-    canvas.height = fontSize + pad * 2;
+    var widths = lines.map(function(line){ return ctx.measureText(line).width; });
+    var textWidth = Math.max.apply(null, widths.concat([1]));
+    canvas.width = Math.ceil(textWidth) + pad * 2 + (background ? pad : 0);
+    canvas.height = lines.length * lineHeight + pad * 2;
+    if(background){
+        ctx.fillStyle = background;
+        var r = 18, w = canvas.width, h = canvas.height;
+        ctx.beginPath();
+        ctx.moveTo(r, 0); ctx.arcTo(w, 0, w, h, r); ctx.arcTo(w, h, 0, h, r); ctx.arcTo(0, h, 0, 0, r); ctx.arcTo(0, 0, w, 0, r);
+        ctx.closePath();
+        ctx.fill();
+    }
     ctx.font = font;
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 10;
     ctx.strokeStyle = 'rgba(0, 0, 0, 0.75)';  // a dark outline keeps it readable on any background
-    ctx.strokeText(text, pad, canvas.height / 2);
     ctx.fillStyle = '#' + color.getHexString();
-    ctx.fillText(text, pad, canvas.height / 2);
+    var left = pad + (background ? pad / 2 : 0);
+    lines.forEach(function(line, i){
+        var x = align === 'center' ? (canvas.width - widths[i]) / 2 : align === 'right' ? canvas.width - left - widths[i] : left;
+        var y = pad + lineHeight * (i + 0.5);
+        if(!background){
+            ctx.strokeText(line, x, y);
+        }
+        ctx.fillText(line, x, y);
+    });
+    return { canvas: canvas, lines: lines.length };
+}
+
+function canvasTexture(canvas){
     var texture = new THREE.CanvasTexture(canvas);
     texture.minFilter = THREE.LinearFilter;
-    var sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false, sizeAttenuation: !!size }));
-    sprite.center.set(0.5, 0);  // stands on its anchor point
-    var height = size || LABEL_SCREEN_SIZE;
+    return texture;
+}
+
+// A label that always faces the viewer. size: the height of a one-line label in scene units,
+// or null to keep it the same size on screen. center: which point of the label sits on its
+// position, as fractions of its width and height (0.5, 0 is the middle of the bottom edge).
+function labelSprite(text, color, size, options){
+    var opts = options || {};
+    var drawn = textCanvas(text, color, opts.background, opts.align);
+    var canvas = drawn.canvas;
+    var sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTexture(canvas), transparent: true, depthWrite: false, sizeAttenuation: !!size }));
+    sprite.center.set(opts.center ? opts.center[0] : 0.5, opts.center ? opts.center[1] : 0);
+    var height = textHeight(canvas, size || LABEL_SCREEN_SIZE);
     sprite.scale.set(height * canvas.width / canvas.height, height, 1);
     return sprite;
 }
@@ -1747,6 +1794,116 @@ function buildShapeObject(shape){
 
 // Builds the shapes once this script has finished running (a config can be read before the
 // code below it has set up), like everything else that loads.
+// ---------- Texts: words placed in the scene ----------
+//
+//   "texts": [ { "text": "Loading dock", "position": [12, -4, 2] },
+//              { "text": "Lane 1", "position": [5, -1.75, 0.05], "flat": true, "size": 1.2, "yaw": 0 },
+//              { "text": "Car 12\nspeed 8 m/s", "position": [20, 3, 2], "color": "#26bfff",
+//                "background": "rgba(0, 0, 0, 0.6)", "anchor": "left" } ]
+//
+// Text faces the viewer and keeps the same size on screen unless "size" gives the height of a
+// one-line text in scene units. "flat": true lays it in the ground plane instead, like a road
+// marking that reads left to right for someone facing forward, turned by "yaw" (radians around
+// the up axis); flat text is sized in scene units ("size", default 1).
+// "anchor" says which point of the text sits on "position": bottom (the default), center, top,
+// left or right. "align" lines up several lines: left, center (the default) or right.
+var TEXT_ANCHORS = {
+    bottom: [0.5, 0], center: [0.5, 0.5], top: [0.5, 1], left: [0, 0.5], right: [1, 0.5],
+    'bottom-left': [0, 0], 'bottom-right': [1, 0], 'top-left': [0, 1], 'top-right': [1, 1]
+};
+
+function buildTextObject(entry){
+    if(!entry || entry.text === undefined || entry.text === null || String(entry.text) === ''){
+        throw new Error('needs a "text"');
+    }
+    var position = entry.position || [0, 0, 0];
+    if(!Array.isArray(position) || position.length < 3 || !position.slice(0, 3).map(Number).every(isFinite)){
+        throw new Error('"position" must be [x, y, z]');
+    }
+    var color = (entry.color !== undefined && pathColorOption(entry.color)) || new THREE.Color(0xffffff);
+    var background = entry.background ? parseCssColorWithAlpha(entry.background) : null;
+    var anchorName = String(entry.anchor || 'bottom').toLowerCase();
+    var anchor = TEXT_ANCHORS[anchorName];
+    if(!anchor){
+        console.warn('Text anchor "' + entry.anchor + '" is not one of ' + Object.keys(TEXT_ANCHORS).join(', ') + ': using bottom');
+        anchor = TEXT_ANCHORS.bottom;
+    }
+    var align = ['left', 'center', 'right'].indexOf(entry.align) !== -1 ? entry.align : 'center';
+    var size = positiveNumber(entry.size);
+
+    if(!entry.flat){
+        var sprite = labelSprite(String(entry.text), color, size, { background: background, align: align, center: anchor });
+        sprite.position.set(Number(position[0]), Number(position[1]), Number(position[2]));
+        return sprite;
+    }
+
+    // Flat text: a plane in the ground that reads left to right for someone facing forward, like
+    // a road marking: its baseline runs to the right and its top points ahead. "yaw" turns it.
+    var drawn = textCanvas(String(entry.text), color, background, align);
+    var height = textHeight(drawn.canvas, size || 1);
+    var width = height * drawn.canvas.width / drawn.canvas.height;
+    var geometry = new THREE.PlaneBufferGeometry(width, height);
+    geometry.translate((0.5 - anchor[0]) * width, (0.5 - anchor[1]) * height, 0);
+    var mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+        map: canvasTexture(drawn.canvas), transparent: true, depthWrite: false, side: THREE.DoubleSide
+    }));
+    var upIndex = AXES[axes].upIndex;
+    var up = new THREE.Vector3().setComponent(upIndex, 1);
+    if(upIndex === 1){
+        // Y up, forward is -Z: lay the plane from XY onto XZ with its top toward -Z.
+        mesh.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
+    }
+    else{
+        // Z up, forward is +X: the plane is already in XY; turn its top to +X and its right to -Y.
+        mesh.quaternion.setFromAxisAngle(up, -Math.PI / 2);
+    }
+    var yaw = new THREE.Quaternion().setFromAxisAngle(up, Number(entry.yaw) || 0);
+    mesh.quaternion.premultiply(yaw);
+    mesh.position.set(Number(position[0]), Number(position[1]), Number(position[2]));
+    return mesh;
+}
+
+// Like parseCssColor, but keeps transparency (for text backgrounds): returns a CSS color string.
+function parseCssColorWithAlpha(value){
+    if(Array.isArray(value) && value.length >= 3){
+        var c = value.map(Number);
+        return 'rgba(' + [c[0], c[1], c[2]].map(function(v){ return Math.round(Math.min(1, Math.max(0, v)) * 255); }).join(', ') + ', ' + (c.length > 3 ? c[3] : 1) + ')';
+    }
+    var text = String(value).trim();
+    if(/^[0-9a-f]{3,8}$/i.test(text)){
+        text = '#' + text;
+    }
+    if(window.CSS && CSS.supports && !CSS.supports('color', text)){
+        console.warn('Ignoring text background ' + JSON.stringify(value) + ': use a CSS color such as rgba(0, 0, 0, 0.6)');
+        return null;
+    }
+    return text;
+}
+
+// Adds texts once this script has finished running, like shapes.
+function addTexts(texts, target){
+    if(!Array.isArray(texts)){
+        console.warn('Ignoring "texts": it must be a list of { "text": ..., "position": [x, y, z] }');
+        return;
+    }
+    Promise.resolve().then(function(){
+        texts.forEach(function(entry){
+            try{
+                var object = buildTextObject(entry);
+                if(target){
+                    target.add(object);
+                }
+                else{
+                    addToWorld(object);
+                }
+            }
+            catch(error){
+                console.warn('Skipping text ' + JSON.stringify(entry) + ': ' + error.message);
+            }
+        });
+    });
+}
+
 function addShapes(shapes, target){
     if(!Array.isArray(shapes)){
         console.warn('Ignoring "shapes": it must be a list of shapes');
@@ -2210,6 +2367,9 @@ function loadSequenceFrame(frame){
     });
     if(frame.shapes){
         addShapes(frame.shapes, group);
+    }
+    if(frame.texts){
+        addTexts(frame.texts, group);
     }
     return Promise.all(jobs).then(function(){ return group; });
 }
