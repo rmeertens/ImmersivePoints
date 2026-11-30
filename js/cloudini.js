@@ -104,15 +104,24 @@ export function parseHeaderYAML(text) {
 
 function writeBytes(mod, bytes) {
     const ptr = mod._malloc(Math.max(bytes.length, 1));
-    if (!ptr) throw new Error('Out of WebAssembly memory (' + bytes.length + ' bytes requested)');
+    if (!ptr) throw outOfMemory(bytes.length);
     mod.HEAPU8.set(bytes, ptr);
     return ptr;
 }
 
 function allocate(mod, size) {
     const ptr = mod._malloc(Math.max(size, 1));
-    if (!ptr) throw new Error('Out of WebAssembly memory (' + size + ' bytes requested); the point cloud is too large to process in the browser');
+    if (!ptr) throw outOfMemory(size);
     return ptr;
+}
+
+// The Cloudini WebAssembly build is limited to 128 MB of memory (its MAXIMUM_MEMORY link flag),
+// which holds both the compressed and the decompressed cloud: about 5 million points to decode
+// and 3 million to encode.
+function outOfMemory(size) {
+    return new Error('Out of WebAssembly memory (' + (size / 1e6).toFixed(0) + ' MB more requested): Cloudini in the ' +
+        'browser is limited to 128 MB, about 5 million points. Use an uncompressed .xyz, .xyzi or .xyzrgb file ' +
+        'for larger point clouds, or split the cloud into several files.');
 }
 
 // Reads just the header of a Cloudini buffer (works for YAML and binary headers).
