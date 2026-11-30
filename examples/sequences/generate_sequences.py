@@ -53,9 +53,13 @@ def write_scene(name, frames, fps, title, point_size, extra=None):
         f.write('\n')
 
 
+RAW = False  # set by --raw: frames stay .xyzrgb instead of being compressed to .cldn
+
+
 def frame_entry(name, index, label, has_boxes=False):
-    url = '%s/%s/frame_%03d.cldn' % (SITE_PATH, name, index)
-    frame = {'label': label, 'points': [{'source': 'url', 'url': url, 'type': 'CLOUDINI'}]}
+    ext, kind = ('xyzrgb', 'XYZRGB') if RAW else ('cldn', 'CLOUDINI')
+    url = '%s/%s/frame_%03d.%s' % (SITE_PATH, name, index, ext)
+    frame = {'label': label, 'points': [{'source': 'url', 'url': url, 'type': kind}]}
     if has_boxes:
         frame['bboxes'] = [{'source': 'url', 'url': '%s/%s/boxes_%03d.bbox' % (SITE_PATH, name, index)}]
     return frame
@@ -446,6 +450,8 @@ def main():
     unknown = sorted(set(args.names) - set(SEQUENCES))
     if unknown:
         parser.error('unknown sequence %s' % ', '.join(unknown))
+    global RAW
+    RAW = args.raw
     for name in args.names or SEQUENCES:
         generate, resolution = SEQUENCES[name]
         generate()
