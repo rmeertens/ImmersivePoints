@@ -744,6 +744,7 @@
                     <tr><td class="field-name">axes</td><td class="field-type">flu, threejs</td><td><code>flu</code> (default): X forward, Y left, Z up. <code>threejs</code>: show the data as stored, for files made for the older convention. See <a href="#coordinates">Coordinate system</a>.</td></tr>
                     <tr><td class="field-name">pointSize</td><td class="field-type">number &gt; 0</td><td>Point diameter in your data's units (usually meters). Default <code>0.02</code>. See <a href="#point-size">Point size</a>.</td></tr>
                     <tr><td class="field-name">pointShape</td><td class="field-type">square, circle, sphere, diamond, ring, cross, star</td><td>Shape of the points. Default <code>square</code>. See <a href="#point-shape">Point shape and background</a>.</td></tr>
+                    <tr><td class="field-name">rings</td><td class="field-type">10,20,30 or 10-50/10</td><td>Distance rings around the origin, labeled with their radius. See <a href="#shapes">Shapes</a>.</td></tr>
                     <tr><td class="field-name">legend</td><td class="field-type">label:color,...</td><td>A legend in the top right, such as <code>Car:26bfff,Odometry:ff9f1a:line</code>, or a URL-encoded JSON list. See <a href="#legend">Legend</a>.</td></tr>
                     <tr><td class="field-name">legendTitle</td><td class="field-type">text</td><td>A title for the legend.</td></tr>
                     <tr><td class="field-name">background</td><td class="field-type">CSS color</td><td>Background color, such as <code>black</code> or <code>202020</code>. Default dark blue.</td></tr>
@@ -772,6 +773,31 @@
                     <tr><td class="field-name">X2, Y2, Z2</td><td class="field-type">float32 × 3</td><td>End point of the line</td></tr>
                 </tbody>
             </table>
+        </div>
+
+        <hr>
+
+        <h2 id="shapes">Shapes: circles, rectangles, polygons and lines</h2>
+        <p>Flat shapes drawn between points in the scene: distance rings around a vehicle, the boundary of a region you want to annotate, or a line that measures a gap. Add them to a JSON config with a <code>"shapes"</code> list; no file is needed.</p>
+        <div class="format-card">
+            <pre>"shapes": [
+  { "type": "circle", "center": [0, 0, 0], "radius": [10, 20, 30], "label": true },
+  { "type": "rectangle", "corners": [[5, -2, 0], [15, 4, 0]], "color": "yellow", "fill": 0.2, "label": "Annotate here" },
+  { "type": "square", "center": [20, 0, 0], "size": 4, "yaw": 0.3 },
+  { "type": "polygon", "points": [[0, 0, 0], [4, 0, 0], [5, 3, 0], [1, 4, 0]], "fill": 0.2, "label": true },
+  { "type": "line", "points": [[0, 0, 0], [12, 5, 0]], "label": true }
+]</pre>
+            <table class="format-table">
+                <thead><tr><th>Type</th><th>Fields</th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td class="field-name">circle</td><td class="field-type">center, radius or through, normal</td><td>A ring, flat around the up axis. <code>radius</code> can be a list for several rings; <code>through</code> is a point on the circle instead of a radius; <code>normal</code> tilts it.</td></tr>
+                    <tr><td class="field-name">rectangle, square</td><td class="field-type">corners, or center, size, yaw</td><td>Two opposite <code>corners</code> (flat, at the height of the first), or a <code>center</code> with <code>size</code> (<code>[length, width]</code>, or one number for a square) and an optional <code>yaw</code> in radians.</td></tr>
+                    <tr><td class="field-name">polygon</td><td class="field-type">points</td><td>Three or more corners, closed automatically. Concave shapes are fine.</td></tr>
+                    <tr><td class="field-name">line</td><td class="field-type">points</td><td>Two or more points: a ruler or a polyline.</td></tr>
+                </tbody>
+            </table>
+            <p>Every shape takes <code>color</code> (default white), <code>width</code> (outline thickness), <code>fill</code> (opacity of the inside, 0 to 1; default 0 for an outline only) and <code>label</code>: <code>true</code> writes its measurement (radius, length, length &times; width or area), and text writes that text. Labels keep the same size on screen; <code>labelSize</code> makes them a fixed height in your data's units instead. Measurements use <code>"unit"</code> from the config (default <code>m</code>). A frame of a sequence can have its own <code>"shapes"</code>.</p>
+            <p class="mb-0"><strong>Distance rings from a link:</strong> <code>&amp;rings=10,20,30</code> or <code>&amp;rings=10-50/10</code> draws labeled rings around the origin, without a config.</p>
         </div>
 
         <hr>

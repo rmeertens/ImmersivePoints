@@ -2685,5 +2685,25 @@
     "shape": "line"
    }
   ]
- }
+ },
+ "shapes": [
+  {
+   "type": "circle",
+   "center": [
+    0,
+    0,
+    0.02
+   ],
+   "radius": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "label": true,
+   "color": "#d0d0d0",
+   "width": 0.06
+  }
+ ]
 }
