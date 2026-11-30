@@ -121,6 +121,14 @@ Don't swap columns to make Y point up: that mirrors the scene. Files made for th
 
 `pointSize` is a point's diameter in your data's units (usually meters), drawn at its real perspective size on desktop and in VR. The default is `0.02`. Set it with `&pointSize=0.05` in a link, or `"pointSize"` in a JSON config: at the top level for every cloud, or on a points entry for that cloud. While viewing, use the Point size buttons, the `+`/`-`/`0` keys, or hold the right (bigger) or left (smaller) grip in VR.
 
+### Point shape and background
+
+Points are squares by default. `&pointShape=circle` (or `"pointShape"` at the top level of a JSON config) draws them as `circle`, `sphere` (a lit ball, which helps to see depth), `diamond`, `ring`, `cross` or `star`. The size stays the diameter, so a circle of size 0.05 is 5 cm across.
+
+The background is blue by default. Set it with `&background=` or `"background"` in a JSON config, using any CSS color: `black`, `white`, `202020`, `rgb(32, 32, 32)`. In a link, write a hex color without the `#` (or as `%23202020`): a bare `#` starts the URL fragment. URL parameters win over the config.
+
+While viewing, the Shape menu and Background color picker under the point size change both, as do the `S` and `B` keys (with Shift to go back) and, in VR, pressing the right (shape) or left (background) thumbstick.
+
 ### Caching with a version
 
 Add `&version=3` to a link, or `"version"` to a JSON config, and viewers keep the files in their browser: the next visit loads them without downloading. Change the version after updating a file and every viewer downloads it again and discards the old copy. A top-level `"version"` covers every file in the config; a `"version"` on one entry covers just that file. Without a version nothing is cached. See [Caching](https://immersivepoints.meertens.dev/upload.html#caching).
@@ -153,7 +161,7 @@ Explore pre-loaded datasets:
 
 ### Your own files
 
-Host the file anywhere that serves it over HTTPS with CORS allowed, then open `https://immersivepoints.meertens.dev/oculus.html?url=<your file URL>`. Presigned or other URLs with their own query string can be pasted unencoded, as long as `url=` comes last (or is followed only by other viewer parameters, such as `mode`, `frames`, `pointSize` or `version`). Add `&mode=xyzi`, `xyzrgb` or `cloudini` when the file extension doesn't give the format.
+Host the file anywhere that serves it over HTTPS with CORS allowed, then open `https://immersivepoints.meertens.dev/oculus.html?url=<your file URL>`. Presigned or other URLs with their own query string can be pasted unencoded, as long as `url=` comes last (or is followed only by other viewer parameters, such as `mode`, `frames`, `pointSize`, `pointShape`, `background` or `version`). Add `&mode=xyzi`, `xyzrgb` or `cloudini` when the file extension doesn't give the format.
 
 ### Sequences
 
@@ -181,6 +189,8 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 | `base64=<base64>` | Inline XYZI points (or an inline Cloudini file). |
 | `frames=0-199`, `fps=10` | Frames of a `url=` sequence (a range, or a count such as `200`), and playback speed. |
 | `pointSize=0.02` | Point diameter in data units. |
+| `pointShape=circle` | Point shape: `square` (default), `circle`, `sphere`, `diamond`, `ring`, `cross` or `star`. |
+| `background=black` | Background color: a CSS color name, a hex value (`202020`, or `%23202020` with the `#` encoded), `rgb()` or `hsl()`. |
 | `version=<text>` | Keep the files in the viewer's browser until the version changes. |
 | `axes=threejs` | Read the data as X right, Y up, Z toward the viewer (older files). |
 | `showAxes=true` | Draw the axes: X red, Y green, Z blue. |
@@ -198,7 +208,7 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
   "lines":   [{"source": "url", "url": "https://example.com/scan.lines"}],
   "objects": [{"source": "url", "url": "https://example.com/car.glb",
                "position": [1, 2, 0], "rotation": [0, 0, 1.57], "scale": [1, 1, 1]}],
-  "pointSize": 0.02, "version": "3", "axes": "flu"
+  "pointSize": 0.02, "pointShape": "circle", "background": "#000000", "version": "3", "axes": "flu"
 }
 ```
 
@@ -211,6 +221,8 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 | Look around | Drag to rotate, right-drag or arrow keys to pan, scroll to zoom | Move your head; one thumbstick turns |
 | Move | | The other thumbstick; one trigger flies forward, the other backward |
 | Point size | `+` / `-` / `0`, or the Point size buttons | Hold the right grip (bigger) or left grip (smaller) |
+| Point shape | `S` (`Shift+S` goes back), or the Shape menu | Press the right thumbstick |
+| Background | `B` cycles presets (`Shift+B` goes back), or the Background color picker | Press the left thumbstick |
 | Sequences | Space plays and pauses, left and right arrows step | A/X plays and pauses, B/Y steps |
 
 ### Performance
