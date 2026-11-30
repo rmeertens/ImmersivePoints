@@ -137,6 +137,21 @@ Every shape takes `color` (default white), `width` (outline thickness), `fill` (
 
 For a lidar scan opened straight from a file, `&rings=10,20,30` (or `&rings=10-50/10`) draws labeled distance rings around the origin without a config.
 
+### Text
+
+Words placed in the scene, from a `"texts"` list in a JSON config:
+
+```json
+"texts": [
+  {"text": "Loading dock", "position": [12, -4, 2]},
+  {"text": "Car 12\nspeed 8.2 m/s", "position": [20, 3, 2], "color": "#26bfff",
+   "background": "rgba(0, 0, 0, 0.6)", "anchor": "left", "align": "left"},
+  {"text": "LANE 1", "position": [5, -1.75, 0.05], "flat": true, "size": 1.5, "color": "yellow"}
+]
+```
+
+Text faces the viewer and keeps the same size on screen, so it stays readable from anywhere; `size` makes it a fixed height in scene units instead. `"flat": true` lays it on the ground like a road marking, reading left to right for someone facing forward (+X), turned by `yaw` (radians); flat text is sized in scene units (`size`, default 1). `\n` starts a new line. Other options: `color` (default white), `background` (a box behind the text, any CSS color, transparency allowed), `anchor` (which point of the text sits on `position`: `bottom`, the default, `center`, `top`, `left`, `right` or a corner such as `bottom-left`) and `align` (`left`, `center` or `right` for several lines). A frame of a sequence can have its own `"texts"`, for per-frame notes such as track ids.
+
 ### Paths (trajectories)
 
 A path shows where something has been: your robot's odometry, or the tracks of other vehicles and people you observed. It is drawn as a tube through the poses, with a dot at every pose and an arrow at the newest one, pointing the way it was going. A thin line along the tube keeps it visible from far away.
@@ -268,6 +283,7 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
   "bboxes":  [{"source": "url", "url": "https://example.com/scan.bbox"}],
   "lines":   [{"source": "url", "url": "https://example.com/scan.lines"}],
   "shapes":  [{"type": "circle", "center": [0, 0, 0], "radius": [10, 20, 30], "label": true}],
+  "texts":   [{"text": "Loading dock", "position": [12, -4, 2]}],
   "paths":   [{"source": "url", "url": "https://example.com/odometry.path", "type": "IXYZ"},
               {"points": [[0, 0, 0], [5, 0, 0], [9, 2, 0]], "color": "orange", "width": 0.1}],
   "objects": [{"source": "url", "url": "https://example.com/car.glb",
