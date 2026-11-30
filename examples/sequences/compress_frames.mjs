@@ -3,8 +3,10 @@
 //
 //   node examples/sequences/compress_frames.mjs <folder> [resolution in meters, default 0.005]
 
-import { readdirSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, unlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
 // The vendored build only runs in browsers, so it gets a sandbox that looks like one.
@@ -14,7 +16,11 @@ vm.createContext(sandbox);
 const wasmScript = new URL('../../js/vendor/cloudini/cloudini_wasm_single.js', import.meta.url);
 vm.runInContext(readFileSync(wasmScript, 'utf8') + '\nwindow.CloudiniModule = CloudiniModule;', sandbox);
 globalThis.CloudiniModule = sandbox.CloudiniModule;
-const { encodeCloudini, readImmersiveFloats } = await import('../../js/cloudini.js');
+// Imported through an .mjs copy, since Node before 22 would load the .js file as CommonJS.
+const moduleCopy = join(mkdtempSync(join(tmpdir(), 'cloudini-')), 'cloudini.mjs');
+copyFileSync(new URL('../../js/cloudini.js', import.meta.url), moduleCopy);
+const { encodeCloudini, readImmersiveFloats } = await import(pathToFileURL(moduleCopy).href);
+rmSync(dirname(moduleCopy), { recursive: true });
 
 const folder = process.argv[2];
 const resolution = process.argv[3] ? Number(process.argv[3]) : 0.005;
