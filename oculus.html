@@ -255,6 +255,34 @@
             cursor: pointer;
         }
 
+        /* Full screen button, bottom right */
+        #fullscreen-button {
+            position: fixed;
+            right: 12px;
+            bottom: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background: rgba(20, 30, 70, 0.85);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        #fullscreen-button:hover {
+            background: rgba(45, 60, 120, 0.95);
+        }
+
+        #fullscreen-button svg {
+            width: 20px;
+            height: 20px;
+        }
+
         /* Sequence playback controls */
         #sequence-controls {
             position: fixed;
@@ -608,6 +636,48 @@ function cycleBackground(step){
     setBackground(BACKGROUND_PRESETS[(index + step + BACKGROUND_PRESETS.length) % BACKGROUND_PRESETS.length]);
 }
 
+// Full screen. Hidden where the page can't go full screen (iPhone Safari only allows it for
+// videos). The renderer follows the window size, so the resize handler does the rest.
+var FULLSCREEN_ICONS = {
+    enter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
+    exit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>'
+};
+
+function fullscreenElement(){
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+function toggleFullscreen(){
+    var root = document.documentElement;
+    var request = fullscreenElement()
+        ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+        : (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+    if(request && request.catch){
+        request.catch(function(error){ console.warn('Full screen failed:', error); });
+    }
+}
+
+function createFullscreenButton(){
+    var root = document.documentElement;
+    if(!(root.requestFullscreen || root.webkitRequestFullscreen) || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)){
+        return;
+    }
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'fullscreen-button';
+    document.body.appendChild(button);
+    function update(){
+        var on = !!fullscreenElement();
+        button.innerHTML = on ? FULLSCREEN_ICONS.exit : FULLSCREEN_ICONS.enter;
+        button.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+        button.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    }
+    update();
+    button.addEventListener('click', function(){ toggleFullscreen(); button.blur(); });
+    document.addEventListener('fullscreenchange', update);
+    document.addEventListener('webkitfullscreenchange', update);
+}
+
 function createViewControls(){
     var panel = document.createElement('div');
     panel.id = 'view-controls';
@@ -634,6 +704,9 @@ function createViewControls(){
         }
         if(event.key === 's' || event.key === 'S'){
             cyclePointShape(event.key === 'S' ? -1 : 1);
+        }
+        else if((event.key === 'f' || event.key === 'F') && document.getElementById('fullscreen-button')){
+            toggleFullscreen();
         }
         else if(event.key === 'b' || event.key === 'B'){
             cycleBackground(event.key === 'B' ? -1 : 1);
@@ -1791,6 +1864,7 @@ function init() {
     fadeOutVRButtonWithoutVR( vrButton );
     createPointSizeControls();
     createViewControls();
+    createFullscreenButton();
     
     // Add a white light so controller models are visible
     var light = new THREE.AmbientLight( 0xffffff, 0.5 );
