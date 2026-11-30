@@ -223,6 +223,7 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 | Point size | `+` / `-` / `0`, or the Point size buttons | Hold the right grip (bigger) or left grip (smaller) |
 | Point shape | `S` (`Shift+S` goes back), or the Shape menu | Press the right thumbstick |
 | Background | `B` cycles presets (`Shift+B` goes back), or the Background color picker | Press the left thumbstick |
+| Full screen | `F`, or the button in the bottom right (`Esc` leaves) | |
 | Sequences | Space plays and pauses, left and right arrows step | A/X plays and pauses, B/Y steps |
 
 ### Performance
