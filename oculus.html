@@ -480,6 +480,7 @@
         import { SequencePlayer, expandFrames, isFrameTemplate, parseFrameRange, floatsToPointArrays } from './js/sequence.js';
         import { download, normalizeVersion } from './js/filecache.js';
         import { tracksFromFloats, tracksFromInline, trackColor, trackSpans, ALWAYS } from './js/paths.js';
+        import { buildShape, parseRings } from './js/shapes.js';
 
 var camera, scene, renderer;
 var geometry, material, mesh;
@@ -1139,6 +1140,11 @@ var sequenceRoot = null;
 var clock = new THREE.Clock();
 
 var showAxes = getQueryVariable('showAxes', false);
+
+// Shapes (see addShapes): the unit written after measurements ("unit" in a config), and whether
+// the rings= distance rings were added.
+var shapeUnit = 'm';
+var ringsAdded = false;
 var autoRotate = getQueryVariable('autoRotate', false);
         
 // Start functions        
@@ -1228,6 +1234,12 @@ else{
     startLoadingData(url, "XYZI");
 }        
 
+// rings= for scenes without a config (a config adds them once its settings are read, so they
+// take its point size and unit).
+if(filename || base64_str || !(config_url || json_base64)){
+    addRingsFromURL();
+}
+
 // Loads a JSON scene config: static points, bboxes, lines and objects, plus an optional
 // sequence of frames that plays over time (see js/sequence.js for the format).
 function loadSceneConfig(decodedData){
@@ -1252,6 +1264,10 @@ function loadSceneConfig(decodedData){
     if(decodedData.background !== undefined && getQueryVariable('background', null) === null){
         setBackground(decodedData.background, true);
     }
+    if(decodedData.unit !== undefined && decodedData.unit !== null){
+        shapeUnit = String(decodedData.unit);
+    }
+    addRingsFromURL();
     if(decodedData.legend !== undefined && getQueryVariable('legend', null) === null){
         setLegend(normalizeLegend(decodedData.legend));
         if(getQueryVariable('legendTitle', null) !== null){
@@ -1296,6 +1312,9 @@ function loadSceneConfig(decodedData){
     }
     if(Array.isArray(decodedData.paths)){
         startLoadingPaths(decodedData.paths);
+    }
+    if(decodedData.shapes !== undefined){
+        addShapes(decodedData.shapes);
     }
     if("objects" in decodedData){
         var objectsToLoad = decodedData['objects']; 
@@ -1656,6 +1675,118 @@ function buildPaths(tracks, entry){
     return group;
 }
 
+// ---------- Shapes: circles, rectangles, polygons and lines between points (see js/shapes.js) ----------
+
+// Outlines are drawn like paths (a tube plus a thin line), fills as translucent surfaces and
+// labels as text that always faces the viewer. "unit" in the config is written after
+// measurements in labels (shapeUnit, declared with the other settings near the top).
+
+// A label's height on screen when the shape gives no "labelSize": as an angle (radians), so it
+// reads the same on a monitor and in a headset, at any distance.
+var LABEL_SCREEN_SIZE = 0.025;
+
+// size: the label's height in scene units, or null to keep it the same size on screen.
+function labelSprite(text, color, size){
+    var fontSize = 64, pad = 14;
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    var font = 'bold ' + fontSize + 'px -apple-system, "Segoe UI", Arial, sans-serif';
+    ctx.font = font;
+    canvas.width = Math.ceil(ctx.measureText(text).width) + pad * 2;
+    canvas.height = fontSize + pad * 2;
+    ctx.font = font;
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.75)';  // a dark outline keeps it readable on any background
+    ctx.strokeText(text, pad, canvas.height / 2);
+    ctx.fillStyle = '#' + color.getHexString();
+    ctx.fillText(text, pad, canvas.height / 2);
+    var texture = new THREE.CanvasTexture(canvas);
+    texture.minFilter = THREE.LinearFilter;
+    var sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false, sizeAttenuation: !!size }));
+    sprite.center.set(0.5, 0);  // stands on its anchor point
+    var height = size || LABEL_SCREEN_SIZE;
+    sprite.scale.set(height * canvas.width / canvas.height, height, 1);
+    return sprite;
+}
+
+function buildShapeObject(shape){
+    var built = buildShape(shape, { upIndex: AXES[axes].upIndex, unit: shape.unit !== undefined ? shape.unit : shapeUnit });
+    var color = (shape.color !== undefined && pathColorOption(shape.color)) || new THREE.Color(0xffffff);
+    var group = new THREE.Group();
+
+    var tracks = built.outlines.map(function(outline, index){
+        var points = outline.closed ? outline.points.concat([outline.points[0]]) : outline.points;
+        var positions = new Float32Array(points.length * 3);
+        points.forEach(function(p, i){ positions.set(p, i * 3); });
+        return { id: index, positions: positions, times: null };
+    });
+    group.add(buildPaths(tracks, {
+        width: positiveNumber(shape.width) || 2 * defaultPointSize,
+        color: [color.r, color.g, color.b],
+        markers: false,
+        arrow: false
+    }));
+
+    if(built.fillOpacity && built.fill.length){
+        var fillGeometry = new THREE.BufferGeometry();
+        fillGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(built.fill), 3));
+        group.add(new THREE.Mesh(fillGeometry, new THREE.MeshBasicMaterial({
+            color: color, transparent: true, opacity: built.fillOpacity, side: THREE.DoubleSide, depthWrite: false
+        })));
+    }
+
+    built.labels.forEach(function(label){
+        var sprite = labelSprite(label.text, color, label.size);
+        sprite.position.fromArray(label.position);
+        group.add(sprite);
+    });
+    return group;
+}
+
+// Builds the shapes once this script has finished running (a config can be read before the
+// code below it has set up), like everything else that loads.
+function addShapes(shapes, target){
+    if(!Array.isArray(shapes)){
+        console.warn('Ignoring "shapes": it must be a list of shapes');
+        return;
+    }
+    Promise.resolve().then(function(){ buildShapes(shapes, target); });
+}
+
+function buildShapes(shapes, target){
+    shapes.forEach(function(shape){
+        try{
+            var object = buildShapeObject(shape);
+            if(target){
+                target.add(object);
+            }
+            else{
+                addToWorld(object);
+            }
+        }
+        catch(error){
+            console.warn('Skipping shape ' + JSON.stringify(shape) + ': ' + error.message);
+        }
+    });
+}
+
+// rings=10,20,30 (or 10-50/10): distance rings around the origin, labeled with their radius.
+function addRingsFromURL(){
+    var param = getQueryVariable('rings', null);
+    if(param === null || ringsAdded){
+        return;
+    }
+    ringsAdded = true;
+    try{
+        addShapes([{ type: 'circle', center: [0, 0, 0], radius: parseRings(param), label: true, color: '#e6e6e6' }]);
+    }
+    catch(error){
+        console.warn('Ignoring rings=' + param + ': ' + error.message);
+    }
+}
+
 // Reads one "paths" entry: inline "points", or float32 rows from a url or base64.
 // `index` is the entry's place in its list, the track id (and so the color) of inline points.
 function loadPathTracks(entry, index){
@@ -1749,7 +1880,7 @@ function getSourceUrlParam() {
         return getQueryVariable(match[1], null);
     }
     // Viewer parameters that can follow an unencoded url= or name= value.
-    var viewerParams = ['url', 'name', 'mode', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'legend', 'legendTitle', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
+    var viewerParams = ['url', 'name', 'mode', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'legend', 'legendTitle', 'rings', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
     var parts = raw.split('&');
     while (parts.length > 1 && viewerParams.indexOf(parts[parts.length - 1].split('=')[0]) !== -1) {
         parts.pop();
@@ -2077,6 +2208,9 @@ function loadSequenceFrame(frame){
     (frame.paths || []).forEach(function(entry, index){
         jobs.push(loadPathEntry(entry, index).then(function(paths){ group.add(paths); }));
     });
+    if(frame.shapes){
+        addShapes(frame.shapes, group);
+    }
     return Promise.all(jobs).then(function(){ return group; });
 }
 

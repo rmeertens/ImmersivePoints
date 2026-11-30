@@ -331,7 +331,10 @@ def lidar_drive(frames=80, rate=10.0):
         {'label': cls.capitalize(), 'color': list(CLASS_COLORS[cls][:3])} for cls in ('car', 'cyclist', 'pedestrian')
     ] + [{'label': 'Odometry', 'color': '#ff9f1a', 'shape': 'line'},
          {'label': 'Tracks, last 2.5 s (a color each)', 'color': '#bbbbbb', 'shape': 'line'}]}
-    write_scene(name, scene_frames, rate, 'Simulated lidar drive', 0.05, extra={'legend': legend})
+    # Distance rings around the car, on the road: the frames move with the car, so they do too.
+    rings = [{'type': 'circle', 'center': [0, 0, 0.02], 'radius': [10, 20, 30, 40, 50], 'label': True,
+              'color': '#d0d0d0', 'width': 0.06}]
+    write_scene(name, scene_frames, rate, 'Simulated lidar drive', 0.05, extra={'legend': legend, 'shapes': rings})
 
 
 # ---------------------------------------------------------------------------------------------
