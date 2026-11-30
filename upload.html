@@ -510,6 +510,16 @@
             <p class="mb-0"><small class="text-muted">URL parameters win over the config.</small></p>
         </div>
 
+        <div class="format-card" id="legend">
+            <h3>Legend</h3>
+            <p>A legend explains your colors with labeled swatches in the top right of the page. In VR it appears on a small panel above the second controller.</p>
+            <ul>
+                <li><strong>In a JSON config:</strong> <code>"legend": {"title": "Classes", "items": [{"label": "Car", "color": "#26bfff"}, {"label": "Odometry", "color": "orange", "shape": "line"}]}</code>, or just the list of items. A color is any CSS color or <code>[r, g, b]</code> between 0 and 1; <code>shape</code> is <code>square</code> (the default), <code>circle</code> or <code>line</code>.</li>
+                <li><strong>For a link:</strong> <code>&amp;legend=Car:26bfff,Pedestrian:ff4d99:circle,Odometry:ff9f1a:line&amp;legendTitle=Classes</code>. Write hex colors without <code>#</code>. For labels with commas, pass the JSON list instead, URL-encoded. A <code>legend</code> in the link replaces one in the config.</li>
+                <li><strong>While viewing:</strong> click the title to fold the legend away.</li>
+            </ul>
+        </div>
+
         <div class="format-card" id="caching">
             <h3>Caching with a version</h3>
             <p>Give your files a <strong>version</strong> and every viewer keeps a copy in their browser: the next time they open the link, the points load straight from that copy, with no download. When you update a file, change its version and every viewer downloads it again and throws the old copy away.</p>
@@ -734,6 +744,8 @@
                     <tr><td class="field-name">axes</td><td class="field-type">flu, threejs</td><td><code>flu</code> (default): X forward, Y left, Z up. <code>threejs</code>: show the data as stored, for files made for the older convention. See <a href="#coordinates">Coordinate system</a>.</td></tr>
                     <tr><td class="field-name">pointSize</td><td class="field-type">number &gt; 0</td><td>Point diameter in your data's units (usually meters). Default <code>0.02</code>. See <a href="#point-size">Point size</a>.</td></tr>
                     <tr><td class="field-name">pointShape</td><td class="field-type">square, circle, sphere, diamond, ring, cross, star</td><td>Shape of the points. Default <code>square</code>. See <a href="#point-shape">Point shape and background</a>.</td></tr>
+                    <tr><td class="field-name">legend</td><td class="field-type">label:color,...</td><td>A legend in the top right, such as <code>Car:26bfff,Odometry:ff9f1a:line</code>, or a URL-encoded JSON list. See <a href="#legend">Legend</a>.</td></tr>
+                    <tr><td class="field-name">legendTitle</td><td class="field-type">text</td><td>A title for the legend.</td></tr>
                     <tr><td class="field-name">background</td><td class="field-type">CSS color</td><td>Background color, such as <code>black</code> or <code>202020</code>. Default dark blue.</td></tr>
                     <tr><td class="field-name">version</td><td class="field-type">any text</td><td>Cache the files in the viewer's browser until the version changes. See <a href="#caching">Caching</a>.</td></tr>
                     <tr><td class="field-name">showAxes</td><td class="field-type">true, false</td><td>Show the axes: X red, Y green, Z blue</td></tr>

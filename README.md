@@ -148,6 +148,20 @@ The background is blue by default. Set it with `&background=` or `"background"` 
 
 While viewing, the Shape menu and Background color picker under the point size change both, as do the `S` and `B` keys (with Shift to go back) and, in VR, pressing the right (shape) or left (background) thumbstick.
 
+### Legend
+
+A legend explains your colors: labeled swatches in the top right of the page, and in VR on a small panel above the second controller. In a JSON config:
+
+```json
+"legend": {"title": "Classes", "items": [
+  {"label": "Car", "color": "#26bfff"},
+  {"label": "Pedestrian", "color": [1, 0.3, 0.6], "shape": "circle"},
+  {"label": "Odometry", "color": "orange", "shape": "line"}
+]}
+```
+
+`"legend"` can also be just the list of items. A color is any CSS color or `[r, g, b]` between 0 and 1; `shape` is `square` (the default), `circle` or `line`. In a link, `&legend=Car:26bfff,Pedestrian:ff4d99:circle,Odometry:ff9f1a:line&legendTitle=Classes` does the same (write hex colors without `#`), and replaces a legend from the config. For labels with commas, pass the JSON list instead, URL-encoded. Click the title to fold the legend away. From Python: `viewer_link(..., legend={"Car": "#26bfff", "Odometry": "orange"})`.
+
 ### Caching with a version
 
 Add `&version=3` to a link, or `"version"` to a JSON config, and viewers keep the files in their browser: the next visit loads them without downloading. Change the version after updating a file and every viewer downloads it again and discards the old copy. A top-level `"version"` covers every file in the config; a `"version"` on one entry covers just that file. Without a version nothing is cached. See [Caching](https://immersivepoints.meertens.dev/upload.html#caching).
@@ -209,6 +223,8 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 | `frames=0-199`, `fps=10` | Frames of a `url=` sequence (a range, or a count such as `200`), and playback speed. |
 | `pointSize=0.02` | Point diameter in data units. |
 | `pointShape=circle` | Point shape: `square` (default), `circle`, `sphere`, `diamond`, `ring`, `cross` or `star`. |
+| `legend=Car:26bfff,Odometry:ff9f1a:line` | A legend in the top right: `label:color` items (an optional `:circle` or `:line` sets the swatch), or a URL-encoded JSON list. Replaces a `"legend"` from the config. |
+| `legendTitle=Classes` | A title for the legend; clicking it folds the legend away. |
 | `background=black` | Background color: a CSS color name, a hex value (`202020`, or `%23202020` with the `#` encoded), `rgb()` or `hsl()`. |
 | `version=<text>` | Keep the files in the viewer's browser until the version changes. |
 | `axes=threejs` | Read the data as X right, Y up, Z toward the viewer (older files). |
@@ -229,6 +245,8 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
               {"points": [[0, 0, 0], [5, 0, 0], [9, 2, 0]], "color": "orange", "width": 0.1}],
   "objects": [{"source": "url", "url": "https://example.com/car.glb",
                "position": [1, 2, 0], "rotation": [0, 0, 1.57], "scale": [1, 1, 1]}],
+  "legend":  {"title": "Classes", "items": [{"label": "Car", "color": "#26bfff"},
+                                         {"label": "Odometry", "color": "orange", "shape": "line"}]},
   "pointSize": 0.02, "pointShape": "circle", "background": "#000000", "version": "3", "axes": "flu"
 }
 ```

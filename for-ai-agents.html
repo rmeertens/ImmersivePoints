@@ -417,7 +417,7 @@ print(link)</code></pre>
                             <li><code>y_up_to_z_up(xyz)</code> for data from Y-up tools (three.js, glTF, OBJ, game engines). LiDAR, ROS, GIS and CAD data are already Z up.</li>
                             <li><code>hue_from_labels(labels)</code> for class labels or clusters.</li>
                             <li><code>subsample(points, max_points=500_000)</code> to keep headsets smooth.</li>
-                            <li><code>viewer_link(url=...)</code> for a hosted file instead of inline data, plus <code>paths</code> (odometry or tracks: a list of (N, 3) arrays), <code>point_size</code>, <code>point_shape</code>, <code>background</code>, <code>auto_rotate</code>, <code>show_axes</code>, <code>bboxes_url</code> and <code>lines_url</code>.</li>
+                            <li><code>viewer_link(url=...)</code> for a hosted file instead of inline data, plus <code>paths</code> (odometry or tracks: a list of (N, 3) arrays), <code>legend</code> (a dict of label to color), <code>point_size</code>, <code>point_shape</code>, <code>background</code>, <code>auto_rotate</code>, <code>show_axes</code>, <code>bboxes_url</code> and <code>lines_url</code>.</li>
                         </ul>
                     </div>
                     <p>Run <code>python viewer_link.py</code> without arguments to get a demo link and check that everything works.</p>
@@ -677,6 +677,7 @@ print(link)</code></pre>
                                 <tr><td><code>base64</code></td><td>Shortcut for inline XYZI data without a config.</td></tr>
                                 <tr><td><code>pointSize</code></td><td>Point diameter in scene units, drawn at true size. Default <code>0.02</code>. Replaces a top-level <code>"pointSize"</code> in the config, not per-cloud ones.</td></tr>
                                 <tr><td><code>pointShape</code></td><td><code>square</code> (default), <code>circle</code>, <code>sphere</code> (lit balls, good for depth), <code>diamond</code>, <code>ring</code>, <code>cross</code> or <code>star</code>. Also <code>"pointShape"</code> at the top level of the config.</td></tr>
+                                <tr><td><code>legend</code></td><td>A legend in the top right (and on a controller in VR) explaining your colors: <code>Car:26bfff,Pedestrian:ff4d99:circle,Odometry:ff9f1a:line</code> (label:color, optional :circle or :line; hex without <code>#</code>), or a URL-encoded JSON list. <code>legendTitle=</code> adds a title. In the config: <code>"legend": [{"label": "Car", "color": "#26bfff"}]</code> or <code>{"title": ..., "items": [...]}</code>. Add one whenever colors stand for classes or clusters.</td></tr>
                                 <tr><td><code>background</code></td><td>Background color, any CSS color: <code>black</code>, <code>white</code>, <code>202020</code> (hex without <code>#</code>, which would start the fragment), <code>rgb(32,32,32)</code>. Default dark blue. Also <code>"background"</code> at the top level of the config.</td></tr>
                                 <tr><td><code>version</code></td><td>Any text, such as <code>3</code> or a date. Viewers keep the files in their browser and load them from there until the version changes; a new version makes them download again. Also <code>"version"</code> in the config, at the top level or per entry. Without it nothing is cached.</td></tr>
                                 <tr><td><code>frames</code>, <code>fps</code></td><td>Play a sequence: <code>url=https://host/scan_{i:04}.xyzi&amp;frames=0-199&amp;fps=10</code> loads one file per frame. See <a href="/upload.html#sequences">Sequences</a> for per-frame boxes and lines.</td></tr>
@@ -701,6 +702,7 @@ print(link)</code></pre>
                <span class="s">"position"</span>: [0, 0, 0], <span class="s">"rotation"</span>: [0, 0, 0], <span class="s">"scale"</span>: [1, 1, 1]}],
   <span class="s">"paths"</span>:   [{<span class="s">"points"</span>: [[0, 0, 0], [1, 0, 0], [2, 1, 0]], <span class="s">"color"</span>: <span class="s">"orange"</span>},   <span class="c">// trajectories</span>
               {<span class="s">"source"</span>: <span class="s">"url"</span>, <span class="s">"url"</span>: <span class="s">"https://.../tracks.path"</span>, <span class="s">"type"</span>: <span class="s">"IXYZT"</span>, <span class="s">"trail"</span>: 3}],
+  <span class="s">"legend"</span>: [{<span class="s">"label"</span>: <span class="s">"Car"</span>, <span class="s">"color"</span>: <span class="s">"#26bfff"</span>}],   <span class="c">// optional, top right</span>
   <span class="s">"pointShape"</span>: <span class="s">"circle"</span>,                        <span class="c">// optional, default "square"</span>
   <span class="s">"background"</span>: <span class="s">"#000000"</span>                        <span class="c">// optional, default dark blue</span>
 }</code></pre>

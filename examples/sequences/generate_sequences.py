@@ -327,7 +327,11 @@ def lidar_drive(frames=80, rate=10.0):
         scene_frames.append(frame_entry(name, f, 't = %.1f s' % t, has_boxes=True, paths=paths))
         print('\r%s: frame %d/%d, %d points' % (name, f + 1, frames, len(dist)), end='', flush=True)
     print()
-    write_scene(name, scene_frames, rate, 'Simulated lidar drive', 0.05)
+    legend = {'title': 'Lidar drive', 'items': [
+        {'label': cls.capitalize(), 'color': list(CLASS_COLORS[cls][:3])} for cls in ('car', 'cyclist', 'pedestrian')
+    ] + [{'label': 'Odometry', 'color': '#ff9f1a', 'shape': 'line'},
+         {'label': 'Tracks, last 2.5 s (a color each)', 'color': '#bbbbbb', 'shape': 'line'}]}
+    write_scene(name, scene_frames, rate, 'Simulated lidar drive', 0.05, extra={'legend': legend})
 
 
 # ---------------------------------------------------------------------------------------------
