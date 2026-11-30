@@ -3,12 +3,13 @@
 Each sequence is written to its own folder next to this script:
 
     lidar_drive/    a simulated 32-beam lidar on a car driving down a city street, with boxes
-                    around the other cars, cyclists and pedestrians in every frame
+                    around the other cars, cyclists and pedestrians in every frame, the path the
+                    car has driven (its odometry) and the recent tracks of everything moving
     galaxy_merger/  two disk galaxies flying past each other and pulling out tidal tails
     ocean_waves/    a patch of ocean whose waves loop seamlessly
 
-A folder holds one point cloud per frame (frame_000.cldn, ...), one box file per frame where
-there are boxes, and scene.json, the scene config the viewer opens with
+A folder holds one point cloud per frame (frame_000.cldn, ...), one box file and one path file
+per frame where there are boxes and paths, and scene.json, the scene config the viewer opens with
 oculus.html?config=/examples/sequences/<name>/scene.json
 
 Everything is synthetic and seeded, so running the script again gives the same files. Points use
@@ -56,12 +57,15 @@ def write_scene(name, frames, fps, title, point_size, extra=None):
 RAW = False  # set by --raw: frames stay .xyzrgb instead of being compressed to .cldn
 
 
-def frame_entry(name, index, label, has_boxes=False):
+def frame_entry(name, index, label, has_boxes=False, paths=None):
     ext, kind = ('xyzrgb', 'XYZRGB') if RAW else ('cldn', 'CLOUDINI')
     url = '%s/%s/frame_%03d.%s' % (SITE_PATH, name, index, ext)
     frame = {'label': label, 'points': [{'source': 'url', 'url': url, 'type': kind}]}
     if has_boxes:
         frame['bboxes'] = [{'source': 'url', 'url': '%s/%s/boxes_%03d.bbox' % (SITE_PATH, name, index)}]
+    if paths:
+        frame['paths'] = [dict(entry, source='url', url='%s/%s/%s_%03d.path' % (SITE_PATH, name, entry.pop('file'), index))
+                          for entry in paths]
     return frame
 
 
@@ -304,7 +308,23 @@ def lidar_drive(frames=80, rate=10.0):
             r, gg, bb, a = CLASS_COLORS[cls]
             rows.append((dx, dy, b[2], b[3], b[4], b[5], 0.0, 0.0, b[6], r, gg, bb, a))
         write_floats(os.path.join(out, 'boxes_%03d.bbox' % f), rows)
-        scene_frames.append(frame_entry(name, f, 't = %.1f s' % t, has_boxes=True))
+
+        # Paths, also relative to the car now: where the car has driven (its odometry, track 0,
+        # on the road surface) and the last 2.5 s of every moving agent within 60 m (tracks 1+).
+        past = np.arange(f + 1) / rate
+        odometry = [(0, ego_speed * tp - ego[0], 0.0, 0.05) for tp in past]
+        write_floats(os.path.join(out, 'odometry_%03d.path' % f), odometry)
+        track_rows = []
+        recent = past[past > t - 2.5]
+        for k, agent in enumerate(agents):
+            history = [moving_agents(tp)[k][1] for tp in recent]
+            if (history[-1][0] - ego[0]) ** 2 + (history[-1][1] - ego[1]) ** 2 > 60 ** 2:
+                continue
+            track_rows += [(k + 1, b[0] - ego[0], b[1] - ego[1], 0.1) for b in history]
+        write_floats(os.path.join(out, 'tracks_%03d.path' % f), track_rows)
+        paths = [{'file': 'odometry', 'type': 'IXYZ', 'color': '#ff9f1a', 'width': 0.15, 'markers': False},
+                 {'file': 'tracks', 'type': 'IXYZ', 'width': 0.08, 'markerSize': 0.2}]
+        scene_frames.append(frame_entry(name, f, 't = %.1f s' % t, has_boxes=True, paths=paths))
         print('\r%s: frame %d/%d, %d points' % (name, f + 1, frames, len(dist)), end='', flush=True)
     print()
     write_scene(name, scene_frames, rate, 'Simulated lidar drive', 0.05)

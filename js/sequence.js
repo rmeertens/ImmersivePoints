@@ -7,14 +7,17 @@
 //       "points": { "url": "https://host/scan_{i:04}.xyzi", "type": "XYZI" },
 //       "bboxes": { "url": "https://host/boxes_{i:04}.bbox" },
 //       "lines":  { "url": "https://host/lines_{i:04}.lines" },
+//       "paths":  { "url": "https://host/paths_{i:04}.path" },
 //       "start": 0, "count": 200                    or "end": 199 (inclusive); optional "step"
 //   },
-//   "frames": [ { "points": [...], "bboxes": [...], "lines": [...], "label": "t=0.1s" }, ... ],
-//                                                   "label" is optional and shown next to the frame number
+//   "frames": [ { "points": [...], "bboxes": [...], "lines": [...], "paths": [...], "label": "t=0.1s",
+//                 "time": 0.1 }, ... ],
+//                                                   "label" is optional and shown next to the frame number;
+//                                                   "time" is optional, see SequencePlayer.time()
 //   "fps": 10, "loop": true, "autoplay": true
 //
 // "frames" is an explicit list in which every frame uses the same schema as a static scene.
-// Top-level "points", "bboxes", "lines" and "objects" stay visible for the whole sequence.
+// Top-level "points", "bboxes", "lines", "paths" and "objects" stay visible for the whole sequence.
 //
 // Nothing in this module depends on three.js: the viewer passes in a loadFrame function that
 // returns any object with a `visible` flag, which keeps the playback logic testable on its own.
@@ -89,8 +92,8 @@ export function expandFrames(config) {
     if (!(count > 0)) throw new Error('The sequence has no frames (count ' + count + ')');
     if (count > MAX_FRAMES) throw new Error('A sequence can have at most ' + MAX_FRAMES + ' frames');
 
-    var kinds = ['points', 'bboxes', 'lines'].filter(function (kind) { return seq[kind]; });
-    if (!kinds.length) throw new Error('A sequence needs a "points", "bboxes" or "lines" entry with a url template');
+    var kinds = ['points', 'bboxes', 'lines', 'paths'].filter(function (kind) { return seq[kind]; });
+    if (!kinds.length) throw new Error('A sequence needs a "points", "bboxes", "lines" or "paths" entry with a url template');
     kinds.forEach(function (kind) {
         if (!seq[kind].url) throw new Error('sequence.' + kind + ' needs a "url"');
     });
@@ -328,6 +331,15 @@ export class SequencePlayer {
         this.playing = !this.playing;
         this.elapsed = 0;
         this.onChange(this);
+    }
+
+    // The time of a frame, which timed paths are shown up to: the frame's "time" if the config
+    // gave one, otherwise its position in the sequence (0 for the first frame).
+    time(i) {
+        var index = i === undefined ? this.current : i;
+        var frame = this.frames[index];
+        var t = frame && frame.time !== undefined && frame.time !== null ? Number(frame.time) : NaN;
+        return isFinite(t) ? t : index;
     }
 
     // The frame's own "label" (e.g. a timestamp) if the config gave one, otherwise null.

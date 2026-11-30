@@ -417,7 +417,7 @@ print(link)</code></pre>
                             <li><code>y_up_to_z_up(xyz)</code> for data from Y-up tools (three.js, glTF, OBJ, game engines). LiDAR, ROS, GIS and CAD data are already Z up.</li>
                             <li><code>hue_from_labels(labels)</code> for class labels or clusters.</li>
                             <li><code>subsample(points, max_points=500_000)</code> to keep headsets smooth.</li>
-                            <li><code>viewer_link(url=...)</code> for a hosted file instead of inline data, plus <code>point_size</code>, <code>point_shape</code>, <code>background</code>, <code>auto_rotate</code>, <code>show_axes</code>, <code>bboxes_url</code> and <code>lines_url</code>.</li>
+                            <li><code>viewer_link(url=...)</code> for a hosted file instead of inline data, plus <code>paths</code> (odometry or tracks: a list of (N, 3) arrays), <code>point_size</code>, <code>point_shape</code>, <code>background</code>, <code>auto_rotate</code>, <code>show_axes</code>, <code>bboxes_url</code> and <code>lines_url</code>.</li>
                         </ul>
                     </div>
                     <p>Run <code>python viewer_link.py</code> without arguments to get a demo link and check that everything works.</p>
@@ -699,6 +699,8 @@ print(link)</code></pre>
   <span class="s">"lines"</span>:   [{<span class="s">"source"</span>: <span class="s">"url"</span>, <span class="s">"url"</span>: <span class="s">"https://.../edges.lines"</span>}],  <span class="c">// first entry only</span>
   <span class="s">"objects"</span>: [{<span class="s">"source"</span>: <span class="s">"url"</span>, <span class="s">"url"</span>: <span class="s">"https://.../car.glb"</span>,
                <span class="s">"position"</span>: [0, 0, 0], <span class="s">"rotation"</span>: [0, 0, 0], <span class="s">"scale"</span>: [1, 1, 1]}],
+  <span class="s">"paths"</span>:   [{<span class="s">"points"</span>: [[0, 0, 0], [1, 0, 0], [2, 1, 0]], <span class="s">"color"</span>: <span class="s">"orange"</span>},   <span class="c">// trajectories</span>
+              {<span class="s">"source"</span>: <span class="s">"url"</span>, <span class="s">"url"</span>: <span class="s">"https://.../tracks.path"</span>, <span class="s">"type"</span>: <span class="s">"IXYZT"</span>, <span class="s">"trail"</span>: 3}],
   <span class="s">"pointShape"</span>: <span class="s">"circle"</span>,                        <span class="c">// optional, default "square"</span>
   <span class="s">"background"</span>: <span class="s">"#000000"</span>                        <span class="c">// optional, default dark blue</span>
 }</code></pre>
@@ -713,6 +715,7 @@ print(link)</code></pre>
                             <tbody>
                                 <tr><td><code>XYZI</code></td><td>4</td><td>x, y, z, hue (0 to 1)</td></tr>
                                 <tr><td><code>XYZRGB</code></td><td>6</td><td>x, y, z, red, green, blue (0 to 1)</td></tr>
+                                <tr><td>Paths (<code>paths</code>)</td><td>3, 4 or 5</td><td><code>XYZ</code>: x, y, z of one path. <code>IXYZ</code> (default): track id, x, y, z, one path per id; rows of a track may be interleaved with others. <code>IXYZT</code>: plus a time, so the path grows while a sequence plays (frame time = its <code>"time"</code>, else its position). Options: <code>color</code>, <code>width</code>, <code>markers</code>, <code>arrow</code>, <code>trail</code>. Inline: <code>"points": [[x, y, z], ...]</code>.</td></tr>
                                 <tr><td>Boxes (<code>bboxes</code>)</td><td>13</td><td>center x, y, z; size x, y, z; rotation around x, y, z (radians; a heading is the rotation around z); red, green, blue, opacity (0 to 1)</td></tr>
                                 <tr><td>Lines (<code>lines</code>)</td><td>6</td><td>start x, y, z; end x, y, z</td></tr>
                                 <tr><td><code>CLOUDINI</code></td><td>-</td><td>A <a href="https://github.com/facontidavide/cloudini">Cloudini</a> file; detected from its header</td></tr>
