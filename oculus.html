@@ -172,96 +172,13 @@
             background: rgba(255, 255, 255, 0.2);
         }
 
-        /* Point size control */
-        #point-size-controls {
-            position: fixed;
-            top: 12px;
-            right: 12px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 10px;
-            background: rgba(20, 30, 70, 0.85);
-            border-radius: 10px;
-            color: white;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-            font-size: 13px;
-            z-index: 1000;
-            user-select: none;
-        }
-
-        #point-size-controls button {
-            background: rgba(255, 255, 255, 0.12);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            width: 28px;
-            height: 26px;
-            font-size: 16px;
-            line-height: 1;
-            cursor: pointer;
-        }
-
-        #point-size-controls button:hover {
-            background: rgba(255, 255, 255, 0.25);
-        }
-
-        #point-size-value {
-            min-width: 42px;
-            text-align: center;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Point shape and background controls, under the point size */
-        #view-controls {
-            position: fixed;
-            top: 56px;
-            right: 12px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 10px;
-            background: rgba(20, 30, 70, 0.85);
-            border-radius: 10px;
-            color: white;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-            font-size: 13px;
-            z-index: 1000;
-            user-select: none;
-        }
-
-        #view-controls select {
-            background: rgba(255, 255, 255, 0.12);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            height: 26px;
-            padding: 0 4px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        #view-controls select option {
-            color: black;
-        }
-
-        #view-controls input[type=color] {
-            width: 32px;
-            height: 26px;
-            padding: 0;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 6px;
-            background: none;
-            cursor: pointer;
-        }
-
-        /* Sequence playback controls */
-        #sequence-controls {
+        /* Bottom bar: the sequence timeline (when there is one) and the settings menu */
+        #viewer-bar {
             position: fixed;
             left: 50%;
             bottom: 72px;
             transform: translateX(-50%);
-            width: min(760px, calc(100% - 32px));
+            max-width: calc(100% - 32px);
             box-sizing: border-box;
             display: flex;
             align-items: center;
@@ -273,9 +190,26 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
             font-size: 13px;
             z-index: 1000;
+            user-select: none;
         }
 
-        #sequence-controls button {
+        #viewer-bar.has-sequence {
+            width: min(760px, calc(100% - 32px));
+        }
+
+        /* Without a sequence the bar is only the settings button: keep it unobtrusive. */
+        #viewer-bar:not(.has-sequence) {
+            padding: 4px;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        #viewer-bar:not(.has-sequence):hover,
+        #viewer-bar:not(.has-sequence):focus-within {
+            opacity: 1;
+        }
+
+        #viewer-bar button {
             background: rgba(255, 255, 255, 0.12);
             color: white;
             border: none;
@@ -283,12 +217,139 @@
             width: 34px;
             height: 30px;
             font-size: 14px;
+            line-height: 1;
             cursor: pointer;
             flex: none;
         }
 
-        #sequence-controls button:hover {
+        #viewer-bar button:hover {
             background: rgba(255, 255, 255, 0.25);
+        }
+
+        #sequence-controls {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Settings: a gear at the end of the bar; the panel opens above it on hover (or a tap). */
+        .viewer-settings {
+            position: relative;
+            flex: none;
+        }
+
+        #settings-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        #settings-button svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s;
+        }
+
+        #settings-panel {
+            position: absolute;
+            right: -12px;
+            bottom: 100%;
+            padding-bottom: 16px;  /* bridges the gap to the bar so the hover is not lost */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: opacity 0.15s, transform 0.15s, visibility 0s 0.15s;
+        }
+
+        #viewer-bar:not(.has-sequence) #settings-panel {
+            right: -4px;
+            padding-bottom: 12px;
+        }
+
+        .viewer-settings:hover #settings-panel,
+        .viewer-settings.open #settings-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            transition: opacity 0.15s, transform 0.15s;
+        }
+
+        /* Keep it open while the shape menu or the color picker is in use. Its own rule: a
+           browser without :has() drops only this one. */
+        .viewer-settings:has(select:focus, input:focus) #settings-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            transition: opacity 0.15s, transform 0.15s;
+        }
+
+        .viewer-settings:hover #settings-button svg,
+        .viewer-settings.open #settings-button svg {
+            transform: rotate(45deg);
+        }
+
+        .settings-box {
+            display: grid;
+            grid-template-columns: auto auto;
+            align-items: center;
+            gap: 8px 14px;
+            padding: 10px 12px;
+            background: rgba(20, 30, 70, 0.92);
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+            white-space: nowrap;
+        }
+
+        .settings-box > label,
+        .settings-box > span:first-child {
+            opacity: 0.85;
+        }
+
+        .settings-size {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        #viewer-bar .settings-size button {
+            width: 28px;
+            height: 26px;
+            font-size: 16px;
+        }
+
+        #point-size-value {
+            min-width: 42px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            cursor: default;
+        }
+
+        .settings-box select {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            height: 26px;
+            padding: 0 4px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .settings-box select option {
+            color: black;
+        }
+
+        .settings-box input[type=color] {
+            width: 40px;
+            height: 26px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 6px;
+            background: none;
+            cursor: pointer;
         }
 
         .seq-track {
@@ -608,18 +669,46 @@ function cycleBackground(step){
     setBackground(BACKGROUND_PRESETS[(index + step + BACKGROUND_PRESETS.length) % BACKGROUND_PRESETS.length]);
 }
 
-function createViewControls(){
-    var panel = document.createElement('div');
-    panel.id = 'view-controls';
+// The bar at the bottom of the screen. It always holds the settings (point size, shape and
+// background) behind a gear that opens them on hover, or on a tap on a touch screen; with a
+// sequence, createSequenceControls puts the timeline in front of the gear.
+var SETTINGS_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="3"></circle>' +
+    '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>' +
+    '</svg>';
+
+function getViewerBar(){
+    return document.getElementById('viewer-bar') || createViewerBar();
+}
+
+function createViewerBar(){
+    var bar = document.createElement('div');
+    bar.id = 'viewer-bar';
     var options = POINT_SHAPES.map(function(key){
         return '<option value="' + key + '">' + POINT_SHAPE_LABELS[key] + '</option>';
     }).join('');
-    panel.innerHTML =
-        '<label for="point-shape-select">Shape</label>' +
-        '<select id="point-shape-select" title="Point shape (S)">' + options + '</select>' +
-        '<label for="background-input">Background</label>' +
-        '<input type="color" id="background-input" title="Background color (B cycles presets)">';
-    document.body.appendChild(panel);
+    bar.innerHTML =
+        '<div class="viewer-settings" id="viewer-settings">' +
+            '<div id="settings-panel"><div class="settings-box" role="group" aria-label="Display settings">' +
+                '<span>Point size</span>' +
+                '<span class="settings-size">' +
+                    '<button type="button" id="point-size-down" title="Smaller points (-)" aria-label="Smaller points">&minus;</button>' +
+                    '<span id="point-size-value" title="Double-click to reset (0)">' + Math.round(pointSizeFactor * 100) + '%</span>' +
+                    '<button type="button" id="point-size-up" title="Bigger points (+)" aria-label="Bigger points">+</button>' +
+                '</span>' +
+                '<label for="point-shape-select">Shape</label>' +
+                '<select id="point-shape-select" title="Point shape (S)">' + options + '</select>' +
+                '<label for="background-input">Background</label>' +
+                '<input type="color" id="background-input" title="Background color (B cycles presets)">' +
+            '</div></div>' +
+            '<button type="button" id="settings-button" title="Settings" aria-label="Settings" aria-controls="settings-panel" aria-expanded="false">' + SETTINGS_ICON + '</button>' +
+        '</div>';
+    document.body.appendChild(bar);
+
+    document.getElementById('point-size-down').addEventListener('click', function(){ setPointSizeFactor(pointSizeFactor / 1.25); });
+    document.getElementById('point-size-up').addEventListener('click', function(){ setPointSizeFactor(pointSizeFactor * 1.25); });
+    document.getElementById('point-size-value').addEventListener('dblclick', function(){ setPointSizeFactor(1); });
     var select = document.getElementById('point-shape-select');
     select.value = pointShape;
     select.addEventListener('change', function(){ setPointShape(select.value); select.blur(); });
@@ -627,18 +716,51 @@ function createViewControls(){
     input.value = backgroundColor;
     input.addEventListener('input', function(){ setBackground(input.value); });
 
+    // Hover opens the panel (CSS). A click or tap on the gear keeps it open, for touch screens
+    // that have no hover; it closes on a tap elsewhere or when the mouse leaves it.
+    var settings = document.getElementById('viewer-settings');
+    var button = document.getElementById('settings-button');
+    function setOpen(open){
+        settings.classList.toggle('open', open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    button.addEventListener('click', function(){ setOpen(!settings.classList.contains('open')); });
+    settings.addEventListener('pointerleave', function(event){
+        if(event.pointerType === 'mouse'){  // a tap also "leaves" right after its click
+            setOpen(false);
+        }
+    });
+    document.addEventListener('pointerdown', function(event){
+        if(!settings.contains(event.target)){
+            setOpen(false);
+        }
+    });
+
     window.addEventListener('keydown', function(event){
         var tag = event.target && event.target.tagName;
         if(tag === 'INPUT' || tag === 'SELECT' || event.ctrlKey || event.metaKey || event.altKey){
             return;
         }
-        if(event.key === 's' || event.key === 'S'){
+        if(event.key === 'Escape'){
+            setOpen(false);
+        }
+        else if(event.key === '+' || event.key === '='){
+            setPointSizeFactor(pointSizeFactor * 1.25);
+        }
+        else if(event.key === '-' || event.key === '_'){
+            setPointSizeFactor(pointSizeFactor / 1.25);
+        }
+        else if(event.key === '0'){
+            setPointSizeFactor(1);
+        }
+        else if(event.key === 's' || event.key === 'S'){
             cyclePointShape(event.key === 'S' ? -1 : 1);
         }
         else if(event.key === 'b' || event.key === 'B'){
             cycleBackground(event.key === 'B' ? -1 : 1);
         }
     });
+    return bar;
 }
 
 (function(){
@@ -693,35 +815,6 @@ function updatePointViewport(){
         height = renderer.getDrawingBufferSize(drawingBufferSize).y;
     }
     pointViewportScale.value = height / (2 * renderer.getPixelRatio());
-}
-
-function createPointSizeControls(){
-    var panel = document.createElement('div');
-    panel.id = 'point-size-controls';
-    panel.innerHTML =
-        '<span>Point size</span>' +
-        '<button type="button" id="point-size-down" title="Smaller points (-)" aria-label="Smaller points">&minus;</button>' +
-        '<span id="point-size-value">100%</span>' +
-        '<button type="button" id="point-size-up" title="Bigger points (+)" aria-label="Bigger points">+</button>';
-    document.body.appendChild(panel);
-    document.getElementById('point-size-down').addEventListener('click', function(){ setPointSizeFactor(pointSizeFactor / 1.25); });
-    document.getElementById('point-size-up').addEventListener('click', function(){ setPointSizeFactor(pointSizeFactor * 1.25); });
-    document.getElementById('point-size-value').addEventListener('dblclick', function(){ setPointSizeFactor(1); });
-
-    window.addEventListener('keydown', function(event){
-        if(event.target && event.target.tagName === 'INPUT'){
-            return;
-        }
-        if(event.key === '+' || event.key === '='){
-            setPointSizeFactor(pointSizeFactor * 1.25);
-        }
-        else if(event.key === '-' || event.key === '_'){
-            setPointSizeFactor(pointSizeFactor / 1.25);
-        }
-        else if(event.key === '0'){
-            setPointSizeFactor(1);
-        }
-    });
 }
 
 // Rendering on demand. Outside VR the scene is only drawn again after something changed (the
@@ -1518,6 +1611,7 @@ function startSequencePlayback(config){
 }
 
 function createSequenceControls(){
+    var viewerBar = getViewerBar();
     var bar = document.createElement('div');
     bar.id = 'sequence-controls';
     bar.innerHTML =
@@ -1528,7 +1622,8 @@ function createSequenceControls(){
         '<input type="range" id="seq-slider" min="0" step="1" value="0" aria-label="Frame"></div>' +
         '<span class="seq-frame" id="seq-frame"></span>' +
         '<label class="seq-fps">fps <input type="number" id="seq-fps" min="1" max="120" step="1"></label>';
-    document.body.appendChild(bar);
+    viewerBar.insertBefore(bar, viewerBar.firstChild);
+    viewerBar.classList.add('has-sequence');
 
     var slider = document.getElementById('seq-slider');
     slider.max = String(sequencePlayer.length - 1);
@@ -1789,8 +1884,7 @@ function init() {
     vrButton.style.background = 'rgba(20, 30, 70, 0.85)';
     document.body.appendChild( vrButton );
     fadeOutVRButtonWithoutVR( vrButton );
-    createPointSizeControls();
-    createViewControls();
+    getViewerBar();
     
     // Add a white light so controller models are visible
     var light = new THREE.AmbientLight( 0xffffff, 0.5 );

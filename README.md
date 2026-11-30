@@ -119,7 +119,7 @@ Don't swap columns to make Y point up: that mirrors the scene. Files made for th
 
 ### Point size
 
-`pointSize` is a point's diameter in your data's units (usually meters), drawn at its real perspective size on desktop and in VR. The default is `0.02`. Set it with `&pointSize=0.05` in a link, or `"pointSize"` in a JSON config: at the top level for every cloud, or on a points entry for that cloud. While viewing, use the Point size buttons, the `+`/`-`/`0` keys, or hold the right (bigger) or left (smaller) grip in VR.
+`pointSize` is a point's diameter in your data's units (usually meters), drawn at its real perspective size on desktop and in VR. The default is `0.02`. Set it with `&pointSize=0.05` in a link, or `"pointSize"` in a JSON config: at the top level for every cloud, or on a points entry for that cloud. While viewing, use the Point size buttons in the settings menu (the gear on the bar at the bottom, which opens when you hover over it), the `+`/`-`/`0` keys, or hold the right (bigger) or left (smaller) grip in VR.
 
 ### Point shape and background
 
@@ -127,7 +127,7 @@ Points are squares by default. `&pointShape=circle` (or `"pointShape"` at the to
 
 The background is blue by default. Set it with `&background=` or `"background"` in a JSON config, using any CSS color: `black`, `white`, `202020`, `rgb(32, 32, 32)`. In a link, write a hex color without the `#` (or as `%23202020`): a bare `#` starts the URL fragment. URL parameters win over the config.
 
-While viewing, the Shape menu and Background color picker under the point size change both, as do the `S` and `B` keys (with Shift to go back) and, in VR, pressing the right (shape) or left (background) thumbstick.
+While viewing, the Shape menu and Background color picker in the same settings menu change both, as do the `S` and `B` keys (with Shift to go back) and, in VR, pressing the right (shape) or left (background) thumbstick.
 
 ### Caching with a version
 
@@ -220,7 +220,7 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 |---|---------|----|
 | Look around | Drag to rotate, right-drag or arrow keys to pan, scroll to zoom | Move your head; one thumbstick turns |
 | Move | | The other thumbstick; one trigger flies forward, the other backward |
-| Point size | `+` / `-` / `0`, or the Point size buttons | Hold the right grip (bigger) or left grip (smaller) |
+| Point size | `+` / `-` / `0`, or the Point size buttons in the settings (gear) menu | Hold the right grip (bigger) or left grip (smaller) |
 | Point shape | `S` (`Shift+S` goes back), or the Shape menu | Press the right thumbstick |
 | Background | `B` cycles presets (`Shift+B` goes back), or the Background color picker | Press the left thumbstick |
 | Sequences | Space plays and pauses, left and right arrows step | A/X plays and pauses, B/Y steps |
