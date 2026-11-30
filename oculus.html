@@ -255,6 +255,88 @@
             cursor: pointer;
         }
 
+        /* Legend, top right under the controls */
+        #legend {
+            position: fixed;
+            top: 100px;
+            right: 12px;
+            max-width: min(280px, calc(100% - 24px));
+            max-height: calc(100% - 200px);
+            overflow-y: auto;
+            box-sizing: border-box;
+            padding: 8px 12px;
+            background: rgba(20, 30, 70, 0.85);
+            border-radius: 10px;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 13px;
+            z-index: 1000;
+        }
+
+        #legend .legend-title {
+            display: block;
+            width: 100%;
+            margin: 0 0 6px;
+            padding: 0;
+            background: none;
+            border: none;
+            color: white;
+            font: inherit;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        #legend .legend-title::after {
+            content: ' \25BE';
+            opacity: 0.7;
+        }
+
+        #legend.collapsed .legend-title {
+            margin-bottom: 0;
+        }
+
+        #legend.collapsed .legend-title::after {
+            content: ' \25B8';
+        }
+
+        #legend.collapsed ul {
+            display: none;
+        }
+
+        #legend ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        #legend li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 2px 0;
+            line-height: 1.3;
+        }
+
+        #legend .legend-swatch {
+            flex: none;
+            width: 12px;
+            height: 12px;
+            margin: 0 3px;
+            border-radius: 2px;
+        }
+
+        #legend .legend-swatch.circle {
+            border-radius: 50%;
+        }
+
+        #legend .legend-swatch.line {
+            width: 18px;
+            height: 4px;
+            margin: 0;
+            border-radius: 2px;
+        }
+
         /* Full screen button, bottom right */
         #fullscreen-button {
             position: fixed;
@@ -658,6 +740,224 @@ function toggleFullscreen(){
     }
 }
 
+// Legend: labeled color swatches in the top right, set with "legend" in a config or legend= in
+// the URL (which wins). In VR the page isn't visible, so the legend is also drawn on a panel on
+// the second controller.
+//
+//   "legend": [ { "label": "Car", "color": "#26bfff" },
+//               { "label": "Odometry", "color": "orange", "shape": "line" } ]
+//   "legend": { "title": "Classes", "items": [ ... ] }
+//   legend=Car:26bfff,Pedestrian:ff4d99,Odometry:ff9f1a:line&legendTitle=Classes
+//
+// A color is any CSS color or [r, g, b] in 0..1; a shape is square (the default), circle or line.
+var LEGEND_SHAPES = ['square', 'circle', 'line'];
+var legend = null;          // { title, items: [{ label, color: '#rrggbb', shape }] }
+var legendVersion = 0;      // bumped on every change, so the VR panel redraws
+var vrLegend = null;
+
+function legendColor(value){
+    if(Array.isArray(value) && value.length >= 3){
+        var rgb = value.slice(0, 3).map(Number);
+        if(rgb.every(isFinite)){
+            return '#' + new THREE.Color(rgb[0], rgb[1], rgb[2]).getHexString();
+        }
+        return null;
+    }
+    return parseCssColor(value);
+}
+
+// Turns a legend from a config (a list, or { title, items }) into { title, items }, or null.
+function normalizeLegend(value){
+    if(value === null || value === undefined || value === false){
+        return null;
+    }
+    var title = null;
+    var items = value;
+    if(!Array.isArray(value) && typeof value === 'object'){
+        title = value.title !== undefined && value.title !== null ? String(value.title) : null;
+        items = value.items || [];
+    }
+    if(!Array.isArray(items)){
+        console.warn('Ignoring "legend": use a list of { "label": ..., "color": ... } items, or { "title": ..., "items": [...] }');
+        return null;
+    }
+    var clean = [];
+    items.forEach(function(item){
+        if(!item || typeof item !== 'object'){
+            return;
+        }
+        var color = legendColor(item.color);
+        if(!color){
+            console.warn('Legend item ' + JSON.stringify(item) + ' has no valid "color": use a CSS color or [r, g, b] between 0 and 1');
+            return;
+        }
+        var shape = String(item.shape || 'square').toLowerCase();
+        if(LEGEND_SHAPES.indexOf(shape) === -1){
+            console.warn('Legend shape "' + item.shape + '" is not one of ' + LEGEND_SHAPES.join(', ') + ': using square');
+            shape = 'square';
+        }
+        clean.push({ label: item.label !== undefined && item.label !== null ? String(item.label) : '', color: color, shape: shape });
+    });
+    return (clean.length || title) ? { title: title, items: clean } : null;
+}
+
+// Reads legend= from the URL: JSON (a list or an object, URL-encoded), or the short form
+// label:color[:shape] separated by commas or semicolons. Colors in the short form are CSS
+// colors without '#' (ff8800) or names; the label is everything before the color.
+function parseLegendParam(text){
+    var value = String(text).trim();
+    if(value.charAt(0) === '[' || value.charAt(0) === '{'){
+        try{
+            return normalizeLegend(JSON.parse(value));
+        }
+        catch(error){
+            console.warn('Ignoring legend=: it looks like JSON but does not parse (' + error.message + ')');
+            return null;
+        }
+    }
+    var items = [];
+    value.split(/[;,](?![^(]*\))/).forEach(function(part){
+        var bits = part.split(':');
+        if(bits.length < 2){
+            if(part.trim()){
+                console.warn('Ignoring legend item "' + part + '": write it as label:color, e.g. Car:26bfff');
+            }
+            return;
+        }
+        var shape = 'square';
+        if(bits.length > 2 && LEGEND_SHAPES.indexOf(bits[bits.length - 1].trim().toLowerCase()) !== -1){
+            shape = bits.pop().trim().toLowerCase();
+        }
+        var color = bits.pop().trim();
+        items.push({ label: bits.join(':').trim(), color: color, shape: shape });
+    });
+    return normalizeLegend(items);
+}
+
+function setLegend(value){
+    legend = value;
+    legendVersion++;
+    var panel = document.getElementById('legend');
+    if(panel){
+        panel.parentNode.removeChild(panel);
+    }
+    requestRender();
+    if(!legend){
+        return;
+    }
+    // Built with textContent: labels come from the URL and must never be read as HTML.
+    panel = document.createElement('div');
+    panel.id = 'legend';
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-label', legend.title || 'Legend');
+    if(legend.title){
+        var title = document.createElement('button');
+        title.type = 'button';
+        title.className = 'legend-title';
+        title.textContent = legend.title;
+        title.title = 'Show or hide the legend';
+        title.addEventListener('click', function(){
+            panel.classList.toggle('collapsed');
+            title.setAttribute('aria-expanded', String(!panel.classList.contains('collapsed')));
+            title.blur();
+        });
+        title.setAttribute('aria-expanded', 'true');
+        panel.appendChild(title);
+    }
+    var list = document.createElement('ul');
+    legend.items.forEach(function(item){
+        var row = document.createElement('li');
+        var swatch = document.createElement('span');
+        swatch.className = 'legend-swatch ' + item.shape;
+        swatch.style.background = item.color;
+        var label = document.createElement('span');
+        label.textContent = item.label;
+        row.appendChild(swatch);
+        row.appendChild(label);
+        list.appendChild(row);
+    });
+    panel.appendChild(list);
+    document.body.appendChild(panel);
+}
+
+// The VR copy of the legend, on the second controller, drawn on a canvas.
+function updateVRLegend(){
+    var show = renderer.xr.isPresenting && legend;
+    if(!show){
+        if(vrLegend){
+            vrLegend.visible = false;
+        }
+        return;
+    }
+    if(!vrLegend || vrLegend.userData.version !== legendVersion){
+        if(vrLegend){
+            vrLegend.parent.remove(vrLegend);
+            vrLegend.material.map.dispose();
+            vrLegend.material.dispose();
+            vrLegend.geometry.dispose();
+        }
+        var rowHeight = 44, pad = 16, width = 512;
+        var rows = legend.items.length + (legend.title ? 1 : 0);
+        var canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = pad * 2 + rows * rowHeight;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'rgba(20, 30, 70, 0.85)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.textBaseline = 'middle';
+        var y = pad + rowHeight / 2;
+        if(legend.title){
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 32px -apple-system, "Segoe UI", Arial, sans-serif';
+            ctx.fillText(legend.title, pad, y, width - 2 * pad);
+            y += rowHeight;
+        }
+        ctx.font = '30px -apple-system, "Segoe UI", Arial, sans-serif';
+        legend.items.forEach(function(item){
+            ctx.fillStyle = item.color;
+            if(item.shape === 'circle'){
+                ctx.beginPath();
+                ctx.arc(pad + 14, y, 13, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+            else if(item.shape === 'line'){
+                ctx.fillRect(pad, y - 4, 30, 8);
+            }
+            else{
+                ctx.fillRect(pad + 1, y - 13, 26, 26);
+            }
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(item.label, pad + 46, y, width - pad * 2 - 46);
+            y += rowHeight;
+        });
+        var texture = new THREE.CanvasTexture(canvas);
+        var panelWidth = 0.14;
+        vrLegend = new THREE.Mesh(
+            new THREE.PlaneGeometry(panelWidth, panelWidth * canvas.height / width),
+            new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthTest: false })
+        );
+        vrLegend.position.set(0, 0.04 + 0.5 * panelWidth * canvas.height / width, -0.05);
+        vrLegend.rotation.x = -Math.PI / 4;
+        vrLegend.renderOrder = 999;
+        vrLegend.userData.version = legendVersion;
+        controller2.add(vrLegend);
+    }
+    vrLegend.visible = true;
+}
+
+function applyLegendParams(){
+    var param = getQueryVariable('legend', null);
+    var titleParam = getQueryVariable('legendTitle', null);
+    if(param === null && titleParam === null){
+        return;
+    }
+    var value = param !== null ? parseLegendParam(param) : (legend || { title: null, items: [] });
+    if(value && titleParam !== null){
+        value.title = titleParam || null;
+    }
+    setLegend(value && (value.items.length || value.title) ? value : null);
+}
+
 function createFullscreenButton(){
     var root = document.documentElement;
     if(!(root.requestFullscreen || root.webkitRequestFullscreen) || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)){
@@ -951,6 +1251,12 @@ function loadSceneConfig(decodedData){
     }
     if(decodedData.background !== undefined && getQueryVariable('background', null) === null){
         setBackground(decodedData.background, true);
+    }
+    if(decodedData.legend !== undefined && getQueryVariable('legend', null) === null){
+        setLegend(normalizeLegend(decodedData.legend));
+        if(getQueryVariable('legendTitle', null) !== null){
+            applyLegendParams();  // a legendTitle= in the URL still titles the config's legend
+        }
     }
     if("points" in decodedData){
         // Currently multiple point clouds are not fully supported, but I'll give it a try: 
@@ -1443,7 +1749,7 @@ function getSourceUrlParam() {
         return getQueryVariable(match[1], null);
     }
     // Viewer parameters that can follow an unencoded url= or name= value.
-    var viewerParams = ['url', 'name', 'mode', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
+    var viewerParams = ['url', 'name', 'mode', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'legend', 'legendTitle', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
     var parts = raw.split('&');
     while (parts.length > 1 && viewerParams.indexOf(parts[parts.length - 1].split('=')[0]) !== -1) {
         parts.pop();
@@ -2091,6 +2397,7 @@ function init() {
     createPointSizeControls();
     createViewControls();
     createFullscreenButton();
+    applyLegendParams();
     
     // Add a white light so controller models are visible
     var light = new THREE.AmbientLight( 0xffffff, 0.5 );
@@ -2156,6 +2463,7 @@ function animate() {
             sequencePlayer.update(dt);
         }
         updateControllerLabel();
+        updateVRLegend();
         updatePointViewport();
 
         // Only process VR controller input when in an active XR session

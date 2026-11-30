@@ -2646,5 +2646,44 @@
     }
    ]
   }
- ]
+ ],
+ "legend": {
+  "title": "Lidar drive",
+  "items": [
+   {
+    "label": "Car",
+    "color": [
+     0.15,
+     0.75,
+     1
+    ]
+   },
+   {
+    "label": "Cyclist",
+    "color": [
+     1,
+     0.8,
+     0.1
+    ]
+   },
+   {
+    "label": "Pedestrian",
+    "color": [
+     1,
+     0.3,
+     0.6
+    ]
+   },
+   {
+    "label": "Odometry",
+    "color": "#ff9f1a",
+    "shape": "line"
+   },
+   {
+    "label": "Tracks, last 2.5 s (a color each)",
+    "color": "#bbbbbb",
+    "shape": "line"
+   }
+  ]
+ }
 }

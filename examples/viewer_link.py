@@ -115,7 +115,7 @@ def encode_paths(paths):
 
 def viewer_link(points=None, url=None, point_type=None, point_size=None,
                 bboxes_url=None, lines_url=None, auto_rotate=False, show_axes=False, version=None,
-                point_shape=None, background=None, paths=None, path_trail=None):
+                point_shape=None, background=None, paths=None, path_trail=None, legend=None):
     """Build a viewer link.
 
     points: numpy array embedded in the link itself (good up to roughly 30k points).
@@ -126,6 +126,8 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
     paths:  trajectories drawn as tubes with an arrow at the end, such as odometry or tracked
             objects: an (N, 3) array, or a list of them (see encode_paths).
     path_trail: in a sequence, keep only the last this-many time units of each timed path.
+    legend: labeled colors shown in the top right, e.g. {"Car": "#26bfff", "Odometry": "orange"},
+            or a list of {"label", "color", "shape"} dicts (shape: square, circle or line).
     version: any text; viewers cache hosted files (url=, bboxes_url=, lines_url=) until it changes.
             Bump it whenever you replace those files. Inline points are in the link and never cached.
     The data goes after '#', so it never reaches a web server and has no server URL limit.
@@ -154,6 +156,9 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
         config["bboxes"] = [{"source": "url", "url": bboxes_url}]
     if lines_url:
         config["lines"] = [{"source": "url", "url": lines_url}]
+    if legend:
+        config["legend"] = ([{"label": str(k), "color": v} for k, v in legend.items()]
+                            if isinstance(legend, dict) else list(legend))
     if paths is not None:
         data, path_type = encode_paths(paths)
         config["paths"] = [{"source": "base64", "base64": data, "type": path_type}]
