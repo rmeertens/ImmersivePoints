@@ -728,9 +728,16 @@ print(link)</code></pre>
                         </table>
                     </div>
                     <p>
-                        Objects (<code>objects</code>) are glTF or GLB models with an optional <code>position</code>, <code>rotation</code> and
-                        <code>scale</code> in the same axes as the points. Models are made Y up facing +Z, so the viewer stands them up along Z
-                        facing +X. They are drawn half transparent so the points stay visible.
+                        Objects (<code>objects</code>) are 3D models: glTF/GLB (also Draco compressed), OBJ (with its MTL materials), STL,
+                        PLY (a mesh, or a point cloud when it has no faces), FBX, COLLADA (<code>.dae</code>) or 3MF, from a <code>url</code> or
+                        <code>base64</code>. The format comes from <code>format</code>, else the file extension, else the file itself.
+                        <code>position</code>, <code>rotation</code> and <code>scale</code> (a list or one number) are in the same axes as the points.
+                        <code>up</code> is the file's up axis: <code>"y"</code> by default for glTF, OBJ and FBX (they also face +Z, and are turned to
+                        face +X), <code>"z"</code> for STL, PLY and 3MF. STL and 3MF are usually in millimetres: use <code>"scale": 0.001</code>.
+                        <code>opacity</code> (0 to 1; default half transparent when the scene has points, else solid), <code>color</code> (replaces the
+                        model's colors), <code>pointSize</code> (PLY point clouds), <code>mtl</code> (an OBJ material file).
+                        A single model also opens directly: <code>oculus.html?url=https://.../car.glb</code>, with <code>&amp;up=y</code> or
+                        <code>&amp;format=stl</code> if needed.
                     </p>
 
                     <h3>VR controls</h3>
