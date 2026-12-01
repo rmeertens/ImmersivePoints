@@ -481,6 +481,7 @@
         import { download, normalizeVersion } from './js/filecache.js';
         import { tracksFromFloats, tracksFromInline, trackColor, trackSpans, ALWAYS } from './js/paths.js';
         import { buildShape, parseRings } from './js/shapes.js';
+        import { modelFormat, modelUp, formatFromUrl, gltfUsesDraco, objMaterialLibrary, siblingUrl, MODEL_FORMATS } from './js/models.js';
 
 var camera, scene, renderer;
 var geometry, material, mesh;
@@ -512,10 +513,19 @@ var AXES = {
     flu: {
         matrix: new THREE.Matrix4().set( 0, -1, 0, 0,   0, 0, 1, 0,   -1, 0, 0, 0,   0, 0, 0, 1 ),
         upIndex: 2,
-        // glTF models are Y up with their front facing +Z: stand them up along Z, front along +X.
-        model: new THREE.Matrix4().set( 0, 0, 1, 0,   1, 0, 0, 0,   0, 1, 0, 0,   0, 0, 0, 1 )
+        // How models are turned into these axes, by their up axis (see js/models.js). Y-up
+        // models (glTF, OBJ) face +Z: stand them up along Z, front along +X. Z-up models
+        // (STL, PLY, 3MF) are used as they are.
+        models: {
+            y: new THREE.Matrix4().set( 0, 0, 1, 0,   1, 0, 0, 0,   0, 1, 0, 0,   0, 0, 0, 1 ),
+            z: new THREE.Matrix4()
+        }
     },
-    threejs: { matrix: new THREE.Matrix4(), upIndex: 1, model: new THREE.Matrix4() }
+    threejs: {
+        matrix: new THREE.Matrix4(),
+        upIndex: 1,
+        models: { y: new THREE.Matrix4(), z: new THREE.Matrix4().makeRotationX(-Math.PI / 2) }
+    }
 };
 var AXES_ALIASES = { flu: 'flu', zup: 'flu', ros: 'flu', threejs: 'threejs', three: 'threejs', yup: 'threejs' };
 var world = new THREE.Group();
@@ -1145,6 +1155,14 @@ var showAxes = getQueryVariable('showAxes', false);
 // the rings= distance rings were added.
 var shapeUnit = 'm';
 var ringsAdded = false;
+
+// 3D models (see loadObject). Models of a scene without points take over the loading overlay:
+// it closes once they have loaded and shows their errors. Otherwise errors only go to the console.
+var THREE_EXAMPLES = 'https://cdn.jsdelivr.net/npm/three@0.121.1/examples/';
+var modelLoaderModules = {};
+var modelsOwnOverlay = false;
+var modelsPending = 0;
+var modelErrorShown = false;
 var autoRotate = getQueryVariable('autoRotate', false);
         
 // Start functions        
@@ -1170,8 +1188,17 @@ if(filename){
         ? filename
         : "https://pointcloudvisualization.s3.eu-central-1.amazonaws.com/"+filename;
     var pointType = pointTypeForUrl(url, getQueryVariable('mode', null));
+    var modelFormatParam = getQueryVariable('format', null);
 
-    if(isFrameTemplate(url)){
+    if(modelFormatParam || (formatFromUrl(url) && !getQueryVariable('mode', null))){
+        // A 3D model (url=car.glb, url=scan.ply): shown on its own, with up= for its up axis.
+        var modelEntry = { source: 'url', url: url, version: defaultVersion };
+        if(modelFormatParam) modelEntry.format = modelFormatParam;
+        if(getQueryVariable('up', null)) modelEntry.up = getQueryVariable('up', null);
+        updateLoadingProgress(0, 'Starting download...');
+        startLoadingObjects([modelEntry], true);
+    }
+    else if(isFrameTemplate(url)){
         // A {i} placeholder in the URL makes it a sequence: url=https://host/scan_{i:04}.xyzi&frames=0-199
         var frameRange = getQueryVariable('frames', null);
         if(!frameRange){
@@ -1320,8 +1347,10 @@ function loadSceneConfig(decodedData){
         addTexts(decodedData.texts);
     }
     if("objects" in decodedData){
-        var objectsToLoad = decodedData['objects']; 
-        startLoadingObjects(objectsToLoad); 
+        // Without points the models are the scene: they are drawn solid and close the overlay.
+        var hasPoints = (Array.isArray(decodedData.points) && decodedData.points.length > 0)
+            || "frames" in decodedData || "sequence" in decodedData;
+        startLoadingObjects(decodedData['objects'], !hasPoints);
     }
     if("frames" in decodedData || "sequence" in decodedData){
         startSequencePlayback(decodedData);
@@ -1370,6 +1399,9 @@ Example JSON:
             "scale": [1.0, 1.0, 1.0], 
         }
     ]
+    Objects can be glTF/GLB (also Draco compressed), OBJ (+ MTL), STL, PLY (a mesh, or points
+    when it has no faces), FBX, COLLADA (.dae) or 3MF, from a URL or base64; see js/models.js
+    for "format", "up", "color", "opacity", "pointSize" and "mtl".
 }
 */        
 
@@ -1427,44 +1459,290 @@ function get_bbox_vehicle(posx, posy, posz, sizex, sizey, sizez, rotationx, rota
 }
         
 
-function loadObject(object){
-    var url = object['url'];
-    var path = url.split(/[?#]/)[0];
-    path = path.substring(0, path.lastIndexOf('/') + 1);  // for textures next to a .gltf file
-    download(url, { version: versionFor(object) }).then(function(result){
-        new GLTFLoader().parse( result.buffer, path, function ( gltf ) {
-            gltf.scene.traverse( function ( child ) {
-                if ( child.isMesh ) { 
-                    child.material.opacity = 0.5;
-                    child.material.transparent = true;
-                 }
-            }  );
+// ---------- 3D models ("objects", see js/models.js) ----------
 
-            // The holder takes the pose from the config, in data axes; the model inside it is
-            // turned from glTF axes to data axes.
+// The three.js loaders other than glTF are only downloaded when a scene uses them.
+function importLoader(file){
+    if(!modelLoaderModules[file]){
+        modelLoaderModules[file] = import(THREE_EXAMPLES + 'jsm/loaders/' + file);
+    }
+    return modelLoaderModules[file];
+}
+
+// Reads a downloaded model into a three.js object, in the model's own axes.
+// `path` is the folder the file came from, for textures and other files next to it.
+function parseModel(format, buffer, path, object){
+    if(format === 'gltf'){
+        var withDraco = gltfUsesDraco(buffer)
+            ? importLoader('DRACOLoader.js').then(function(module){
+                var draco = new module.DRACOLoader();
+                draco.setDecoderPath(THREE_EXAMPLES + 'js/libs/draco/gltf/');
+                return draco;
+            })
+            : Promise.resolve(null);
+        return withDraco.then(function(draco){
+            return new Promise(function(resolve, reject){
+                var loader = new GLTFLoader();
+                if(draco) loader.setDRACOLoader(draco);
+                loader.parse(buffer, path, function(gltf){ resolve(gltf.scene); }, reject);
+            });
+        });
+    }
+    if(format === 'obj'){
+        return importLoader('OBJLoader.js').then(function(module){
+            var text = new TextDecoder().decode(buffer);
+            return objMaterials(object, text, path).then(function(materials){
+                var loader = new module.OBJLoader();
+                if(materials) loader.setMaterials(materials);
+                return loader.parse(text);
+            });
+        });
+    }
+    if(format === 'stl'){
+        return importLoader('STLLoader.js').then(function(module){
+            var geometry = new module.STLLoader().parse(buffer);
+            var material = modelMeshMaterial(geometry.hasColors);
+            if(geometry.hasColors && geometry.alpha !== undefined && geometry.alpha < 1){
+                material.opacity = geometry.alpha;
+                material.transparent = true;
+            }
+            return new THREE.Mesh(geometry, material);
+        });
+    }
+    if(format === 'ply'){
+        return importLoader('PLYLoader.js').then(function(module){
+            var geometry = new module.PLYLoader().parse(buffer);
+            var hasColors = !!geometry.getAttribute('color');
+            if(!geometry.index){
+                return plyPoints(geometry, object);
+            }
+            if(!geometry.getAttribute('normal')) geometry.computeVertexNormals();
+            return new THREE.Mesh(geometry, modelMeshMaterial(hasColors));
+        });
+    }
+    if(format === 'fbx'){
+        return importLoader('FBXLoader.js').then(function(module){
+            return new module.FBXLoader().parse(buffer, path);
+        });
+    }
+    if(format === 'dae'){
+        return importLoader('ColladaLoader.js').then(function(module){
+            return new module.ColladaLoader().parse(new TextDecoder().decode(buffer), path).scene;
+        });
+    }
+    if(format === '3mf'){
+        return importLoader('3MFLoader.js').then(function(module){
+            return new module.ThreeMFLoader().parse(buffer);
+        });
+    }
+    return Promise.reject(new Error('Unsupported model format ' + format));
+}
+
+// The material for formats without materials (STL, PLY): light grey, or the file's own colors.
+function modelMeshMaterial(vertexColors){
+    return new THREE.MeshPhongMaterial({
+        color: vertexColors ? 0xffffff : 0xb4b4b4,
+        vertexColors: !!vertexColors,
+        side: THREE.DoubleSide,
+        shininess: 20
+    });
+}
+
+// The materials of an OBJ file: from "mtl" in the entry, else from the file's own mtllib line
+// (next to the OBJ file). An OBJ file without them is drawn in the default material.
+function objMaterials(object, text, path){
+    var name = object.mtl || (object.source !== 'base64' && objMaterialLibrary(text));
+    if(!name){
+        return Promise.resolve(null);
+    }
+    var url = siblingUrl(object.source === 'base64' ? location.href : object.url, name);
+    return Promise.all([importLoader('MTLLoader.js'), download(url, { version: versionFor(object) })]).then(function(parts){
+        var mtlPath = url.split(/[?#]/)[0];
+        mtlPath = mtlPath.substring(0, mtlPath.lastIndexOf('/') + 1);
+        var materials = new parts[0].MTLLoader().parse(new TextDecoder().decode(parts[1].buffer), mtlPath);
+        materials.preload();
+        return materials;
+    }).catch(function(error){
+        console.warn('Could not load the materials ' + url + ' of an OBJ model, so it gets the default material:', error);
+        return null;
+    });
+}
+
+// A PLY file without faces is a point cloud: drawn like the other points, in the file's colors
+// or colored by height along the model's up axis.
+function plyPoints(geometry, object){
+    var positions = geometry.getAttribute('position').array;
+    var colors;
+    var fixed = object.color !== undefined && pathColorOption(object.color);
+    if(fixed){
+        colors = new Float32Array(positions.length);
+        for(var i = 0; i < colors.length; i += 3){
+            colors[i] = fixed.r; colors[i + 1] = fixed.g; colors[i + 2] = fixed.b;
+        }
+    }
+    else if(geometry.getAttribute('color')){
+        colors = geometry.getAttribute('color').array;
+    }
+    else{
+        var upIndex = modelUp(object, 'ply') === 'y' ? 1 : 2;
+        colors = floatsToPointArrays(positions, 'XYZ', upIndex).colors;
+    }
+    var points = buildPoints({ positions: positions, colors: colors }, object.pointSize);
+    points.userData.isModelPoints = true;
+    return points;
+}
+
+// Meshes without normals (or with all-zero normals, which some STL exporters write) are drawn
+// black, so they get computed ones.
+function ensureNormals(root){
+    root.traverse(function(child){
+        if(!child.isMesh || !child.geometry || !child.geometry.isBufferGeometry) return;
+        var normals = child.geometry.getAttribute('normal');
+        var usable = false;
+        if(normals){
+            var values = normals.array;
+            for(var i = 0; i < values.length && !usable; i++){
+                if(values[i] !== 0) usable = true;
+            }
+        }
+        if(!usable) child.geometry.computeVertexNormals();
+    });
+}
+
+// glTF materials are physically based: metal reflects only its surroundings, so without an
+// environment a metallic model is black. Models get a soft sky (light above, dark below).
+var modelEnvMap = null;
+function modelEnvironment(){
+    if(!modelEnvMap){
+        var geometry = new THREE.SphereBufferGeometry(1, 32, 16);
+        var positions = geometry.getAttribute('position');
+        var colors = new Float32Array(positions.count * 3);
+        for(var i = 0; i < positions.count; i++){
+            var shade = 0.35 + 0.55 * (positions.getY(i) + 1) / 2;
+            colors[i * 3] = shade; colors[i * 3 + 1] = shade; colors[i * 3 + 2] = shade * 1.05;
+        }
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        var sky = new THREE.Scene();
+        sky.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+        var generator = new THREE.PMREMGenerator(renderer);
+        modelEnvMap = generator.fromScene(sky).texture;
+        generator.dispose();
+        geometry.dispose();
+    }
+    return modelEnvMap;
+}
+
+// Colors and transparency from the entry. Models are half transparent when the scene also
+// has points, so the points stay visible, and solid otherwise; "opacity" sets it.
+function applyModelLook(root, object, defaultOpacity){
+    var opacity = object.opacity !== undefined ? Number(object.opacity) : defaultOpacity;
+    if(!(opacity >= 0 && opacity <= 1)){
+        console.warn('Ignoring "opacity": ' + JSON.stringify(object.opacity) + ': it must be between 0 and 1');
+        opacity = defaultOpacity;
+    }
+    var color = object.color !== undefined ? pathColorOption(object.color) : null;
+    var seen = new Set();
+    root.traverse(function(child){
+        if(!child.isMesh || !child.material) return;
+        var materials = Array.isArray(child.material) ? child.material : [child.material];
+        materials.forEach(function(material){
+            if(seen.has(material)) return;
+            seen.add(material);
+            if(material.isMeshStandardMaterial && !material.envMap){
+                material.envMap = modelEnvironment();
+            }
+            if(color && material.color){
+                material.color.copy(color);
+                material.map = null;
+                material.vertexColors = false;
+            }
+            if(opacity < 1){
+                material.opacity = (material.opacity === undefined ? 1 : material.opacity) * opacity;
+                material.transparent = true;
+            }
+            material.needsUpdate = true;
+        });
+    });
+}
+
+function modelFailed(object, error){
+    var url = object.source === 'base64' ? 'a base64 entry' : object.url;
+    console.error('Could not load the model ' + url + ':', error);
+    if(!modelsOwnOverlay) return;
+    modelErrorShown = true;
+    if(error && error.kind){
+        showDownloadError(error, url, '3D model');
+    }
+    else{
+        showError('Model Error', 'Could not read the 3D model.', 'Error: ' + (error && error.message || error) + '\n\nModel: ' + url);
+    }
+}
+
+function loadObject(object, defaultOpacity){
+    var bytes;
+    if(object.source === 'base64'){
+        bytes = Promise.resolve().then(function(){
+            if(typeof object.base64 !== 'string') throw new Error('A base64 object needs a "base64" string');
+            return _base64ToArrayBuffer(object.base64);
+        });
+    }
+    else{
+        bytes = download(object.url, {
+            version: versionFor(object),
+            onProgress: modelsOwnOverlay ? function(percent){ updateLoadingProgress(percent, 'Downloading 3D model...'); } : undefined
+        }).then(function(result){ return result.buffer; });
+    }
+    var path = '';
+    if(object.source !== 'base64'){
+        path = object.url.split(/[?#]/)[0];
+        path = path.substring(0, path.lastIndexOf('/') + 1);  // for textures and files next to the model
+    }
+    modelsPending++;
+    return bytes.then(function(buffer){
+        var format = modelFormat(object, buffer);
+        return parseModel(format, buffer, path, object).then(function(model){
+            if(!model.userData.isModelPoints){
+                ensureNormals(model);
+                applyModelLook(model, object, defaultOpacity);
+            }
+            // The holder takes the pose from the config, in data axes; the upright group inside
+            // it turns the model from its own axes to data axes. The loaders may have rotated
+            // the model itself (COLLADA does), so that rotation is kept.
             var holder = new THREE.Group();
             var scale = object['scale'] || [1, 1, 1];
+            if(typeof scale === 'number') scale = [scale, scale, scale];
             var rotation = object['rotation'] || [0, 0, 0];
             var position = object['position'] || [0, 0, 0];
             holder.scale.set(scale[0], scale[1], scale[2]);
             holder.rotation.set(rotation[0], rotation[1], rotation[2]);
             holder.position.set(position[0], position[1], position[2]);
 
-            gltf.scene.quaternion.setFromRotationMatrix(AXES[axes].model);
-            holder.add( gltf.scene );
-            addToWorld( holder );
-        }, function ( error ) {
-            console.error( 'Could not read the model ' + url + ':', error );
-        } );
-    }).catch(function(error){
-        console.error( 'Could not load the model ' + url + ':', error );
+            var upright = new THREE.Group();
+            upright.quaternion.setFromRotationMatrix(AXES[axes].models[modelUp(object, format)]);
+            upright.add(model);
+            holder.add(upright);
+            addToWorld(holder);
+        });
+    }).then(function(){
+        modelsPending--;
+        if(modelsOwnOverlay && modelsPending === 0 && !modelErrorShown){
+            hideLoadingOverlay();
+        }
+    }, function(error){
+        modelsPending--;
+        modelFailed(object, error);
     });
 }
 
-function startLoadingObjects(objectsToLoad){
-    for(var index in objectsToLoad){
-        var object = objectsToLoad[index];  
-        loadObject(object);
+// ownsOverlay: the scene has no points, so the models are what it waits for.
+function startLoadingObjects(objectsToLoad, ownsOverlay){
+    if(!Array.isArray(objectsToLoad)){
+        console.warn('Ignoring "objects": it must be a list');
+        return;
+    }
+    modelsOwnOverlay = !!ownsOverlay && objectsToLoad.length > 0;
+    for(var index = 0; index < objectsToLoad.length; index++){
+        loadObject(objectsToLoad[index], ownsOverlay ? 1 : 0.5);
     }
 }
         
@@ -1542,7 +1820,7 @@ function pathColorOption(value){
     }
     var css = parseCssColor(value);
     if(!css){
-        console.warn('Ignoring path color ' + JSON.stringify(value) + ': use a CSS color or [r, g, b] between 0 and 1');
+        console.warn('Ignoring color ' + JSON.stringify(value) + ': use a CSS color or [r, g, b] between 0 and 1');
         return null;
     }
     return new THREE.Color(css);
@@ -2037,7 +2315,7 @@ function getSourceUrlParam() {
         return getQueryVariable(match[1], null);
     }
     // Viewer parameters that can follow an unencoded url= or name= value.
-    var viewerParams = ['url', 'name', 'mode', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'legend', 'legendTitle', 'rings', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
+    var viewerParams = ['url', 'name', 'mode', 'format', 'up', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'legend', 'legendTitle', 'rings', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
     var parts = raw.split('&');
     while (parts.length > 1 && viewerParams.indexOf(parts[parts.length - 1].split('=')[0]) !== -1) {
         parts.pop();

@@ -13,7 +13,7 @@ ImmersivePoints is a web viewer, with Python helpers, that lets you visualize 3D
 
 - **🎮 VR Visualization**: View point clouds in virtual reality (Oculus Quest, PC VR headsets)
 - **📊 Jupyter Integration**: Render point clouds inline in notebooks with a single function call
-- **🎨 Flexible Formats**: Support for XYZ, XYZI (with hue coloring), and XYZRGB point clouds, plus 3D boxes, lines and glTF models
+- **🎨 Flexible Formats**: Support for XYZ, XYZI (with hue coloring), and XYZRGB point clouds, plus 3D boxes, lines and 3D models (glTF/GLB, OBJ, STL, PLY, FBX, COLLADA and 3MF)
 - **🗜️ Cloudini Compression**: Load [Cloudini](https://github.com/facontidavide/cloudini) compressed `.cldn` files directly, and convert to and from Cloudini in the browser
 - **⚡ Fast**: Efficient binary format and Three.js renderer for smooth performance
 
@@ -110,7 +110,20 @@ A JSON config (see [Scene config](#scene-config)) can add these to a scene. Box 
 | **Lines** | 6 | segment start `x, y, z`, end `x, y, z` |
 | **Paths** | 3, 4 or 5 | a pose `x, y, z` (`XYZ`), with a track id first (`IXYZ`, the default), and optionally a time last (`IXYZT`) |
 
-Models are glTF or GLB files, placed with `position`, `rotation` and `scale`.
+Models (`"objects"`) can be glTF/GLB (also Draco compressed), OBJ (with its MTL materials), STL, PLY (a mesh, or a point cloud when it has no faces), FBX, COLLADA (`.dae`) or 3MF, from a URL or base64. They are placed with `position`, `rotation` and `scale` (a list or one number):
+
+```json
+"objects": [
+  {"source": "url", "url": "https://example.com/car.glb", "position": [5, 0, 0], "rotation": [0, 0, 1.57]},
+  {"source": "url", "url": "https://example.com/part.stl", "scale": 0.001, "color": "orange", "opacity": 1}
+]
+```
+
+- `up`: the file's up axis, `"y"` (default for glTF, OBJ, FBX) or `"z"` (default for STL, PLY, 3MF). Y-up models face +Z and are turned to face forward (+X).
+- `opacity`: 0 to 1. Models are half transparent in scenes with points, and solid otherwise.
+- `color` replaces the model's colors; `pointSize` sizes PLY point clouds; `mtl` names an OBJ material file; `format` names the format when the URL has no extension.
+
+A single model also opens on its own: `oculus.html?url=https://example.com/car.glb` (add `&up=y` or `&format=stl` if needed).
 
 ### Shapes: circles, rectangles, polygons and lines
 

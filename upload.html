@@ -634,7 +634,7 @@
             <h3>Simple file URL <span class="badge badge-primary">Recommended</span></h3>
             <p>Pass a URL to your hosted binary file. The file extension determines the format.</p>
             <pre>oculus.html?url=https://example.com/mycloud.xyzi</pre>
-            <p class="mb-0"><small class="text-muted">Use <code>.xyzi</code>, <code>.xyzrgb</code> or <code>.cldn</code> file extension to auto-detect format, or add <code>&amp;mode=xyzi</code>, <code>xyzrgb</code> or <code>cloudini</code> for other file names. URLs with their own query string, such as presigned links, can be pasted as they are: put <code>url=</code> last, or after it only the viewer options <code>mode</code>, <code>showAxes</code> and <code>autoRotate</code>. Encoding the URL with <code>encodeURIComponent</code> also works. The older <code>name=</code> parameter works the same way.</small></p>
+            <p class="mb-0"><small class="text-muted">Use <code>.xyzi</code>, <code>.xyzrgb</code> or <code>.cldn</code> file extension to auto-detect format (a <a href="#models">3D model</a> such as <code>.glb</code>, <code>.stl</code> or <code>.ply</code> opens as a model), or add <code>&amp;mode=xyzi</code>, <code>xyzrgb</code> or <code>cloudini</code> for other file names. URLs with their own query string, such as presigned links, can be pasted as they are: put <code>url=</code> last, or after it only the viewer options <code>mode</code>, <code>format</code>, <code>up</code>, <code>showAxes</code> and <code>autoRotate</code>. Encoding the URL with <code>encodeURIComponent</code> also works. The older <code>name=</code> parameter works the same way.</small></p>
         </div>
 
         <div class="format-card" id="sequences">
@@ -726,7 +726,37 @@
     }
   ]
 }</pre>
-            <p class="mb-0"><small class="text-muted">Object <code>position</code>, <code>rotation</code> (radians, around X, Y and Z) and <code>scale</code> use the <a href="#coordinates">data axes</a>. glTF models are made Y up with their front facing +Z; the viewer stands them up along Z with their front along +X. Add <code>"axes": "threejs"</code> to show a whole config as stored.</small></p>
+            <p class="mb-0"><small class="text-muted">Object <code>position</code>, <code>rotation</code> (radians, around X, Y and Z) and <code>scale</code> use the <a href="#coordinates">data axes</a>. Add <code>"axes": "threejs"</code> to show a whole config as stored. See <a href="#models">3D models</a> for the file formats and the other object options.</small></p>
+        </div>
+
+        <div class="format-card" id="models">
+            <h3>3D models</h3>
+            <p>Put 3D models next to your points with <code>"objects"</code> in a JSON config, or open one on its own with <code>oculus.html?url=https://example.com/car.glb</code>. Supported formats:</p>
+            <ul>
+                <li><strong>glTF</strong> (<code>.glb</code>, <code>.gltf</code>), also Draco compressed. A <code>.gltf</code> file can use <code>.bin</code> and texture files next to it.</li>
+                <li><strong>OBJ</strong> (<code>.obj</code>), with the materials of the <code>.mtl</code> file it names, or one given with <code>"mtl"</code>.</li>
+                <li><strong>STL</strong> (<code>.stl</code>, binary or text).</li>
+                <li><strong>PLY</strong> (<code>.ply</code>): a mesh, or a point cloud when the file has no faces, such as most 3D scans.</li>
+                <li><strong>FBX</strong> (<code>.fbx</code>), <strong>COLLADA</strong> (<code>.dae</code>) and <strong>3MF</strong> (<code>.3mf</code>).</li>
+            </ul>
+            <pre>"objects": [
+  {"source": "url", "url": "https://example.com/car.glb", "position": [5, 0, 0], "rotation": [0, 0, 1.57]},
+  {"source": "url", "url": "https://example.com/part.stl", "scale": 0.001, "color": "orange", "opacity": 1},
+  {"source": "url", "url": "https://example.com/scan.ply", "up": "y", "pointSize": 0.01},
+  {"source": "base64", "base64": "...", "format": "obj"}
+]</pre>
+            <table class="table table-sm">
+                <tbody>
+                    <tr><td><code>format</code></td><td>The file format, when the URL has no file extension: <code>glb</code>, <code>gltf</code>, <code>obj</code>, <code>stl</code>, <code>ply</code>, <code>fbx</code>, <code>dae</code> or <code>3mf</code>. Without it the viewer also recognises most files from their first bytes. In a link: <code>&amp;format=stl</code>.</td></tr>
+                    <tr><td><code>up</code></td><td>The axis that is up in the file: <code>"y"</code> (the default for glTF, OBJ and FBX, as in most 3D and game tools) or <code>"z"</code> (the default for STL, PLY and 3MF, as in most CAD, scanning and LiDAR tools). Y-up models face +Z and are turned to face +X (forward). COLLADA files say which way is up themselves. In a link: <code>&amp;up=y</code>.</td></tr>
+                    <tr><td><code>scale</code></td><td><code>[x, y, z]</code> or one number. STL and 3MF files are usually in millimetres: <code>0.001</code> makes them metres.</td></tr>
+                    <tr><td><code>opacity</code></td><td>0 to 1. Models are half transparent in scenes with points, so the points stay visible, and solid otherwise.</td></tr>
+                    <tr><td><code>color</code></td><td>A CSS color or <code>[r, g, b]</code> (0 to 1) that replaces the model's own colors. STL and PLY files without colors are light grey.</td></tr>
+                    <tr><td><code>pointSize</code></td><td>The point size of a PLY point cloud.</td></tr>
+                    <tr><td><code>source</code></td><td><code>"url"</code>, or <code>"base64"</code> with the file in <code>"base64"</code> (add <code>"format"</code> if the viewer cannot recognise it).</td></tr>
+                </tbody>
+            </table>
+            <p class="mb-0"><small class="text-muted">Model files must be served over HTTPS with CORS allowed, like point cloud files.</small></p>
         </div>
 
         <div class="format-card">
