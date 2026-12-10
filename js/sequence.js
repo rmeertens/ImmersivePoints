@@ -18,6 +18,7 @@
 //
 // "frames" is an explicit list in which every frame uses the same schema as a static scene.
 // Top-level "points", "bboxes", "lines", "paths" and "objects" stay visible for the whole sequence.
+// A frame can also carry "shapes", "texts" and "cameras", and any entry a "group" (see the viewer).
 //
 // Nothing in this module depends on three.js: the viewer passes in a loadFrame function that
 // returns any object with a `visible` flag, which keeps the playback logic testable on its own.

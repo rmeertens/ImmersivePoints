@@ -13,7 +13,8 @@ ImmersivePoints is a web viewer, with Python helpers, that lets you visualize 3D
 
 - **🎮 VR Visualization**: View point clouds in virtual reality (Oculus Quest, PC VR headsets)
 - **📊 Jupyter Integration**: Render point clouds inline in notebooks with a single function call
-- **🎨 Flexible Formats**: Support for XYZ, XYZI (with hue coloring), and XYZRGB point clouds, plus 3D boxes, lines and 3D models (glTF/GLB, OBJ, STL, PLY, FBX, COLLADA and 3MF)
+- **🎨 Flexible Formats**: Support for XYZ, XYZI (with hue coloring), and XYZRGB point clouds, plus 3D boxes, lines, cameras and 3D models (glTF/GLB, OBJ, STL, PLY, FBX, COLLADA and 3MF)
+- **👁️ Groups and cameras**: Show and hide groups of points and annotations, and look through the cameras in your scene
 - **🗜️ Cloudini Compression**: Load [Cloudini](https://github.com/facontidavide/cloudini) compressed `.cldn` files directly, and convert to and from Cloudini in the browser
 - **⚡ Fast**: Efficient binary format and Three.js renderer for smooth performance
 
@@ -165,6 +166,39 @@ Words placed in the scene, from a `"texts"` list in a JSON config:
 
 Text faces the viewer and keeps the same size on screen, so it stays readable from anywhere; `size` makes it a fixed height in scene units instead. `"flat": true` lays it on the ground like a road marking, reading left to right for someone facing forward (+X), turned by `yaw` (radians); flat text is sized in scene units (`size`, default 1). `\n` starts a new line. Other options: `color` (default white), `background` (a box behind the text, any CSS color, transparency allowed), `anchor` (which point of the text sits on `position`: `bottom`, the default, `center`, `top`, `left`, `right` or a corner such as `bottom-left`) and `align` (`left`, `center` or `right` for several lines). A frame of a sequence can have its own `"texts"`, for per-frame notes such as track ids.
 
+### Cameras
+
+A camera shows where a camera is, which way it looks, and the outline of what it sees: lines from the lens to the corners of its view at `range`, a faint fill, and a small triangle on the top edge that shows which way up its image is. From a `"cameras"` list in a JSON config:
+
+```json
+"cameras": [
+  {"name": "Front", "position": [1.5, 0, 1.4], "lookAt": [20, 0, 0.5], "fov": 90, "aspect": 1.78, "range": 20, "label": true},
+  {"name": "Left", "position": [0, 0.8, 1.4], "rotation": [0, 0, 1.57], "fov": [100, 60], "color": "#26bfff"},
+  {"name": "Calibrated", "position": [1.2, -0.5, 1.5], "quaternion": [-0.5, 0.5, -0.5, 0.5], "convention": "opencv",
+   "intrinsics": [1266.4, 1266.4, 816.3, 491.5], "resolution": [1600, 900], "range": 30}
+]
+```
+
+- **Where it looks**: `lookAt` (a point, with the image upright), `rotation` (`[x, y, z]` in radians, like boxes and models), `quaternion` (`[x, y, z, w]`) or `pose` (a 4x4 camera-to-world matrix, which sets the position too). Without any, it looks forward (+X). A rotation turns the camera from its rest pose, given by `convention`: `body` (the default: looking forward along +X, up along +Z), `opencv` (looking along +Z with the image's up along -Y: OpenCV, COLMAP and ROS optical frames) or `opengl` (looking along -Z with up along +Y: NeRF and Blender).
+- **What it sees**: `fov` in degrees, the horizontal one (default 60) or `[horizontal, vertical]`, with `aspect` (width / height, default 4:3) or `resolution`; or the calibration, `intrinsics` (`[fx, fy, cx, cy]`) or `K` (the 3x3 camera matrix) with `resolution` (`[width, height]` in pixels). An off-center principal point gives a lopsided outline, as it should.
+- **Looks**: `range` (how far the outline reaches, default 5), `near` (a second rectangle at that distance), `color` (default yellow), `fill` (opacity of the sides, default 0.08; 0 for none), `width` (line thickness), `size` (of the camera body) and `label` (`true` writes its name, text writes that text).
+
+**Looking through a camera**: the panel in the top left lists the cameras by `name`. Choosing one puts the view where the camera is, looking where it looks, with its whole field of view fitted into the window (the view stays upright, so a camera's roll is not shown). In a sequence the view follows the camera with the same name from frame to frame, until you move the view yourself; **Free view** goes back to where you were. The `C` key cycles through the cameras. `&view=Front` in a link, or `"view": "Front"` in a config, opens the scene looking through that camera. A frame of a sequence can have its own `"cameras"`, for a camera that moves with the data.
+
+### Groups: show and hide parts of the scene
+
+Every entry of a config (`points`, `bboxes`, `lines`, `paths`, `objects`, `shapes`, `texts` and `cameras`) can name its `"group"`. Once a scene has two or more groups, a panel in the top left lists them with a checkbox each, and the `1` to `9` keys show and hide the first nine:
+
+```json
+"points": [
+  {"source": "url", "url": "https://example.com/lidar.xyzi", "group": "Lidar"},
+  {"source": "url", "url": "https://example.com/radar.xyzrgb", "group": "Radar", "visible": false}
+],
+"shapes": [{"type": "circle", "center": [0, 0, 0], "radius": [10, 20], "group": "Distance rings"}]
+```
+
+Entries with the same group are shown and hidden together, in every frame of a sequence too. Without a `"group"`, entries are grouped by kind (`Points`, `Boxes`, `Lines`, `Paths`, `Models`, `Shapes`, `Texts`, `Cameras`), numbered when a list has several (`Points 1`, `Points 2`), so two point clouds can be toggled apart without naming them. `"visible": false` on an entry starts its group hidden, as does `&hide=Radar,Boxes` in a link. From Python, `viewer_link({"Lidar": lidar, "Radar": radar}, hide=["Radar"])` makes a link with two groups of points.
+
 ### Paths (trajectories)
 
 A path shows where something has been: your robot's odometry, or the tracks of other vehicles and people you observed. It is drawn as a tube through the poses, with a dot at every pose and an arrow at the newest one, pointing the way it was going. A thin line along the tube keeps it visible from far away.
@@ -257,7 +291,7 @@ Play a series of point clouds over time, such as a lidar recording. Export one f
 
 For per-frame boxes, lines and paths, a static map, or files that aren't numbered, use a JSON config with a `sequence` or `frames` entry, passed as `jsonb64=` or hosted and passed with `config=<url>`. See [Sequences](https://immersivepoints.meertens.dev/upload.html#sequences) for the format. Space and the arrow keys control playback on desktop; in VR, A/X plays and pauses and B/Y steps.
 
-Examples, generated by [`examples/sequences/generate_sequences.py`](examples/sequences/generate_sequences.py): a [lidar drive with boxes, paths and distance rings](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/lidar_drive/scene.json), a [galaxy merger](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/galaxy_merger/scene.json) and [looping ocean waves](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/ocean_waves/scene.json).
+Examples, generated by [`examples/sequences/generate_sequences.py`](examples/sequences/generate_sequences.py): a [lidar drive with boxes, paths, distance rings and a front camera](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/lidar_drive/scene.json), a [galaxy merger](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/galaxy_merger/scene.json) and [looping ocean waves](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/ocean_waves/scene.json).
 
 ## Reference
 
@@ -279,6 +313,8 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 | `rings=10,20,30` or `rings=10-50/10` | Distance rings around the origin, labeled with their radius. See [Shapes](#shapes-circles-rectangles-polygons-and-lines). |
 | `legend=Car:26bfff,Odometry:ff9f1a:line` | A legend in the top right: `label:color` items (an optional `:circle` or `:line` sets the swatch), or a URL-encoded JSON list. Replaces a `"legend"` from the config. |
 | `legendTitle=Classes` | A title for the legend; clicking it folds the legend away. |
+| `hide=Radar,Boxes` | Groups that start hidden. See [Groups](#groups-show-and-hide-parts-of-the-scene). |
+| `view=Front` | Start looking through the camera with this name. See [Cameras](#cameras). |
 | `background=black` | Background color: a CSS color name, a hex value (`202020`, or `%23202020` with the `#` encoded), `rgb()` or `hsl()`. |
 | `version=<text>` | Keep the files in the viewer's browser until the version changes. |
 | `axes=threejs` | Read the data as X right, Y up, Z toward the viewer (older files). |
@@ -291,21 +327,24 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 
 ```json
 {
-  "points":  [{"source": "url", "url": "https://example.com/scan.xyzi", "type": "XYZI", "pointSize": 0.03},
-              {"source": "base64", "base64": "<big-endian float32 rows>", "type": "XYZRGB"}],
+  "points":  [{"source": "url", "url": "https://example.com/scan.xyzi", "type": "XYZI", "pointSize": 0.03, "group": "Lidar"},
+              {"source": "base64", "base64": "<big-endian float32 rows>", "type": "XYZRGB", "group": "Radar"}],
   "bboxes":  [{"source": "url", "url": "https://example.com/scan.bbox"}],
   "lines":   [{"source": "url", "url": "https://example.com/scan.lines"}],
   "shapes":  [{"type": "circle", "center": [0, 0, 0], "radius": [10, 20, 30], "label": true}],
   "texts":   [{"text": "Loading dock", "position": [12, -4, 2]}],
+  "cameras": [{"name": "Front", "position": [1.5, 0, 1.4], "lookAt": [20, 0, 0], "fov": 90, "range": 20}],
   "paths":   [{"source": "url", "url": "https://example.com/odometry.path", "type": "IXYZ"},
               {"points": [[0, 0, 0], [5, 0, 0], [9, 2, 0]], "color": "orange", "width": 0.1}],
   "objects": [{"source": "url", "url": "https://example.com/car.glb",
                "position": [1, 2, 0], "rotation": [0, 0, 1.57], "scale": [1, 1, 1]}],
   "legend":  {"title": "Classes", "items": [{"label": "Car", "color": "#26bfff"},
                                          {"label": "Odometry", "color": "orange", "shape": "line"}]},
-  "pointSize": 0.02, "pointShape": "circle", "background": "#000000", "version": "3", "axes": "flu"
+  "pointSize": 0.02, "pointShape": "circle", "background": "#000000", "version": "3", "axes": "flu", "view": "Front"
 }
 ```
+
+Any entry can carry `"group"` (and `"visible": false`): see [Groups](#groups-show-and-hide-parts-of-the-scene).
 
 `"type"` is `XYZ`, `XYZI`, `XYZRGB` or `CLOUDINI`. Outside a sequence, only the first `bboxes` and the first `lines` entry are loaded, and only from a URL. Sequences add `"sequence"` or `"frames"`, plus `"fps"`, `"loop"` and `"autoplay"`: see [Sequences](https://immersivepoints.meertens.dev/upload.html#sequences).
 
@@ -319,6 +358,8 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 | Point shape | `S` (`Shift+S` goes back), or the Shape menu | Press the right thumbstick |
 | Background | `B` cycles presets (`Shift+B` goes back), or the Background color picker | Press the left thumbstick |
 | Full screen | `F`, or the button in the bottom right (`Esc` leaves) | |
+| Groups | The checkboxes in the top left, or `1` to `9` | |
+| Cameras | The camera buttons in the top left, or `C` (`Shift+C` goes back) | |
 | Sequences | Space plays and pauses, left and right arrows step | A/X plays and pauses, B/Y steps |
 
 ### Performance

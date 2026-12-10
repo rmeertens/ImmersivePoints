@@ -116,11 +116,14 @@ def encode_paths(paths):
 def viewer_link(points=None, url=None, point_type=None, point_size=None,
                 bboxes_url=None, lines_url=None, auto_rotate=False, show_axes=False, version=None,
                 point_shape=None, background=None, paths=None, path_trail=None, legend=None,
-                shapes=None, texts=None):
+                shapes=None, texts=None, cameras=None, hide=None, view=None):
     """Build a viewer link.
 
-    points: numpy array embedded in the link itself (good up to roughly 30k points).
-    url:    a hosted, CORS-enabled .xyzi / .xyzrgb / .cldn file (for anything bigger).
+    points: numpy array embedded in the link itself (good up to roughly 30k points), or a dict
+            of group name -> array, e.g. {"Lidar": lidar, "Radar": radar}: each is its own
+            point cloud, which the viewer can show and hide on its own.
+    url:    a hosted, CORS-enabled .xyzi / .xyzrgb / .cldn file (for anything bigger), or a dict
+            of group name -> URL, like points.
     point_size: point diameter in scene units (the viewer's default is 0.02).
     point_shape: "square" (the default), "circle", "sphere", "diamond", "ring", "cross" or "star".
     background: background color, any CSS color such as "black", "#202020" or "rgb(32, 32, 32)".
@@ -132,6 +135,12 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
             for distance rings, or {"type": "rectangle", "corners": [[x1, y1, z], [x2, y2, z]]}.
     texts:  words placed in the scene, e.g. [{"text": "Loading dock", "position": [12, -4, 2]}];
             add "flat": True to lay one on the ground, "size" for a height in scene units.
+    cameras: cameras drawn with the outline of what they see, e.g.
+            [{"name": "Front", "position": [1.5, 0, 1.4], "lookAt": [20, 0, 0], "fov": 90, "range": 20}];
+            the viewer can also show the scene through them.
+    hide:   group names to start hidden, e.g. ["Radar"]. Every shapes, texts, cameras or paths
+            dict can carry its own "group" too.
+    view:   the name of a camera to start looking through.
     legend: labeled colors shown in the top right, e.g. {"Car": "#26bfff", "Odometry": "orange"},
             or a list of {"label", "color", "shape"} dicts (shape: square, circle or line).
     version: any text; viewers cache hosted files (url=, bboxes_url=, lines_url=) until it changes.
@@ -140,18 +149,33 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
     """
     if (points is None) == (url is None):
         raise ValueError("pass exactly one of points= or url=")
-    if points is not None:
-        data, point_type = encode_points(points)
-        entry = {"source": "base64", "base64": data, "type": point_type}
-    else:
-        if point_type is None:
-            path = url.split("?")[0].lower()
-            point_type = "CLOUDINI" if path.endswith(".cldn") else "XYZI" if path.endswith("xyzi") else "XYZRGB"
-        entry = {"source": "url", "url": url, "type": point_type}
-    if point_size is not None:
-        entry["pointSize"] = float(point_size)
 
-    config = {"points": [entry]}
+    def points_entry(cloud=None, cloud_url=None, group=None):
+        if cloud is not None:
+            data, kind = encode_points(cloud)
+            entry = {"source": "base64", "base64": data, "type": kind}
+        else:
+            kind = point_type
+            if kind is None:
+                path = cloud_url.split("?")[0].lower()
+                kind = "CLOUDINI" if path.endswith(".cldn") else "XYZI" if path.endswith("xyzi") else "XYZRGB"
+            entry = {"source": "url", "url": cloud_url, "type": kind}
+        if point_size is not None:
+            entry["pointSize"] = float(point_size)
+        if group is not None:
+            entry["group"] = str(group)
+        return entry
+
+    if isinstance(points, dict):
+        entries = [points_entry(cloud=cloud, group=name) for name, cloud in points.items()]
+    elif isinstance(url, dict):
+        entries = [points_entry(cloud_url=u, group=name) for name, u in url.items()]
+    elif points is not None:
+        entries = [points_entry(cloud=points)]
+    else:
+        entries = [points_entry(cloud_url=url)]
+
+    config = {"points": entries}
     if version is not None:
         config["version"] = str(version)
     if point_shape is not None:
@@ -168,6 +192,11 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
     if texts:
         config["texts"] = [dict(t, **{k: np.asarray(v).tolist() for k, v in t.items()
                                       if isinstance(v, np.ndarray)}) for t in texts]
+    if cameras:
+        config["cameras"] = [dict(c, **{k: np.asarray(v).tolist() for k, v in c.items()
+                                        if isinstance(v, np.ndarray)}) for c in cameras]
+    if view is not None:
+        config["view"] = str(view)
     if legend:
         config["legend"] = ([{"label": str(k), "color": v} for k, v in legend.items()]
                             if isinstance(legend, dict) else list(legend))
@@ -182,6 +211,8 @@ def viewer_link(points=None, url=None, point_type=None, point_size=None,
         params["autoRotate"] = "true"
     if show_axes:
         params["showAxes"] = "true"
+    if hide:
+        params["hide"] = ",".join(str(name) for name in hide)
     return VIEWER + "#" + urllib.parse.urlencode(params)
 
 

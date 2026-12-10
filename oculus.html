@@ -337,6 +337,118 @@
             border-radius: 2px;
         }
 
+        /* Groups and cameras, top left */
+        #scene-panel {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            max-width: min(260px, calc(100% - 24px));
+            max-height: calc(100% - 200px);
+            overflow-y: auto;
+            box-sizing: border-box;
+            padding: 8px 12px;
+            background: rgba(20, 30, 70, 0.85);
+            border-radius: 10px;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 13px;
+            z-index: 1000;
+            user-select: none;
+        }
+
+        #scene-panel .panel-title {
+            display: block;
+            width: 100%;
+            margin: 0 0 6px;
+            padding: 0;
+            background: none;
+            border: none;
+            color: white;
+            font: inherit;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        #scene-panel .panel-title::after {
+            content: ' \25BE';
+            opacity: 0.7;
+        }
+
+        #scene-panel.collapsed .panel-title {
+            margin-bottom: 0;
+        }
+
+        #scene-panel.collapsed .panel-title::after {
+            content: ' \25B8';
+        }
+
+        #scene-panel.collapsed .panel-body {
+            display: none;
+        }
+
+        #scene-panel .group-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 2px 0;
+            line-height: 1.3;
+            cursor: pointer;
+        }
+
+        #scene-panel .group-row input {
+            flex: none;
+            margin: 0;
+            accent-color: #8BC34A;
+            cursor: pointer;
+        }
+
+        #scene-panel .group-row.hidden-group .group-name {
+            opacity: 0.55;
+        }
+
+        #scene-panel .group-key {
+            margin-left: auto;
+            padding-left: 8px;
+            opacity: 0.5;
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #scene-panel .panel-heading {
+            margin: 8px 0 4px;
+            font-weight: 600;
+            opacity: 0.85;
+        }
+
+        #scene-panel .panel-heading:first-child {
+            margin-top: 0;
+        }
+
+        #scene-panel .view-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        #scene-panel .view-buttons button {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        #scene-panel .view-buttons button:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        #scene-panel .view-buttons button.active {
+            background: rgba(139, 195, 74, 0.6);
+        }
+
         /* Full screen button, bottom right */
         #fullscreen-button {
             position: fixed;
@@ -481,6 +593,7 @@
         import { download, normalizeVersion } from './js/filecache.js';
         import { tracksFromFloats, tracksFromInline, trackColor, trackSpans, ALWAYS } from './js/paths.js';
         import { buildShape, parseRings } from './js/shapes.js';
+        import { buildCamera } from './js/cameras.js';
         import { modelFormat, modelUp, formatFromUrl, gltfUsesDraco, objMaterialLibrary, siblingUrl, MODEL_FORMATS } from './js/models.js';
 
 var camera, scene, renderer;
@@ -969,6 +1082,332 @@ function applyLegendParams(){
     setLegend(value && (value.items.length || value.title) ? value : null);
 }
 
+// ---------- Groups: parts of the scene that can be shown and hidden ----------
+//
+// Every entry of a config (points, bboxes, lines, paths, objects, shapes, texts, cameras) can
+// name its "group"; entries with the same group are shown and hidden together, including the
+// entries of every frame of a sequence. Without a "group" an entry is grouped by its kind
+// ("Points", "Boxes", "Paths", ...), numbered when a list has several entries ("Points 1",
+// "Points 2"), so a lidar and a radar cloud can be toggled apart without naming them.
+// A panel in the top left lists the groups once there are two or more, with a checkbox each;
+// the 1 to 9 keys toggle the first nine. "visible": false on an entry, or hide=Radar,Boxes in
+// the URL, starts a group hidden.
+var sceneGroups = [];       // [{ name, visible }] in the order they were first seen
+var sceneGroupsByName = {};
+var NUMBERED_GROUP_KINDS = { points: 'Points', bboxes: 'Boxes', lines: 'Lines', paths: 'Paths', objects: 'Models' };
+var GROUP_KINDS = Object.assign({ shapes: 'Shapes', texts: 'Texts', cameras: 'Cameras' }, NUMBERED_GROUP_KINDS);
+var hiddenGroupsParam = (getQueryVariable('hide', '') || '').split(',').map(function(name){
+    return name.trim().toLowerCase();
+}).filter(Boolean);
+
+// Returns the group of an entry (registering it the first time), by its "group" or its kind.
+// index and count are the entry's place in its list and the list's length.
+function groupFor(entry, kind, index, count){
+    var name = entry && entry.group !== undefined && entry.group !== null ? String(entry.group).trim() : '';
+    if(!name){
+        name = GROUP_KINDS[kind] || 'Other';
+        if(NUMBERED_GROUP_KINDS[kind] && count > 1){
+            name += ' ' + (index + 1);
+        }
+    }
+    var group = sceneGroupsByName[name];
+    if(!group){
+        var hidden = (entry && entry.visible === false) || hiddenGroupsParam.indexOf(name.toLowerCase()) !== -1;
+        group = { name: name, visible: !hidden };
+        sceneGroupsByName[name] = group;
+        sceneGroups.push(group);
+        updateScenePanel();
+    }
+    return name;
+}
+
+// Marks an object as part of a group and shows or hides it to match.
+function inGroup(object, name){
+    if(name){
+        object.userData.sceneGroup = name;
+        applyObjectVisibility(object);
+    }
+    return object;
+}
+
+// A grouped object is visible when its group is, unless it is the camera being looked through.
+function applyObjectVisibility(object){
+    var group = sceneGroupsByName[object.userData.sceneGroup];
+    object.visible = (!group || group.visible) && !object.userData.lookingThrough;
+}
+
+function setGroupVisible(name, visible){
+    var group = sceneGroupsByName[name];
+    if(!group){
+        return;
+    }
+    group.visible = !!visible;
+    world.traverse(function(object){
+        if(object.userData.sceneGroup === name){
+            applyObjectVisibility(object);
+        }
+    });
+    var box = document.querySelector('#scene-panel input[data-group-index="' + sceneGroups.indexOf(group) + '"]');
+    if(box){
+        box.checked = group.visible;
+        box.parentNode.classList.toggle('hidden-group', !group.visible);
+    }
+    requestRender();
+    showControllerMessage((group.visible ? 'Showing ' : 'Hiding ') + name);
+}
+
+// ---------- Cameras: looking through one (see addCameras for drawing them) ----------
+//
+// The panel lists the cameras of the scene: choosing one puts the view where the camera is,
+// looking where it looks, with its field of view fitted into the window (roll is not kept: the
+// view stays upright). In a sequence the view follows a camera of that name from frame to frame,
+// until you move the view yourself. "Free view" goes back to where you were. The C key cycles
+// through them; view=Front in the URL or "view": "Front" in a config starts at a camera.
+var cameraViews = [];          // camera names, in the order they were first seen
+var activeView = null;         // the camera being looked through
+var followingView = false;     // the view follows that camera (until the user moves the view)
+var freeViewState = null;      // where the view was before looking through a camera
+var initialView = getQueryVariable('view', null);
+
+function registerCameraView(name){
+    if(cameraViews.indexOf(name) === -1){
+        cameraViews.push(name);
+        updateScenePanel();
+    }
+    if(initialView !== null && name.toLowerCase() === String(initialView).toLowerCase()){
+        initialView = null;
+        Promise.resolve().then(function(){ setView(name); });
+    }
+}
+
+// The object of the named camera that is on screen: in a sequence, the one in the current frame.
+function findCameraObject(name){
+    var found = null;
+    world.traverse(function(object){
+        if(found || !object.userData.cameraView || object.userData.cameraView.name !== name){
+            return;
+        }
+        for(var parent = object.parent; parent && parent !== world; parent = parent.parent){
+            if(!parent.visible){
+                return;
+            }
+        }
+        found = object;
+    });
+    return found;
+}
+
+// Hides the camera being looked through (its outline would surround the view), shows the rest.
+function markLookingThrough(target){
+    world.traverse(function(object){
+        if(object.userData.cameraView){
+            object.userData.lookingThrough = object === target;
+            applyObjectVisibility(object);
+        }
+    });
+}
+
+// A vertical field of view that fits all of the camera's view into the window.
+function fittedFov(view){
+    var tanV = Math.max(view.tangents.top, view.tangents.bottom);
+    var tanH = Math.max(view.tangents.left, view.tangents.right);
+    var fit = Math.max(tanV, tanH / camera.aspect);
+    return Math.min(170, Math.max(1, 2 * Math.atan(fit) * 180 / Math.PI));
+}
+
+var viewTmp = { eye: new THREE.Vector3(), ahead: new THREE.Vector3(), forward: new THREE.Vector3() };
+function lookThroughActiveView(){
+    var object = activeView !== null ? findCameraObject(activeView) : null;
+    markLookingThrough(object);
+    if(!object){
+        requestRender();
+        return;
+    }
+    var view = object.userData.cameraView;
+    world.updateMatrixWorld(true);
+    var eye = object.parent.localToWorld(viewTmp.eye.fromArray(view.position));
+    viewTmp.forward.fromArray(view.forward);
+    var ahead = object.parent.localToWorld(viewTmp.ahead.fromArray(view.position).addScaledVector(viewTmp.forward, view.range * 0.5));
+    user.updateMatrixWorld(true);
+    user.worldToLocal(eye);
+    user.worldToLocal(ahead);
+    camera.position.copy(eye);
+    controls.target.copy(ahead);
+    camera.fov = fittedFov(view);
+    camera.updateProjectionMatrix();
+    controls.update();
+    requestRender();
+}
+
+// name: a camera's name, or null for the free view.
+function setView(name){
+    if(name === null){
+        activeView = null;
+        followingView = false;
+        markLookingThrough(null);
+        controls.autoRotate = autoRotate;
+        if(freeViewState){
+            camera.position.copy(freeViewState.position);
+            controls.target.copy(freeViewState.target);
+            camera.fov = freeViewState.fov;
+            camera.updateProjectionMatrix();
+            controls.update();
+            freeViewState = null;
+        }
+        showControllerMessage('Free view');
+    }
+    else{
+        if(!freeViewState){
+            freeViewState = { position: camera.position.clone(), target: controls.target.clone(), fov: camera.fov };
+        }
+        activeView = name;
+        followingView = true;
+        controls.autoRotate = false;
+        lookThroughActiveView();
+    }
+    updateViewButtons();
+    requestRender();
+}
+
+function cycleView(step){
+    if(!cameraViews.length){
+        return;
+    }
+    var options = [null].concat(cameraViews);
+    var index = options.indexOf(followingView ? activeView : null);
+    setView(options[(index + step + options.length) % options.length]);
+}
+
+// Moving the view by hand stops following the camera, and shows it again.
+function stopFollowingView(){
+    if(!followingView){
+        return;
+    }
+    followingView = false;
+    markLookingThrough(null);
+    updateViewButtons();
+}
+
+function updateViewButtons(){
+    var buttons = document.querySelectorAll('#scene-panel .view-buttons button');
+    Array.prototype.forEach.call(buttons, function(button){
+        var name = button.dataset.view === undefined ? null : cameraViews[Number(button.dataset.view)];
+        var active = name === null ? !freeViewState : (followingView && activeView === name);
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+    });
+}
+
+// The panel in the top left: a checkbox per group (from two groups on) and the cameras.
+var scenePanelCollapsed = window.innerWidth < 600;
+function updateScenePanel(){
+    var panel = document.getElementById('scene-panel');
+    var showGroups = sceneGroups.length >= 2;
+    var showViews = cameraViews.length > 0;
+    if(!showGroups && !showViews){
+        if(panel){
+            panel.parentNode.removeChild(panel);
+        }
+        return;
+    }
+    if(!panel){
+        panel = document.createElement('div');
+        panel.id = 'scene-panel';
+        panel.setAttribute('role', 'region');
+        document.body.appendChild(panel);
+    }
+    panel.innerHTML = '';
+    panel.classList.toggle('collapsed', scenePanelCollapsed);
+    var title = document.createElement('button');
+    title.type = 'button';
+    title.className = 'panel-title';
+    title.textContent = showGroups ? 'Groups' : 'Cameras';
+    title.title = 'Show or hide this panel';
+    title.setAttribute('aria-expanded', String(!scenePanelCollapsed));
+    title.addEventListener('click', function(){
+        scenePanelCollapsed = !scenePanelCollapsed;
+        panel.classList.toggle('collapsed', scenePanelCollapsed);
+        title.setAttribute('aria-expanded', String(!scenePanelCollapsed));
+        title.blur();
+    });
+    panel.setAttribute('aria-label', title.textContent);
+    panel.appendChild(title);
+    var body = document.createElement('div');
+    body.className = 'panel-body';
+    panel.appendChild(body);
+
+    // Built with textContent: names come from the config or the URL and must never be read as HTML.
+    if(showGroups){
+        sceneGroups.forEach(function(group, index){
+            var row = document.createElement('label');
+            row.className = 'group-row' + (group.visible ? '' : ' hidden-group');
+            var box = document.createElement('input');
+            box.type = 'checkbox';
+            box.checked = group.visible;
+            box.dataset.groupIndex = String(index);
+            box.addEventListener('change', function(){
+                setGroupVisible(group.name, box.checked);
+                box.blur();
+            });
+            var name = document.createElement('span');
+            name.className = 'group-name';
+            name.textContent = group.name;
+            row.appendChild(box);
+            row.appendChild(name);
+            if(index < 9){
+                var key = document.createElement('span');
+                key.className = 'group-key';
+                key.textContent = String(index + 1);
+                key.title = 'Key ' + (index + 1) + ' shows or hides it';
+                row.appendChild(key);
+            }
+            body.appendChild(row);
+        });
+    }
+    if(showViews){
+        if(showGroups){
+            var heading = document.createElement('div');
+            heading.className = 'panel-heading';
+            heading.textContent = 'Look through';
+            body.appendChild(heading);
+        }
+        var buttons = document.createElement('div');
+        buttons.className = 'view-buttons';
+        [null].concat(cameraViews).forEach(function(name, index){
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = name === null ? 'Free view' : name;
+            if(name !== null){
+                button.dataset.view = String(index - 1);
+                button.title = 'See the scene through this camera (C cycles)';
+            }
+            else{
+                button.title = 'Back to the view you had (C cycles)';
+            }
+            button.addEventListener('click', function(){ setView(name); button.blur(); });
+            buttons.appendChild(button);
+        });
+        body.appendChild(buttons);
+        updateViewButtons();
+    }
+}
+
+window.addEventListener('keydown', function(event){
+    var tag = event.target && event.target.tagName;
+    if(tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || event.ctrlKey || event.metaKey || event.altKey){
+        return;
+    }
+    if(/^[1-9]$/.test(event.key) && sceneGroups.length >= 2){
+        var group = sceneGroups[Number(event.key) - 1];
+        if(group){
+            setGroupVisible(group.name, !group.visible);
+        }
+    }
+    else if(event.key === 'c' || event.key === 'C'){
+        cycleView(event.key === 'C' ? -1 : 1);
+    }
+});
+
 function createFullscreenButton(){
     var root = document.documentElement;
     if(!(root.requestFullscreen || root.webkitRequestFullscreen) || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)){
@@ -1117,8 +1556,9 @@ function requestRender(){
     needsRender = true;
 }
 
-// Adds a loaded object to the data frame and draws it.
-function addToWorld(object){
+// Adds a loaded object to the data frame and draws it. group: the name of its group (see groupFor).
+function addToWorld(object, group){
+    inGroup(object, group);
     world.add(object);
     requestRender();
 }
@@ -1219,7 +1659,7 @@ if(filename){
         }
     }
     else{
-        startLoadingData(url, pointType, undefined, defaultVersion);
+        startLoadingData(url, pointType, undefined, defaultVersion, groupFor(null, 'points', 0, 1));
     }
 }
 else if(config_url){
@@ -1242,11 +1682,11 @@ else if(config_url){
 }
 else if(base64_str){
     if(base64IsCloudini(base64_str)){
-        addCloudiniPoints(_base64ToArrayBuffer(base64_str), 'base64 URL parameter');
+        addCloudiniPoints(_base64ToArrayBuffer(base64_str), 'base64 URL parameter', undefined, groupFor(null, 'points', 0, 1));
     }
     else{
         var tempPoints = getPointsFromBase64String(base64_str, "XYZI");
-        addToWorld(tempPoints);
+        addToWorld(tempPoints, groupFor(null, 'points', 0, 1));
         hideLoadingOverlay();
     }
 }
@@ -1258,7 +1698,7 @@ else{
     // This file predates the X forward, Y left, Z up convention, so it is shown as stored.
     setAxes('threejs');
     var url = "https://pointcloudvisualization.s3.eu-central-1.amazonaws.com/cars3.npy";
-    startLoadingData(url, "XYZI");
+    startLoadingData(url, "XYZI", undefined, undefined, groupFor(null, 'points', 0, 1));
 }        
 
 // rings= for scenes without a config (a config adds them once its settings are read, so they
@@ -1301,23 +1741,27 @@ function loadSceneConfig(decodedData){
             applyLegendParams();  // a legendTitle= in the URL still titles the config's legend
         }
     }
+    if(decodedData.view !== undefined && decodedData.view !== null && getQueryVariable('view', null) === null){
+        initialView = String(decodedData.view);
+    }
     if("points" in decodedData){
-        // Currently multiple point clouds are not fully supported, but I'll give it a try: 
+        // Each points entry is a cloud of its own, in its own group (see groupFor).
         for (var i = 0; i < decodedData["points"].length; i++) {
             var pointToLoad = decodedData["points"][i];
+            var pointGroup = groupFor(pointToLoad, 'points', i, decodedData["points"].length);
 
             var pointSize = pointToLoad['pointSize'];  // undefined: the default size
             if(pointToLoad['source'] == 'url'){
                 
-                startLoadingData(pointToLoad['url'], pointToLoad["type"], pointSize, versionFor(pointToLoad));
+                startLoadingData(pointToLoad['url'], pointToLoad["type"], pointSize, versionFor(pointToLoad), pointGroup);
             }
             else if(pointToLoad['source'] == 'base64'){
                 if(isCloudiniType(pointToLoad["type"]) || base64IsCloudini(pointToLoad["base64"])){
-                    addCloudiniPoints(_base64ToArrayBuffer(pointToLoad["base64"]), 'base64 entry in jsonb64', pointSize);
+                    addCloudiniPoints(_base64ToArrayBuffer(pointToLoad["base64"]), 'base64 entry in jsonb64', pointSize, pointGroup);
                 }
                 else{
                     var tempPoints = getPointsFromBase64String(pointToLoad["base64"], pointToLoad["type"], pointSize);
-                    addToWorld(tempPoints);
+                    addToWorld(tempPoints, pointGroup);
                     hideLoadingOverlay();
                 }
             }
@@ -1328,13 +1772,13 @@ function loadSceneConfig(decodedData){
         var pointToLoad = decodedData["lines"][0];
 
         if(pointToLoad['source'] == 'url'){
-            startLoadingLines(pointToLoad['url'], versionFor(pointToLoad));
+            startLoadingLines(pointToLoad['url'], versionFor(pointToLoad), groupFor(pointToLoad, 'lines', 0, 1));
         }        
     }
     if("bboxes" in decodedData){
         var boxesToLoad = decodedData["bboxes"][0];
         if(boxesToLoad['source'] == 'url'){
-            startLoadingBoxes(boxesToLoad['url'], versionFor(boxesToLoad));
+            startLoadingBoxes(boxesToLoad['url'], versionFor(boxesToLoad), groupFor(boxesToLoad, 'bboxes', 0, 1));
         }
     }
     if(Array.isArray(decodedData.paths)){
@@ -1345,6 +1789,9 @@ function loadSceneConfig(decodedData){
     }
     if(decodedData.texts !== undefined){
         addTexts(decodedData.texts);
+    }
+    if(decodedData.cameras !== undefined){
+        addCameras(decodedData.cameras);
     }
     if("objects" in decodedData){
         // Without points the models are the scene: they are drawn solid and close the overlay.
@@ -1678,7 +2125,7 @@ function modelFailed(object, error){
     }
 }
 
-function loadObject(object, defaultOpacity){
+function loadObject(object, defaultOpacity, group){
     var bytes;
     if(object.source === 'base64'){
         bytes = Promise.resolve().then(function(){
@@ -1721,7 +2168,7 @@ function loadObject(object, defaultOpacity){
             upright.quaternion.setFromRotationMatrix(AXES[axes].models[modelUp(object, format)]);
             upright.add(model);
             holder.add(upright);
-            addToWorld(holder);
+            addToWorld(holder, group);
         });
     }).then(function(){
         modelsPending--;
@@ -1742,7 +2189,7 @@ function startLoadingObjects(objectsToLoad, ownsOverlay){
     }
     modelsOwnOverlay = !!ownsOverlay && objectsToLoad.length > 0;
     for(var index = 0; index < objectsToLoad.length; index++){
-        loadObject(objectsToLoad[index], ownsOverlay ? 1 : 0.5);
+        loadObject(objectsToLoad[index], ownsOverlay ? 1 : 0.5, groupFor(objectsToLoad[index], 'objects', index, objectsToLoad.length));
     }
 }
         
@@ -2167,7 +2614,7 @@ function addTexts(texts, target){
     Promise.resolve().then(function(){
         texts.forEach(function(entry){
             try{
-                var object = buildTextObject(entry);
+                var object = inGroup(buildTextObject(entry), groupFor(entry, 'texts', 0, 1));
                 if(target){
                     target.add(object);
                 }
@@ -2177,6 +2624,113 @@ function addTexts(texts, target){
             }
             catch(error){
                 console.warn('Skipping text ' + JSON.stringify(entry) + ': ' + error.message);
+            }
+        });
+    });
+}
+
+// ---------- Cameras: where a camera looks and the outline of what it sees (see js/cameras.js) ----------
+//
+//   "cameras": [ { "name": "Front", "position": [1.5, 0, 1.4], "lookAt": [20, 0, 0], "fov": 90, "range": 25 } ]
+//
+// A camera is drawn as a small body with a lens at its position, and its view frustum: lines from
+// the lens to the corners of what it sees at "range", that rectangle, a faint fill ("fill",
+// default 0.08) and a triangle on the top edge that shows which way up the image is. "color"
+// (default yellow), "width" (outline thickness), "size" (of the body), "label" (true writes the
+// name, text writes that text) and "near" (a second rectangle) change how it looks.
+// The panel in the top left lists the cameras by "name", to look through them.
+var DEFAULT_CAMERA_COLOR = '#ffd23f';
+
+// The data's forward and up axes, for cameras that give no rotation.
+function dataFrame(){
+    return axes === 'threejs' ? { forward: [0, 0, -1], up: [0, 1, 0] } : { forward: [1, 0, 0], up: [0, 0, 1] };
+}
+
+function buildCameraObject(entry, index){
+    var frame = dataFrame();
+    var built = buildCamera(entry, { forward: frame.forward, up: frame.up, name: 'Camera ' + (index + 1) });
+    var color = (entry.color !== undefined && pathColorOption(entry.color)) || new THREE.Color(DEFAULT_CAMERA_COLOR);
+    var group = new THREE.Group();
+
+    var tracks = built.outlines.map(function(outline, i){
+        var points = outline.closed ? outline.points.concat([outline.points[0]]) : outline.points;
+        var positions = new Float32Array(points.length * 3);
+        points.forEach(function(p, k){ positions.set(p, k * 3); });
+        return { id: i, positions: positions, times: null };
+    });
+    group.add(buildPaths(tracks, {
+        width: positiveNumber(entry.width) || 1.5 * defaultPointSize,
+        color: [color.r, color.g, color.b],
+        markers: false,
+        arrow: false
+    }));
+
+    var surfaces = new THREE.BufferGeometry();
+    if(built.fillOpacity && built.fill.length){
+        surfaces.setAttribute('position', new THREE.BufferAttribute(new Float32Array(built.fill), 3));
+        group.add(new THREE.Mesh(surfaces, new THREE.MeshBasicMaterial({
+            color: color, transparent: true, opacity: built.fillOpacity, side: THREE.DoubleSide, depthWrite: false
+        })));
+    }
+    var marker = new THREE.BufferGeometry();
+    marker.setAttribute('position', new THREE.BufferAttribute(new Float32Array(built.marker), 3));
+    group.add(new THREE.Mesh(marker, new THREE.MeshBasicMaterial({
+        color: color, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false
+    })));
+
+    // The body: a box behind the lens, and the lens itself, a short cylinder along the view.
+    var size = built.body.size;
+    var forward = new THREE.Vector3().fromArray(built.forward);
+    var up = new THREE.Vector3().fromArray(built.up);
+    var right = new THREE.Vector3().fromArray(built.right);
+    var basis = new THREE.Matrix4().makeBasis(forward, up, right);
+    var solid = new THREE.MeshLambertMaterial({ color: color });
+    var lensLength = size * 0.3;
+    var body = new THREE.Mesh(new THREE.BoxBufferGeometry(1, 1, 1), solid);
+    body.quaternion.setFromRotationMatrix(basis);
+    body.scale.set(size, size * 0.65, size * 0.85);
+    body.position.fromArray(built.position).addScaledVector(forward, -(lensLength + size / 2));
+    group.add(body);
+    var lens = new THREE.Mesh(new THREE.CylinderBufferGeometry(size * 0.25, size * 0.3, lensLength, 20), solid);
+    lens.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), forward);
+    lens.position.fromArray(built.position).addScaledVector(forward, -lensLength / 2);
+    group.add(lens);
+
+    if(built.label){
+        var sprite = labelSprite(built.label.text, color, positiveNumber(entry.labelSize));
+        sprite.position.fromArray(built.label.position);
+        group.add(sprite);
+    }
+    group.userData.cameraView = {
+        name: built.name, position: built.position, forward: built.forward, up: built.up,
+        tangents: built.tangents, range: built.range
+    };
+    return group;
+}
+
+// Adds cameras once this script has finished running, like shapes. target: a sequence frame.
+function addCameras(cameras, target){
+    if(!Array.isArray(cameras)){
+        console.warn('Ignoring "cameras": it must be a list of { "position": [x, y, z], "lookAt": [x, y, z], ... }');
+        return;
+    }
+    Promise.resolve().then(function(){
+        cameras.forEach(function(entry, index){
+            try{
+                var object = inGroup(buildCameraObject(entry, index), groupFor(entry, 'cameras', 0, 1));
+                if(target){
+                    target.add(object);
+                }
+                else{
+                    addToWorld(object);
+                }
+                registerCameraView(object.userData.cameraView.name);
+                if(object.userData.cameraView.name === activeView && followingView){
+                    lookThroughActiveView();
+                }
+            }
+            catch(error){
+                console.warn('Skipping camera ' + JSON.stringify(entry) + ': ' + error.message);
             }
         });
     });
@@ -2193,7 +2747,7 @@ function addShapes(shapes, target){
 function buildShapes(shapes, target){
     shapes.forEach(function(shape){
         try{
-            var object = buildShapeObject(shape);
+            var object = inGroup(buildShapeObject(shape), groupFor(shape, 'shapes', 0, 1));
             if(target){
                 target.add(object);
             }
@@ -2215,7 +2769,7 @@ function addRingsFromURL(){
     }
     ringsAdded = true;
     try{
-        addShapes([{ type: 'circle', center: [0, 0, 0], radius: parseRings(param), label: true, color: '#e6e6e6' }]);
+        addShapes([{ type: 'circle', center: [0, 0, 0], radius: parseRings(param), label: true, color: '#e6e6e6', group: 'Distance rings' }]);
     }
     catch(error){
         console.warn('Ignoring rings=' + param + ': ' + error.message);
@@ -2242,30 +2796,31 @@ function loadPathEntry(entry, index){
 
 function startLoadingPaths(entries){
     entries.forEach(function(entry, index){
+        var name = groupFor(entry, 'paths', index, entries.length);
         loadPathEntry(entry, index).then(function(group){
             console.log('Loaded ' + group.userData.trackCount + ' path(s) from ' + (entry.url || (entry.points ? 'inline points' : 'base64')));
-            addToWorld(group);
+            addToWorld(group, name);
         }).catch(function(error){
             console.error('Could not load paths from ' + (entry.url || 'an inline entry') + ':', error);
         });
     });
 }
 
-function startLoadingBoxes(url, version){
+function startLoadingBoxes(url, version, group){
     download(url, { version: version }).then(function(result){
         var boxes = buildBoxes(readImmersiveFloats(result.buffer));
         console.log("Loaded num bboxes " + boxes.children.length + (result.fromCache ? " (from cache)" : ""));
-        addToWorld(boxes);
+        addToWorld(boxes, group);
     }).catch(function(error){
         console.error('Could not load boxes from ' + url + ':', error);
     });
 }
 
-function startLoadingLines(url, version){
+function startLoadingLines(url, version, group){
     download(url, { version: version }).then(function(result){
         var line = buildLines(readImmersiveFloats(result.buffer));
         console.log("Loaded num line segments " + line.geometry.attributes.position.count / 2 + (result.fromCache ? " (from cache)" : ""));
-        addToWorld( line );
+        addToWorld( line, group );
     }).catch(function(error){
         console.error('Could not load lines from ' + url + ':', error);
     });
@@ -2315,7 +2870,7 @@ function getSourceUrlParam() {
         return getQueryVariable(match[1], null);
     }
     // Viewer parameters that can follow an unencoded url= or name= value.
-    var viewerParams = ['url', 'name', 'mode', 'format', 'up', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'legend', 'legendTitle', 'rings', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
+    var viewerParams = ['url', 'name', 'mode', 'format', 'up', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'legend', 'legendTitle', 'rings', 'hide', 'view', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
     var parts = raw.split('&');
     while (parts.length > 1 && viewerParams.indexOf(parts[parts.length - 1].split('=')[0]) !== -1) {
         parts.pop();
@@ -2399,7 +2954,7 @@ function base64IsCloudini(base64){
 }
 
 // Decompresses a Cloudini buffer with the Cloudini WASM library and adds the points to the scene.
-function addCloudiniPoints(buffer, sourceLabel, pointSize){
+function addCloudiniPoints(buffer, sourceLabel, pointSize, group){
     updateLoadingProgress(100, 'Decompressing Cloudini point cloud...');
     return decodeCloudini(buffer).then(function(decoded){
         updateLoadingProgress(100, 'Building 3D geometry...');
@@ -2411,7 +2966,7 @@ function addCloudiniPoints(buffer, sourceLabel, pointSize){
             " (" + decoded.info.compression_opt + "), colored by " + cloud.colorSource);
 
         points = buildPoints(cloud, pointSize);
-        addToWorld( points );
+        addToWorld( points, group );
 
         setTimeout(() => {
             hideLoadingOverlay();
@@ -2544,7 +3099,7 @@ function showDownloadError(error, url, what){
 }
 
 // Downloads a point cloud (from the versioned cache when it has this version) and adds it.
-function startLoadingData(url, pointType, pointSize, version)
+function startLoadingData(url, pointType, pointSize, version, group)
 {
     updateLoadingProgress(0, 'Starting download...');
     download(url, {
@@ -2555,13 +3110,13 @@ function startLoadingData(url, pointType, pointSize, version)
             console.log('Read ' + url + ' (version ' + result.version + ') from the cache');
         }
         updateLoadingProgress(100, result.fromCache ? 'Loaded from cache (version ' + result.version + ')' : 'Processing point cloud...');
-        addPointsFromBuffer(result.buffer, url, pointType, pointSize);
+        addPointsFromBuffer(result.buffer, url, pointType, pointSize, group);
     }, function(error){
         showDownloadError(error, url, 'point cloud');
     });
 }
 
-function addPointsFromBuffer(buffer, url, pointType, pointSize)
+function addPointsFromBuffer(buffer, url, pointType, pointSize, group)
 {
     try {
         // Validate buffer
@@ -2571,7 +3126,7 @@ function addPointsFromBuffer(buffer, url, pointType, pointSize)
 
         // Cloudini compressed point clouds are recognised by type or by their magic bytes
         if (isCloudiniType(pointType) || isCloudini(buffer)) {
-            addCloudiniPoints(buffer, url, pointSize);
+            addCloudiniPoints(buffer, url, pointSize, group);
             return;
         }
 
@@ -2582,7 +3137,7 @@ function addPointsFromBuffer(buffer, url, pointType, pointSize)
         updateLoadingProgress(100, 'Building 3D geometry...');
 
         points = buildPoints(cloud, pointSize);
-        addToWorld( points );
+        addToWorld( points, group );
 
         // Hide loading overlay after a short delay
         setTimeout(() => {
@@ -2628,26 +3183,37 @@ function loadPointsEntry(entry){
 }
 
 // Loads every entry of one frame into a single group that the player shows or hides.
+// Every entry goes into its group (see groupFor), like the entries of a static scene.
 function loadSequenceFrame(frame){
     var group = new THREE.Group();
     var jobs = [];
-    (frame.points || []).forEach(function(entry){
-        jobs.push(loadPointsEntry(entry).then(function(object){ group.add(object); }));
+    function kindList(kind){
+        return Array.isArray(frame[kind]) ? frame[kind] : [];
+    }
+    kindList('points').forEach(function(entry, index, list){
+        var name = groupFor(entry, 'points', index, list.length);
+        jobs.push(loadPointsEntry(entry).then(function(object){ group.add(inGroup(object, name)); }));
     });
-    (frame.bboxes || []).forEach(function(entry){
-        jobs.push(entryBuffer(entry).then(function(buffer){ group.add(buildBoxes(readImmersiveFloats(buffer))); }));
+    kindList('bboxes').forEach(function(entry, index, list){
+        var name = groupFor(entry, 'bboxes', index, list.length);
+        jobs.push(entryBuffer(entry).then(function(buffer){ group.add(inGroup(buildBoxes(readImmersiveFloats(buffer)), name)); }));
     });
-    (frame.lines || []).forEach(function(entry){
-        jobs.push(entryBuffer(entry).then(function(buffer){ group.add(buildLines(readImmersiveFloats(buffer))); }));
+    kindList('lines').forEach(function(entry, index, list){
+        var name = groupFor(entry, 'lines', index, list.length);
+        jobs.push(entryBuffer(entry).then(function(buffer){ group.add(inGroup(buildLines(readImmersiveFloats(buffer)), name)); }));
     });
-    (frame.paths || []).forEach(function(entry, index){
-        jobs.push(loadPathEntry(entry, index).then(function(paths){ group.add(paths); }));
+    kindList('paths').forEach(function(entry, index, list){
+        var name = groupFor(entry, 'paths', index, list.length);
+        jobs.push(loadPathEntry(entry, index).then(function(paths){ group.add(inGroup(paths, name)); }));
     });
     if(frame.shapes){
         addShapes(frame.shapes, group);
     }
     if(frame.texts){
         addTexts(frame.texts, group);
+    }
+    if(frame.cameras){
+        addCameras(frame.cameras, group);
     }
     return Promise.all(jobs).then(function(){ return group; });
 }
@@ -2759,6 +3325,9 @@ function sequenceStatusText(player){
 
 function updateSequenceUI(player){
     pathClock.value = player.time();
+    if(activeView !== null && followingView){
+        lookThroughActiveView();  // follow the camera into the frame now shown
+    }
     requestRender();
     var bar = document.getElementById('sequence-controls');
     if(!bar){
@@ -2955,8 +3524,14 @@ function init() {
     controls.target.set( 0, 0, 0 );
     controls.keyPanSpeed = 28.0;
     controls.addEventListener( 'change', requestRender );  // also fires while auto-rotating
+    controls.addEventListener( 'start', stopFollowingView );  // the user moves the view by hand
     controls.update();
     renderer.xr.addEventListener( 'sessionend', requestRender );
+    renderer.xr.addEventListener( 'sessionstart', function(){
+        if(activeView !== null || freeViewState){
+            setView(null);  // in VR the headset is the camera
+        }
+    } );
     
 
     // Add the virtual reality button to the site. 
@@ -3010,6 +3585,12 @@ function fadeOutVRButtonWithoutVR( button ){
 function onWindowResize(){
 
     camera.aspect = window.innerWidth / window.innerHeight;
+    if(activeView !== null && followingView){
+        var viewed = findCameraObject(activeView);
+        if(viewed){
+            camera.fov = fittedFov(viewed.userData.cameraView);
+        }
+    }
     camera.updateProjectionMatrix();
 
     renderer.setSize( window.innerWidth, window.innerHeight );

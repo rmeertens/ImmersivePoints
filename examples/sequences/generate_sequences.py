@@ -57,10 +57,12 @@ def write_scene(name, frames, fps, title, point_size, extra=None):
 RAW = False  # set by --raw: frames stay .xyzrgb instead of being compressed to .cldn
 
 
-def frame_entry(name, index, label, has_boxes=False, paths=None):
+def frame_entry(name, index, label, has_boxes=False, paths=None, group=None):
     ext, kind = ('xyzrgb', 'XYZRGB') if RAW else ('cldn', 'CLOUDINI')
     url = '%s/%s/frame_%03d.%s' % (SITE_PATH, name, index, ext)
     frame = {'label': label, 'points': [{'source': 'url', 'url': url, 'type': kind}]}
+    if group:
+        frame['points'][0]['group'] = group
     if has_boxes:
         frame['bboxes'] = [{'source': 'url', 'url': '%s/%s/boxes_%03d.bbox' % (SITE_PATH, name, index)}]
     if paths:
@@ -322,9 +324,9 @@ def lidar_drive(frames=80, rate=10.0):
                 continue
             track_rows += [(k + 1, b[0] - ego[0], b[1] - ego[1], 0.1) for b in history]
         write_floats(os.path.join(out, 'tracks_%03d.path' % f), track_rows)
-        paths = [{'file': 'odometry', 'type': 'IXYZ', 'color': '#ff9f1a', 'width': 0.15, 'markers': False},
-                 {'file': 'tracks', 'type': 'IXYZ', 'width': 0.08, 'markerSize': 0.2}]
-        scene_frames.append(frame_entry(name, f, 't = %.1f s' % t, has_boxes=True, paths=paths))
+        paths = [{'file': 'odometry', 'type': 'IXYZ', 'color': '#ff9f1a', 'width': 0.15, 'markers': False, 'group': 'Odometry'},
+                 {'file': 'tracks', 'type': 'IXYZ', 'width': 0.08, 'markerSize': 0.2, 'group': 'Tracks'}]
+        scene_frames.append(frame_entry(name, f, 't = %.1f s' % t, has_boxes=True, paths=paths, group='Lidar'))
         print('\r%s: frame %d/%d, %d points' % (name, f + 1, frames, len(dist)), end='', flush=True)
     print()
     legend = {'title': 'Lidar drive', 'items': [
@@ -333,8 +335,13 @@ def lidar_drive(frames=80, rate=10.0):
          {'label': 'Tracks, last 2.5 s (a color each)', 'color': '#bbbbbb', 'shape': 'line'}]}
     # Distance rings around the car, on the road: the frames move with the car, so they do too.
     rings = [{'type': 'circle', 'center': [0, 0, 0.02], 'radius': [10, 20, 30, 40, 50], 'label': True,
-              'color': '#d0d0d0', 'width': 0.06}]
-    write_scene(name, scene_frames, rate, 'Simulated lidar drive', 0.05, extra={'legend': legend, 'shapes': rings})
+              'color': '#d0d0d0', 'width': 0.06, 'group': 'Distance rings'}]
+    # A camera on the car's roof, looking ahead: its outline shows what it can see, and the
+    # viewer's panel can show the drive through it.
+    cameras = [{'name': 'Front camera', 'position': [0.5, 0, 1.7], 'lookAt': [20, 0, 0.6], 'fov': 90,
+                'aspect': 16 / 9, 'range': 18, 'label': True}]
+    write_scene(name, scene_frames, rate, 'Simulated lidar drive', 0.05,
+                extra={'legend': legend, 'shapes': rings, 'cameras': cameras})
 
 
 # ---------------------------------------------------------------------------------------------
