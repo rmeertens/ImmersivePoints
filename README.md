@@ -168,7 +168,7 @@ Text faces the viewer and keeps the same size on screen, so it stays readable fr
 
 ### Cameras
 
-A camera shows where a camera is, which way it looks, and the outline of what it sees: lines from the lens to the corners of its view at `range`, a faint fill, and a small triangle on the top edge that shows which way up its image is. From a `"cameras"` list in a JSON config:
+A camera shows where a camera is, which way it looks, and the outline of what it sees: thin lines from the lens to the corners of its view at `range`, a fill that fades out like a beam of light, and a small triangle on the top edge that shows which way up its image is. From a `"cameras"` list in a JSON config:
 
 ```json
 "cameras": [
@@ -181,7 +181,7 @@ A camera shows where a camera is, which way it looks, and the outline of what it
 
 - **Where it looks**: `lookAt` (a point, with the image upright), `rotation` (`[x, y, z]` in radians, like boxes and models), `quaternion` (`[x, y, z, w]`) or `pose` (a 4x4 camera-to-world matrix, which sets the position too). Without any, it looks forward (+X). A rotation turns the camera from its rest pose, given by `convention`: `body` (the default: looking forward along +X, up along +Z), `opencv` (looking along +Z with the image's up along -Y: OpenCV, COLMAP and ROS optical frames) or `opengl` (looking along -Z with up along +Y: NeRF and Blender).
 - **What it sees**: `fov` in degrees, the horizontal one (default 60) or `[horizontal, vertical]`, with `aspect` (width / height, default 4:3) or `resolution`; or the calibration, `intrinsics` (`[fx, fy, cx, cy]`) or `K` (the 3x3 camera matrix) with `resolution` (`[width, height]` in pixels). An off-center principal point gives a lopsided outline, as it should.
-- **Looks**: `range` (how far the outline reaches, default 5), `near` (a second rectangle at that distance), `color` (default yellow), `fill` (opacity of the sides, default 0.08; 0 for none), `width` (line thickness), `size` (of the camera body) and `label` (`true` writes its name, text writes that text).
+- **Looks**: `range` (how far the outline reaches, default 5), `near` (a second rectangle at that distance), `color` (default yellow), `fill` (opacity of the sides at the lens, fading out toward the range; default 0.18, 0 for none), `width` (line thickness), `size` (of the camera body) and `label` (`true` writes its name, text writes that text).
 
 **Looking through a camera**: the panel in the top left lists the cameras by `name`. Choosing one puts the view where the camera is, looking where it looks, with its whole field of view fitted into the window (the view stays upright, so a camera's roll is not shown). In a sequence the view follows the camera with the same name from frame to frame, until you move the view yourself; **Free view** goes back to where you were. The `C` key cycles through the cameras. `&view=Front` in a link, or `"view": "Front"` in a config, opens the scene looking through that camera. A frame of a sequence can have its own `"cameras"`, for a camera that moves with the data.
 

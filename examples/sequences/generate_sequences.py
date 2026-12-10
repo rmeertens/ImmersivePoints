@@ -482,7 +482,7 @@ def self_driving(frames=60, rate=10.0):
             pose[:3, 3] = car + position
             cameras.append({'name': cam_name, 'group': 'Cameras', 'convention': 'opencv',
                             'pose': [rounded(row) for row in pose], 'intrinsics': [fx, fy, cx, cy],
-                            'resolution': list(RIG_RESOLUTION), 'range': 8, 'fill': 0.05})
+                            'resolution': list(RIG_RESOLUTION), 'range': 7})
         # Two viewpoints that follow the car, to watch the drive from. Their group starts hidden
         # (see "groups" below), so they are not drawn, but the panel can still look through them.
         cameras.append({'name': 'Chase', 'group': 'Viewpoints', 'position': rounded(car + (-11.0, 9.0, 8.0)),

@@ -2643,13 +2643,22 @@ function addTexts(texts, target){
 //
 //   "cameras": [ { "name": "Front", "position": [1.5, 0, 1.4], "lookAt": [20, 0, 0], "fov": 90, "range": 25 } ]
 //
-// A camera is drawn as a small body with a lens at its position, and its view frustum: lines from
-// the lens to the corners of what it sees at "range", that rectangle, a faint fill ("fill",
-// default 0.08) and a triangle on the top edge that shows which way up the image is. "color"
+// A camera is drawn as a small body with a lens at its position, and its view frustum: thin lines
+// from the lens to the corners of what it sees at "range", that rectangle, a fill that fades from
+// the lens to nothing at the range ("fill", its opacity at the lens, default 0.18) and a small
+// triangle on the top edge that shows which way up the image is. "color"
 // (default yellow), "width" (outline thickness), "size" (of the body), "label" (true writes the
 // name, text writes that text) and "near" (a second rectangle) change how it looks.
 // The panel in the top left lists the cameras by "name", to look through them.
 var DEFAULT_CAMERA_COLOR = '#ffd23f';
+
+// The fill of a camera fades out along its view: a per-vertex weight scales the opacity.
+function patchCameraFill(shader){
+    shader.vertexShader = 'attribute float fillFade;\nvarying float vFillFade;\n' +
+        shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFillFade = fillFade;');
+    shader.fragmentShader = 'varying float vFillFade;\n' +
+        shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= vFillFade * vFillFade;');
+}
 
 // The data's forward and up axes, for cameras that give no rotation.
 function dataFrame(){
@@ -2669,23 +2678,26 @@ function buildCameraObject(entry, index){
         return { id: i, positions: positions, times: null };
     });
     group.add(buildPaths(tracks, {
-        width: positiveNumber(entry.width) || 1.5 * defaultPointSize,
+        width: positiveNumber(entry.width) || 0.5 * defaultPointSize,
         color: [color.r, color.g, color.b],
         markers: false,
         arrow: false
     }));
 
-    var surfaces = new THREE.BufferGeometry();
     if(built.fillOpacity && built.fill.length){
+        var surfaces = new THREE.BufferGeometry();
         surfaces.setAttribute('position', new THREE.BufferAttribute(new Float32Array(built.fill), 3));
-        group.add(new THREE.Mesh(surfaces, new THREE.MeshBasicMaterial({
+        surfaces.setAttribute('fillFade', new THREE.BufferAttribute(new Float32Array(built.fillFade), 1));
+        var fillMaterial = new THREE.MeshBasicMaterial({
             color: color, transparent: true, opacity: built.fillOpacity, side: THREE.DoubleSide, depthWrite: false
-        })));
+        });
+        fillMaterial.onBeforeCompile = patchCameraFill;
+        group.add(new THREE.Mesh(surfaces, fillMaterial));
     }
     var marker = new THREE.BufferGeometry();
     marker.setAttribute('position', new THREE.BufferAttribute(new Float32Array(built.marker), 3));
     group.add(new THREE.Mesh(marker, new THREE.MeshBasicMaterial({
-        color: color, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false
+        color: color, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false
     })));
 
     // The body: a box behind the lens, and the lens itself, a short cylinder along the view.

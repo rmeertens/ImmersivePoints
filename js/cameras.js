@@ -33,6 +33,7 @@
 //               height), or from "resolution", or 4:3.
 //   range       how far the outline reaches, along the view direction (default 5).
 //   near        draws a second, smaller rectangle at this distance (default: none).
+//   fill        the opacity of the sides at the lens (default 0.18); they fade out toward the range.
 //
 // Nothing here depends on three.js: buildCamera returns plain arrays the viewer turns into meshes.
 
@@ -40,7 +41,7 @@ const DEG = Math.PI / 180;
 const DEFAULT_FOV = 60;
 const DEFAULT_ASPECT = 4 / 3;
 const DEFAULT_RANGE = 5;
-const DEFAULT_FILL = 0.08;
+const DEFAULT_FILL = 0.18;
 
 const CONVENTIONS = {
     body: 'body', default: 'body', flu: 'body',
@@ -189,7 +190,8 @@ export function cameraTangents(entry) {
 // Builds one camera. options.forward and options.up are the data's forward and up axes, and
 // options.name the name it gets without a "name". Returns
 //   { name, position, forward, up, right, tangents, fov: [horizontal, vertical] in degrees, range,
-//     outlines: [{ points, closed }], fill: [x, y, z, ...] triangles, fillOpacity,
+//     outlines: [{ points, closed }], fill: [x, y, z, ...] triangles of the sides, fillFade: a weight
+//     per fill vertex (1 at the lens, 0 at the range: the fill fades out), fillOpacity,
 //     marker: [x, y, z, ...] triangle on the top edge, body: { size }, label: { text, position } }
 // and throws an Error with a readable message for a camera it cannot draw.
 export function buildCamera(entry, options) {
@@ -218,19 +220,24 @@ export function buildCamera(entry, options) {
 
     // A small triangle on the top edge, pointing up, shows which way up the image is.
     const topMiddle = scale(add(far[0], far[1]), 0.5);
-    const half = Math.min(range * (tangents.left + tangents.right), range * (tangents.top + tangents.bottom)) * 0.15;
-    const marker = [add(topMiddle, scale(right, -half)), add(topMiddle, scale(right, half)), add(topMiddle, scale(up, half * 1.2))];
+    const half = Math.min(range * (tangents.left + tangents.right), range * (tangents.top + tangents.bottom)) * 0.06;
+    const marker = [add(topMiddle, scale(right, -half)), add(topMiddle, scale(right, half)), add(topMiddle, scale(up, half * 1.4))];
     outlines.push({ points: marker, closed: true });
 
     const fillOpacity = entry.fill === undefined ? DEFAULT_FILL : Math.min(1, Math.max(0, Number(entry.fill) || 0));
-    const fill = [];
+    // The sides only, fading from the lens (or the near rectangle) to nothing at the range, like
+    // a beam of light: overlapping cameras stay readable, and nothing walls off the far end.
+    const fill = [], fillFade = [];
     if (fillOpacity > 0) {
         for (let i = 0; i < 4; i++) {
             const j = (i + 1) % 4;
             fill.push(...start[i], ...far[i], ...far[j]);
-            if (near > 0) fill.push(...start[i], ...far[j], ...start[j]);
+            fillFade.push(1, 0, 0);
+            if (near > 0) {
+                fill.push(...start[i], ...far[j], ...start[j]);
+                fillFade.push(1, 0, 1);
+            }
         }
-        fill.push(...far[0], ...far[1], ...far[2], ...far[0], ...far[2], ...far[3]);
     }
 
     const size = Number(entry.size) > 0 ? Number(entry.size) : range * 0.03;
@@ -246,7 +253,7 @@ export function buildCamera(entry, options) {
     return {
         name: name, position: position, forward: forward, up: up, right: right,
         tangents: tangents, fov: fov, range: range,
-        outlines: outlines, fill: fill, fillOpacity: fillOpacity,
+        outlines: outlines, fill: fill, fillFade: fillFade, fillOpacity: fillOpacity,
         marker: [].concat(...marker), body: { size: size },
         label: label === null ? null : { text: label, position: add(position, scale(up, size * 0.6)) }
     };

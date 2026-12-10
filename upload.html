@@ -867,7 +867,7 @@
         <hr>
 
         <h2 id="cameras">Cameras</h2>
-        <p>A camera shows where a camera is, which way it looks, and the outline of what it sees: lines from the lens to the corners of its view at <code>range</code>, a faint fill, and a small triangle on the top edge that shows which way up its image is. Add cameras to a JSON config with a <code>"cameras"</code> list:</p>
+        <p>A camera shows where a camera is, which way it looks, and the outline of what it sees: thin lines from the lens to the corners of its view at <code>range</code>, a fill that fades out like a beam of light, and a small triangle on the top edge that shows which way up its image is. Add cameras to a JSON config with a <code>"cameras"</code> list:</p>
         <div class="format-card">
             <pre>"cameras": [
   { "name": "Front", "position": [1.5, 0, 1.4], "lookAt": [20, 0, 0.5], "fov": 90, "aspect": 1.78, "range": 20, "label": true },
@@ -886,7 +886,7 @@
                     <tr><td class="field-name">fov, aspect</td><td class="field-type">degrees or [h, v], width / height</td><td>Field of view: the horizontal one (default 60) or both. With one number the vertical one follows from <code>aspect</code> (default 4:3) or <code>resolution</code>.</td></tr>
                     <tr><td class="field-name">intrinsics, K, resolution</td><td class="field-type">[fx, fy, cx, cy], 3x3, [width, height]</td><td>Instead of <code>fov</code>: the calibration, with the image size in pixels. An off-center principal point gives a lopsided outline.</td></tr>
                     <tr><td class="field-name">range, near</td><td class="field-type">number &gt; 0</td><td>How far the outline reaches along the view (default 5), and an optional second rectangle closer by.</td></tr>
-                    <tr><td class="field-name">color, fill, width, size</td><td class="field-type">CSS color, 0 to 1, numbers</td><td>Outline color (default yellow), opacity of the sides (default 0.08), line thickness and the size of the camera body.</td></tr>
+                    <tr><td class="field-name">color, fill, width, size</td><td class="field-type">CSS color, 0 to 1, numbers</td><td>Outline color (default yellow), opacity of the sides at the lens, fading out toward the range (default 0.18), line thickness and the size of the camera body.</td></tr>
                     <tr><td class="field-name">label</td><td class="field-type">true or text</td><td><code>true</code> writes the camera's name above it; text writes that text.</td></tr>
                 </tbody>
             </table>
