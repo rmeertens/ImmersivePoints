@@ -5,6 +5,8 @@ Each sequence is written to its own folder next to this script:
     lidar_drive/    a simulated 32-beam lidar on a car driving down a city street, with boxes
                     around the other cars, cyclists and pedestrians in every frame, the path the
                     car has driven (its odometry) and the recent tracks of everything moving
+    self_driving/   the same street in world coordinates, seen by a car with six calibrated
+                    cameras, five radars and a lidar, with boxes per class and named groups
     galaxy_merger/  two disk galaxies flying past each other and pulling out tidal tails
     ocean_waves/    a patch of ocean whose waves loop seamlessly
 
@@ -235,6 +237,63 @@ def moving_agents(t):
     return agents
 
 
+def scene_geometry(street, agents):
+    """The street with the agents of one moment in it, as boxes, cylinders and spheres to ray cast."""
+    ped_rows = [a for a in agents if a[0] == 'pedestrian']
+    box_agents = [a for a in agents if a[0] != 'pedestrian']
+    boxes = np.vstack([street['boxes'], np.array([a[1] for a in box_agents])])
+    box_colors = np.vstack([street['box_colors'], np.array([a[2] for a in box_agents])])
+    # Pedestrians are a body cylinder and a head sphere.
+    cyls = np.vstack([street['cyls'], np.array([(p[1][0], p[1][1], 0.22, 0.0, 1.5) for p in ped_rows])])
+    cyl_colors = np.vstack([street['cyl_colors'], np.array([p[2] for p in ped_rows])])
+    spheres = np.vstack([street['spheres'], np.array([(p[1][0], p[1][1], 1.62, 0.13, 1.0) for p in ped_rows])])
+    sphere_colors = np.vstack([street['sphere_colors'], np.array([(0.95, 0.75, 0.6)] * len(ped_rows))])
+    return {'boxes': boxes, 'box_colors': box_colors, 'cyls': cyls, 'cyl_colors': cyl_colors,
+            'spheres': spheres, 'sphere_colors': sphere_colors}
+
+
+def scan_lidar(geometry, ego, dirs, rng):
+    """One lidar sweep from `ego` along `dirs`: points relative to the sensor, in the world, and colors."""
+    boxes, box_colors = geometry['boxes'], geometry['box_colors']
+    cyls, cyl_colors = geometry['cyls'], geometry['cyl_colors']
+    spheres, sphere_colors = geometry['spheres'], geometry['sphere_colors']
+    # Only test what is in range.
+    near = np.abs(boxes[:, 0] - ego[0]) < 90
+    t_box, i_box = ray_boxes(ego, dirs, boxes[near])
+    box_colors_near = box_colors[near]
+    t_cyl, i_cyl = ray_cylinders(ego, dirs, cyls)
+    t_sph, i_sph = ray_spheres(ego, dirs, spheres)
+    with np.errstate(divide='ignore'):
+        t_ground = np.where(dirs[:, 2] < 0, -ego[2] / dirs[:, 2], np.inf)
+
+    candidates = np.stack([t_ground, t_box, t_cyl, t_sph])
+    kind = np.argmin(candidates, axis=0)
+    dist = candidates[kind, np.arange(len(dirs))]
+    keep = dist < 70.0
+    kind, dist, d = kind[keep], dist[keep], dirs[keep]
+    dist = dist + rng.normal(0, 0.015, dist.shape)
+    local = d * dist[:, None]
+    world = local + ego
+
+    color = np.zeros((len(dist), 3))
+    g = kind == 0
+    wy = world[g, 1]
+    wx = world[g, 0]
+    road = np.full((g.sum(), 3), 0.33)
+    road[np.abs(wy) > 6.0] = 0.62  # sidewalk
+    marking = ((np.abs(wy) < 0.08) & ((wx % 6.0) < 3.0)) | (np.abs(np.abs(wy) - 5.9) < 0.08)
+    crossing = (np.abs(wx - 78.5) < 2.0) & (np.abs(wy) < 6.0) & ((wy % 1.0) < 0.5)
+    road[marking | crossing] = 0.95
+    color[g] = road
+    color[kind == 1] = box_colors_near[i_box[keep][kind == 1]]
+    color[kind == 2] = cyl_colors[i_cyl[keep][kind == 2]]
+    color[kind == 3] = sphere_colors[i_sph[keep][kind == 3]]
+    # Darken with distance, like lidar intensity falling off with range.
+    color *= (1.0 - 0.45 * np.clip(dist / 70.0, 0, 1))[:, None]
+    color = np.clip(color * rng.uniform(0.92, 1.05, (len(dist), 1)), 0, 1)
+    return local, world, color
+
+
 def lidar_drive(frames=80, rate=10.0):
     name = 'lidar_drive'
     out = fresh_dir(name)
@@ -252,50 +311,7 @@ def lidar_drive(frames=80, rate=10.0):
         t = f / rate
         ego = np.array([ego_speed * t, -1.75, SENSOR_HEIGHT])
         agents = moving_agents(t)
-        ped_rows = [a for a in agents if a[0] == 'pedestrian']
-        box_agents = [a for a in agents if a[0] != 'pedestrian']
-        boxes = np.vstack([street['boxes'], np.array([a[1] for a in box_agents])])
-        box_colors = np.vstack([street['box_colors'], np.array([a[2] for a in box_agents])])
-        # Pedestrians are a body cylinder and a head sphere.
-        cyls = np.vstack([street['cyls'], np.array([(p[1][0], p[1][1], 0.22, 0.0, 1.5) for p in ped_rows])])
-        cyl_colors = np.vstack([street['cyl_colors'], np.array([p[2] for p in ped_rows])])
-        spheres = np.vstack([street['spheres'], np.array([(p[1][0], p[1][1], 1.62, 0.13, 1.0) for p in ped_rows])])
-        sphere_colors = np.vstack([street['sphere_colors'], np.array([(0.95, 0.75, 0.6)] * len(ped_rows))])
-
-        # Only test what is in range.
-        near = np.abs(boxes[:, 0] - ego[0]) < 90
-        t_box, i_box = ray_boxes(ego, dirs, boxes[near])
-        box_colors_near = box_colors[near]
-        t_cyl, i_cyl = ray_cylinders(ego, dirs, cyls)
-        t_sph, i_sph = ray_spheres(ego, dirs, spheres)
-        with np.errstate(divide='ignore'):
-            t_ground = np.where(dirs[:, 2] < 0, -ego[2] / dirs[:, 2], np.inf)
-
-        candidates = np.stack([t_ground, t_box, t_cyl, t_sph])
-        kind = np.argmin(candidates, axis=0)
-        dist = candidates[kind, np.arange(len(dirs))]
-        keep = dist < 70.0
-        kind, dist, d = kind[keep], dist[keep], dirs[keep]
-        dist = dist + rng.normal(0, 0.015, dist.shape)
-        local = d * dist[:, None]
-        world = local + ego
-
-        color = np.zeros((len(dist), 3))
-        g = kind == 0
-        wy = world[g, 1]
-        wx = world[g, 0]
-        road = np.full((g.sum(), 3), 0.33)
-        road[np.abs(wy) > 6.0] = 0.62  # sidewalk
-        marking = ((np.abs(wy) < 0.08) & ((wx % 6.0) < 3.0)) | (np.abs(np.abs(wy) - 5.9) < 0.08)
-        crossing = (np.abs(wx - 78.5) < 2.0) & (np.abs(wy) < 6.0) & ((wy % 1.0) < 0.5)
-        road[marking | crossing] = 0.95
-        color[g] = road
-        color[kind == 1] = box_colors_near[i_box[keep][kind == 1]]
-        color[kind == 2] = cyl_colors[i_cyl[keep][kind == 2]]
-        color[kind == 3] = sphere_colors[i_sph[keep][kind == 3]]
-        # Darken with distance, like lidar intensity falling off with range.
-        color *= (1.0 - 0.45 * np.clip(dist / 70.0, 0, 1))[:, None]
-        color = np.clip(color * rng.uniform(0.92, 1.05, (len(dist), 1)), 0, 1)
+        local, world, color = scan_lidar(scene_geometry(street, agents), ego, dirs, rng)
 
         local[:, 2] = world[:, 2]  # height above the road, so the road is the floor in VR
         write_floats(os.path.join(out, 'frame_%03d.xyzrgb' % f), np.hstack([local, color]))
@@ -327,7 +343,7 @@ def lidar_drive(frames=80, rate=10.0):
         paths = [{'file': 'odometry', 'type': 'IXYZ', 'color': '#ff9f1a', 'width': 0.15, 'markers': False, 'group': 'Odometry'},
                  {'file': 'tracks', 'type': 'IXYZ', 'width': 0.08, 'markerSize': 0.2, 'group': 'Tracks'}]
         scene_frames.append(frame_entry(name, f, 't = %.1f s' % t, has_boxes=True, paths=paths, group='Lidar'))
-        print('\r%s: frame %d/%d, %d points' % (name, f + 1, frames, len(dist)), end='', flush=True)
+        print('\r%s: frame %d/%d, %d points' % (name, f + 1, frames, len(local)), end='', flush=True)
     print()
     legend = {'title': 'Lidar drive', 'items': [
         {'label': cls.capitalize(), 'color': list(CLASS_COLORS[cls][:3])} for cls in ('car', 'cyclist', 'pedestrian')
@@ -342,6 +358,179 @@ def lidar_drive(frames=80, rate=10.0):
                 'aspect': 16 / 9, 'range': 18, 'label': True}]
     write_scene(name, scene_frames, rate, 'Simulated lidar drive', 0.05,
                 extra={'legend': legend, 'shapes': rings, 'cameras': cameras})
+
+
+# ---------------------------------------------------------------------------------------------
+# Self-driving: the same street, seen by a car with a full sensor rig, in world coordinates
+# ---------------------------------------------------------------------------------------------
+
+# The rig, like those of public driving datasets: six cameras around the roof, five radars in the
+# bumpers and a lidar on top. Positions are on the car, from the middle of the rear axle on the
+# road: x forward, y left, z up. Yaws are in degrees, counterclockwise from straight ahead.
+RIG_RESOLUTION = (1600, 900)
+RIG_CAMERAS = [  # name, position, yaw, intrinsics (fx, fy, cx, cy)
+    ('Front', (1.7, 0.0, 1.55), 0, (1266.0, 1266.0, 816.0, 491.0)),
+    ('Front left', (1.5, 0.5, 1.55), 55, (1260.0, 1260.0, 808.0, 495.0)),
+    ('Front right', (1.5, -0.5, 1.55), -55, (1260.0, 1260.0, 822.0, 488.0)),
+    ('Back left', (1.0, 0.5, 1.55), 110, (1258.0, 1258.0, 813.0, 497.0)),
+    ('Back right', (1.0, -0.5, 1.55), -110, (1262.0, 1262.0, 820.0, 490.0)),
+    ('Back', (0.0, 0.0, 1.55), 180, (800.0, 800.0, 800.0, 450.0)),  # a wider lens
+]
+RIG_RADARS = [  # position, yaw, half the field of view, in degrees
+    ((3.6, 0.0, 0.5), 0, 45), ((3.4, 0.8, 0.5), 60, 60), ((3.4, -0.8, 0.5), -60, 60),
+    ((-0.9, 0.8, 0.5), 150, 60), ((-0.9, -0.8, 0.5), -150, 60),
+]
+RIG_LIDAR = (1.0, 0.0, SENSOR_HEIGHT)
+# From a camera's optical frame (x right, y down, z ahead) to the car's frame.
+OPTICAL_TO_BODY = np.array([[0.0, 0.0, 1.0], [-1.0, 0.0, 0.0], [0.0, -1.0, 0.0]])
+RADAR_COLORS = {'approaching': (1.0, 0.25, 0.2), 'away': (0.3, 1.0, 0.45), 'static': (0.92, 0.92, 0.92)}
+
+
+def yaw_matrix(degrees):
+    c, s = np.cos(np.radians(degrees)), np.sin(np.radians(degrees))
+    return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+
+
+def rounded(values, digits=4):
+    return [round(float(v), digits) + 0.0 for v in values]  # + 0.0 turns -0.0 into 0.0
+
+
+def agent_velocities(t, dt=0.05):
+    """The velocity of every agent of moving_agents(t), in the same order."""
+    now, later = moving_agents(t), moving_agents(t + dt)
+    return [(np.array(b[1][:3]) - np.array(a[1][:3])) / dt for a, b in zip(now, later)]
+
+
+def scan_radar(geometry, velocities, origin, yaw, half_fov, rng):
+    """Sparse radar returns from cars, cyclists, pedestrians, poles and walls, colored by the
+    radial velocity of what they hit (compensated for the car's own motion, as radars report it)."""
+    az = np.radians(yaw + np.arange(-half_fov, half_fov + 1e-9, 0.75))
+    el = np.radians([-1.5, 0.0, 1.5])
+    a, e = np.meshgrid(az, el, indexing='ij')
+    dirs = np.stack([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)], axis=-1).reshape(-1, 3)
+    t_box, i_box = ray_boxes(origin, dirs, geometry['boxes'])
+    t_cyl, i_cyl = ray_cylinders(origin, dirs, geometry['cyls'])
+    hit_box = t_box <= t_cyl
+    dist = np.where(hit_box, t_box, t_cyl)
+    keep = (dist < 80.0) & (rng.random(len(dist)) < 0.15)
+    rows = []
+    for k in np.flatnonzero(keep):
+        v = velocities['boxes'][i_box[k]] if hit_box[k] else velocities['cyls'][i_cyl[k]]
+        radial = float(np.dot(v, dirs[k]))
+        kind = 'approaching' if radial < -0.5 else 'away' if radial > 0.5 else 'static'
+        p = origin + dirs[k] * dist[k] + rng.normal(0, 0.12, 3)
+        rows.append(tuple(p) + RADAR_COLORS[kind])
+    return rows
+
+
+def self_driving(frames=60, rate=10.0):
+    name = 'self_driving'
+    out = fresh_dir(name)
+    rng = np.random.default_rng(11)
+    street = build_street(rng)
+    n_static_boxes, n_static_cyls = len(street['boxes']), len(street['cyls'])
+
+    elevations = np.radians(np.concatenate([np.linspace(-24.0, -8.0, 14), np.linspace(-7.0, 10.0, 18)]))
+    azimuths = np.radians(np.arange(0.0, 360.0, 0.35))
+    el, az = np.meshgrid(elevations, azimuths, indexing='ij')
+    dirs = np.stack([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)], axis=-1).reshape(-1, 3)
+
+    ego_speed = 8.0
+    ext, kind = ('xyzrgb', 'XYZRGB') if RAW else ('cldn', 'CLOUDINI')
+    url = lambda file: '%s/%s/%s' % (SITE_PATH, name, file)
+    scene_frames = []
+    odometry = []
+    for f in range(frames):
+        t = f / rate
+        car = np.array([ego_speed * t, -1.75, 0.0])  # the rear axle, on the road; the car drives along +x
+        agents = moving_agents(t)
+        geometry = scene_geometry(street, agents)
+        speeds = agent_velocities(t)
+        velocities = {
+            'boxes': [np.zeros(3)] * n_static_boxes + [v for a, v in zip(agents, speeds) if a[0] != 'pedestrian'],
+            'cyls': [np.zeros(3)] * n_static_cyls + [v for a, v in zip(agents, speeds) if a[0] == 'pedestrian'],
+        }
+
+        _, lidar_points, lidar_colors = scan_lidar(geometry, car + RIG_LIDAR, dirs, rng)
+        write_floats(os.path.join(out, 'lidar_%03d.xyzrgb' % f), np.hstack([lidar_points, lidar_colors]))
+        radar = []
+        for position, yaw, half_fov in RIG_RADARS:
+            radar += scan_radar(geometry, velocities, car + position, yaw, half_fov, rng)
+        write_floats(os.path.join(out, 'radar_%03d.xyzrgb' % f), radar)
+
+        # Boxes in world coordinates, one file per class, for everything labeled within 60 m.
+        labeled = [(cls, street['boxes'][i]) for cls, i in street['labeled']] + [(a[0], np.array(a[1])) for a in agents]
+        by_class = {'car': [], 'cyclist': [], 'pedestrian': []}
+        for cls, b in labeled:
+            if (b[0] - car[0]) ** 2 + (b[1] - car[1]) ** 2 <= 60 ** 2:
+                r, g, bb, alpha = CLASS_COLORS[cls]
+                by_class[cls].append((b[0], b[1], b[2], b[3], b[4], b[5], 0.0, 0.0, b[6], r, g, bb, alpha))
+        by_class['ego'] = [(car[0] + 1.4, car[1], 0.8, 4.6, 1.9, 1.6, 0.0, 0.0, 0.0, 1.0, 0.62, 0.1, 0.35)]
+        bboxes = []
+        for cls, group in (('ego', 'Ego vehicle'), ('car', 'Cars'), ('cyclist', 'Cyclists'), ('pedestrian', 'Pedestrians')):
+            if by_class[cls]:  # a class with nothing in range has no file in this frame
+                file = '%s_%03d.bbox' % (cls, f)
+                write_floats(os.path.join(out, file), by_class[cls])
+                bboxes.append({'source': 'url', 'url': url(file), 'group': group})
+
+        # The cameras, posed in the world as a calibration gives them: camera-to-world matrices
+        # in the OpenCV convention, with the intrinsics of each lens.
+        cameras = []
+        for cam_name, position, yaw, (fx, fy, cx, cy) in RIG_CAMERAS:
+            pose = np.eye(4)
+            pose[:3, :3] = yaw_matrix(yaw) @ OPTICAL_TO_BODY
+            pose[:3, 3] = car + position
+            cameras.append({'name': cam_name, 'group': 'Cameras', 'convention': 'opencv',
+                            'pose': [rounded(row) for row in pose], 'intrinsics': [fx, fy, cx, cy],
+                            'resolution': list(RIG_RESOLUTION), 'range': 8, 'fill': 0.05})
+        # Two viewpoints that follow the car, to watch the drive from. Their group starts hidden
+        # (see "groups" below), so they are not drawn, but the panel can still look through them.
+        cameras.append({'name': 'Chase', 'group': 'Viewpoints', 'position': rounded(car + (-11.0, 9.0, 8.0)),
+                        'lookAt': rounded(car + (12.0, -2.0, 0.0)), 'fov': 75, 'aspect': 16 / 9, 'range': 3, 'fill': 0})
+        cameras.append({'name': "Bird's eye", 'group': 'Viewpoints', 'position': rounded(car + (8.0, 0.0, 45.0)),
+                        'lookAt': rounded(car + (12.0, 0.0, 0.0)), 'fov': 70, 'aspect': 16 / 9, 'range': 3, 'fill': 0})
+
+        odometry.append(rounded(car + (0.0, 0.0, 0.05)) + [round(t, 2)])
+        scene_frames.append({
+            'label': 't = %.1f s' % t, 'time': round(t, 2),
+            'points': [{'source': 'url', 'url': url('lidar_%03d.%s' % (f, ext)), 'type': kind, 'group': 'Lidar'},
+                       {'source': 'url', 'url': url('radar_%03d.%s' % (f, ext)), 'type': kind, 'group': 'Radar', 'pointSize': 0.2}],
+            'bboxes': bboxes,
+            'cameras': cameras,
+            'shapes': [{'type': 'circle', 'center': rounded(car + (RIG_LIDAR[0], 0.0, 0.02)), 'radius': [10, 20, 30, 40, 50],
+                        'color': '#d0d0d0', 'width': 0.06, 'group': 'Distance rings'}],
+        })
+        print('\r%s: frame %d/%d, %d lidar points, %d radar points' % (name, f + 1, frames, len(lidar_points), len(radar)), end='', flush=True)
+    print()
+
+    # Tracks of everything that moves, with times: the viewer shows the last 2.5 s of each.
+    tracks = []
+    for f in range(frames):
+        t = f / rate
+        for k, agent in enumerate(moving_agents(t)):
+            tracks.append((k + 1, agent[1][0], agent[1][1], 0.1, t))
+    write_floats(os.path.join(out, 'tracks.path'), tracks)
+
+    legend = {'title': 'Self-driving car', 'items': [
+        {'label': 'Ego vehicle', 'color': [1.0, 0.62, 0.1]},
+    ] + [{'label': cls.capitalize(), 'color': list(CLASS_COLORS[cls][:3])} for cls in ('car', 'cyclist', 'pedestrian')] + [
+        {'label': 'Radar: approaching', 'color': list(RADAR_COLORS['approaching']), 'shape': 'circle'},
+        {'label': 'Radar: moving away', 'color': list(RADAR_COLORS['away']), 'shape': 'circle'},
+        {'label': 'Radar: static', 'color': list(RADAR_COLORS['static']), 'shape': 'circle'},
+        {'label': 'Cameras (what they see)', 'color': '#ffd23f', 'shape': 'line'},
+        {'label': 'Odometry', 'color': '#ff9f1a', 'shape': 'line'},
+        {'label': 'Tracks, last 2.5 s', 'color': '#bbbbbb', 'shape': 'line'},
+    ]}
+    paths = [
+        {'points': odometry, 'color': '#ff9f1a', 'width': 0.15, 'markers': False, 'group': 'Odometry'},
+        {'source': 'url', 'url': url('tracks.path'), 'type': 'IXYZT', 'trail': 2.5, 'width': 0.08,
+         'markerSize': 0.2, 'group': 'Tracks'},
+    ]
+    # The order of the groups in the viewer's panel; the viewpoints and rings start hidden.
+    groups = ['Lidar', 'Radar', 'Cameras', 'Ego vehicle', 'Cars', 'Cyclists', 'Pedestrians', 'Odometry', 'Tracks',
+              {'name': 'Distance rings', 'visible': False}, {'name': 'Viewpoints', 'visible': False}]
+    write_scene(name, scene_frames, rate, 'Self-driving car: cameras, radar and lidar', 0.05,
+                extra={'groups': groups, 'legend': legend, 'paths': paths, 'view': 'Chase', 'pointShape': 'circle'})
 
 
 # ---------------------------------------------------------------------------------------------
@@ -473,7 +662,7 @@ def ocean_waves(frames=60, rate=15.0, size=40.0, grid=170):
 
 
 # Each sequence with the Cloudini resolution (largest rounding step of x, y and z, in meters).
-SEQUENCES = {'lidar_drive': (lidar_drive, 0.01), 'galaxy_merger': (galaxy_merger, 0.005), 'ocean_waves': (ocean_waves, 0.01)}
+SEQUENCES = {'lidar_drive': (lidar_drive, 0.01), 'self_driving': (self_driving, 0.01), 'galaxy_merger': (galaxy_merger, 0.005), 'ocean_waves': (ocean_waves, 0.01)}
 
 
 def main():

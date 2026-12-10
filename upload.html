@@ -903,7 +903,7 @@
   { "source": "url", "url": "https://example.com/radar.xyzrgb", "group": "Radar", "visible": false }
 ],
 "shapes": [ { "type": "circle", "center": [0, 0, 0], "radius": [10, 20], "group": "Distance rings" } ]</pre>
-            <p class="mb-0">Entries with the same group are shown and hidden together, in every frame of a <a href="#sequences">sequence</a> too. Without a <code>"group"</code>, entries are grouped by kind (Points, Boxes, Lines, Paths, Models, Shapes, Texts, Cameras), numbered when a list has several (Points 1, Points 2), so two point clouds can be toggled apart without naming them. <code>"visible": false</code> on an entry starts its group hidden, as does <code>&amp;hide=Radar,Boxes</code> in a link.</p>
+            <p class="mb-0">Entries with the same group are shown and hidden together, in every frame of a <a href="#sequences">sequence</a> too. Without a <code>"group"</code>, entries are grouped by kind (Points, Boxes, Lines, Paths, Models, Shapes, Texts, Cameras), numbered when a list has several (Points 1, Points 2), so two point clouds can be toggled apart without naming them. <code>"visible": false</code> on an entry starts its group hidden, as does <code>&amp;hide=Radar,Boxes</code> in a link. A top-level <code>"groups"</code> list sets their order in the panel and which start hidden: <code>"groups": ["Lidar", "Radar", {"name": "Distance rings", "visible": false}]</code>. The <a href="/oculus.html?config=/examples/sequences/self_driving/scene.json">self-driving car example</a> puts lidar, radar, six calibrated cameras, boxes per class, odometry and tracks in groups of their own.</p>
         </div>
 
         <hr>

@@ -207,7 +207,7 @@
 
                 <h2>Sequence Examples</h2>
                 <p class="lead">Point clouds that change over time. Each frame is its own file, listed in a scene config that the viewer plays back. Press space to pause and the arrow keys to step; in VR, A/X pauses and B/Y steps.</p>
-                <p>All three are synthetic, made by <a href="https://github.com/rmeertens/ImmersivePoints/blob/master/examples/sequences/generate_sequences.py">generate_sequences.py</a>, which shows how to write the frames and the config. See <a href="upload.html#sequences">Sequences</a> for the format.</p>
+                <p>All four are synthetic, made by <a href="https://github.com/rmeertens/ImmersivePoints/blob/master/examples/sequences/generate_sequences.py">generate_sequences.py</a>, which shows how to write the frames and the config. See <a href="upload.html#sequences">Sequences</a> for the format.</p>
 
                 <div class="row mt-4">
                     <div class="col-md-4 mb-4">
@@ -223,6 +223,22 @@
                                 </ul>
                                 <a href="oculus.html?config=/examples/sequences/lidar_drive/scene.json" class="btn btn-primary">View in VR</a>
                                 <a href="https://github.com/rmeertens/ImmersivePoints/blob/master/examples/sequences/lidar_drive/scene.json" class="btn btn-outline-secondary">Scene config</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <img src="images/sequence_self_driving.jpg" class="card-img-top" loading="lazy" decoding="async" alt="A simulated self-driving car with the view outlines of its six cameras, radar returns and lidar">
+                            <div class="card-body">
+                                <h5 class="card-title">🚙 Self-Driving Car</h5>
+                                <p class="card-text">The same street in world coordinates, seen by a car with the sensors of a self-driving test vehicle. Switch each sensor and label on and off, and look through any of its cameras.</p>
+                                <ul class="small">
+                                    <li>Lidar, five radars (colored by velocity) and six calibrated cameras</li>
+                                    <li>Boxes per class, odometry and tracks, each a group</li>
+                                    <li>Chase and bird's eye views that follow the car</li>
+                                </ul>
+                                <a href="oculus.html?config=/examples/sequences/self_driving/scene.json" class="btn btn-primary">View in VR</a>
+                                <a href="https://github.com/rmeertens/ImmersivePoints/blob/master/examples/sequences/self_driving/scene.json" class="btn btn-outline-secondary">Scene config</a>
                             </div>
                         </div>
                     </div>

@@ -1091,7 +1091,8 @@ function applyLegendParams(){
 // "Points 2"), so a lidar and a radar cloud can be toggled apart without naming them.
 // A panel in the top left lists the groups once there are two or more, with a checkbox each;
 // the 1 to 9 keys toggle the first nine. "visible": false on an entry, or hide=Radar,Boxes in
-// the URL, starts a group hidden.
+// the URL, starts a group hidden. A top-level "groups" list sets their order in the panel:
+// ["Lidar", {"name": "Radar", "visible": false}].
 var sceneGroups = [];       // [{ name, visible }] in the order they were first seen
 var sceneGroupsByName = {};
 var NUMBERED_GROUP_KINDS = { points: 'Points', bboxes: 'Boxes', lines: 'Lines', paths: 'Paths', objects: 'Models' };
@@ -1740,6 +1741,15 @@ function loadSceneConfig(decodedData){
         if(getQueryVariable('legendTitle', null) !== null){
             applyLegendParams();  // a legendTitle= in the URL still titles the config's legend
         }
+    }
+    if(Array.isArray(decodedData.groups)){
+        // The order of the groups in the panel, and which start hidden: ["Lidar", {"name": "Radar", "visible": false}]
+        decodedData.groups.forEach(function(item){
+            var entry = (item && typeof item === 'object') ? { group: item.name, visible: item.visible } : { group: item };
+            if(entry.group !== undefined && entry.group !== null && String(entry.group).trim() !== ''){
+                groupFor(entry);
+            }
+        });
     }
     if(decodedData.view !== undefined && decodedData.view !== null && getQueryVariable('view', null) === null){
         initialView = String(decodedData.view);
