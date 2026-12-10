@@ -2652,8 +2652,7 @@ function addTexts(texts, target){
 // A camera is drawn as a small body with a lens at its position, and its view frustum: lines
 // from the lens to the corners of what it sees at "range", the border of its image there (curved
 // for a fisheye, panoramic or distorted lens: "model" and "distortion"), a fill that fades from
-// the lens to nothing at the range ("fill", its opacity at the lens, default 0.18) and a small
-// triangle on the top edge that shows which way up the image is. "color" (default yellow),
+// the lens to nothing at the range ("fill", its opacity at the lens, default 0.18). "color" (default yellow),
 // "size" (of the body), "label" (true writes the name, text writes that text) and "near" (a
 // second outline) change how it looks.
 // The panel in the top left lists the cameras by "name", to look through them.
@@ -2702,11 +2701,6 @@ function buildCameraObject(entry, index){
         fillMaterial.onBeforeCompile = patchCameraFill;
         group.add(new THREE.Mesh(surfaces, fillMaterial));
     }
-    var marker = new THREE.BufferGeometry();
-    marker.setAttribute('position', new THREE.BufferAttribute(new Float32Array(built.marker), 3));
-    group.add(new THREE.Mesh(marker, new THREE.MeshBasicMaterial({
-        color: color, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false
-    })));
 
     // The body: a box behind the lens, and the lens itself, a short cylinder along the view.
     var size = built.body.size;

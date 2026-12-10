@@ -168,7 +168,7 @@ Text faces the viewer and keeps the same size on screen, so it stays readable fr
 
 ### Cameras
 
-A camera shows where a camera is, which way it looks, and the outline of what it sees: lines from the lens to the corners of its view at `range`, the border of its image there, a fill that fades out like a beam of light, and a small triangle on the top edge that shows which way up its image is. From a `"cameras"` list in a JSON config:
+A camera shows where a camera is, which way it looks, and the outline of what it sees: lines from the lens to the corners of its view at `range`, the border of its image there, and a fill that fades out like a beam of light. From a `"cameras"` list in a JSON config:
 
 ```json
 "cameras": [

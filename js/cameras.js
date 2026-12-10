@@ -402,7 +402,7 @@ function fovOf(lens) {
 //   { name, position, forward, up, right, model, tangents, fov: [horizontal, vertical] in degrees,
 //     range, outlines: [{ points, closed }] (the lines to draw), fill: [x, y, z, ...] triangles of
 //     the sides, fillFade: a weight per fill vertex (1 at the lens, 0 at the range: the fill fades
-//     out), fillOpacity, marker: [x, y, z, ...] triangle on the top edge, body: { size },
+//     out), fillOpacity, body: { size },
 //     label: { text, position } }
 // and throws an Error with a readable message for a camera it cannot draw.
 export function buildCamera(entry, options) {
@@ -438,13 +438,6 @@ export function buildCamera(entry, options) {
     for (const i of corners) outlines.push({ points: [start ? start[i] : position, far[i]], closed: false });
     if (start) outlines.push({ points: start, closed: true });
 
-    // A small triangle on the top edge, pointing up (out of the image), shows which way up it is.
-    const half = 0.06 * Math.min(lens.width, lens.height);
-    const top = lens.circle ? Math.max(0, lens.cy - lens.fy * fisheyeRadius(lens.distortion, lens.circle)) : 0;
-    const markerPixels = [[lens.cx - half, top], [lens.cx + half, top], [lens.cx, top - 1.4 * half]];
-    const marker = markerPixels.map(([u, v]) => place(unproject(lens, u, v), range));
-    outlines.push({ points: marker, closed: true });
-
     const fillOpacity = entry.fill === undefined ? DEFAULT_FILL : Math.min(1, Math.max(0, Number(entry.fill) || 0));
     // The sides only, fading from the lens (or the near outline) to nothing at the range, like
     // a beam of light: overlapping cameras stay readable, and nothing walls off the far end.
@@ -471,7 +464,7 @@ export function buildCamera(entry, options) {
         name: name, position: position, forward: forward, up: up, right: right, model: lens.model,
         tangents: tangents, fov: fovOf(lens), range: range,
         outlines: outlines, fill: fill, fillFade: fillFade, fillOpacity: fillOpacity,
-        marker: [].concat(...marker), body: { size: size },
+        body: { size: size },
         label: label === null ? null : { text: label, position: add(position, scale(up, size * 0.6)) }
     };
 }
