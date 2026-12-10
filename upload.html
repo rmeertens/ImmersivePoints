@@ -672,7 +672,7 @@
             <p><strong>Exporting frames from Python:</strong></p>
             <pre>for i, scan in enumerate(scans):   # each scan: float32 array with 4 columns (x, y, z, hue)
     scan.astype('&gt;f4').tofile(f'scan_{i:04d}.xyzi')</pre>
-            <p class="mb-0"><small class="text-muted"><strong>Controls:</strong> on desktop, use the playback bar, Space (play/pause) and the Left/Right arrow keys (step). In VR, A or X plays and pauses, B steps forward and Y steps back. Frames load in the background, starting with the first one. Every loaded frame stays in memory, so keep the total number of points across all frames within what your headset can handle.</small></p>
+            <p class="mb-0"><small class="text-muted"><strong>Controls:</strong> on desktop, use the playback bar, Space (play/pause) and the Left/Right arrow keys (step). In VR, A or X plays and pauses, B steps forward and Y steps back. Playback starts as soon as the first frame is in, and frames keep loading from the playhead on, 12 at a time (<code>parallelFrames</code> in the link or config changes that). Every loaded frame stays in memory, unless <code>keepFrames</code> (such as <code>&amp;keepFrames=100</code>) limits how many stay, from the current one on; otherwise keep the total number of points across all frames within what your headset can handle.</small></p>
         </div>
 
         <div class="format-card">
@@ -873,7 +873,8 @@
   { "name": "Front", "position": [1.5, 0, 1.4], "lookAt": [20, 0, 0.5], "fov": 90, "aspect": 1.78, "range": 20, "label": true },
   { "name": "Left", "position": [0, 0.8, 1.4], "rotation": [0, 0, 1.57], "fov": [100, 60], "color": "#26bfff" },
   { "name": "Calibrated", "position": [1.2, -0.5, 1.5], "quaternion": [-0.5, 0.5, -0.5, 0.5], "convention": "opencv",
-    "intrinsics": [1266.4, 1266.4, 816.3, 491.5], "resolution": [1600, 900], "range": 30 }
+    "intrinsics": [1266.4, 1266.4, 816.3, 491.5], "resolution": [1600, 900], "range": 30 },
+  { "name": "Fisheye", "position": [3.7, 0, 0.6], "model": "fisheye", "fov": 190, "range": 3 }
 ]</pre>
             <table class="format-table">
                 <thead><tr><th>Field</th><th>Value</th><th>Description</th></tr></thead>
@@ -885,8 +886,10 @@
                     <tr><td class="field-name">convention</td><td class="field-type">body, opencv, opengl</td><td>The rest pose a rotation turns: <code>body</code> (default) looks forward along +X with up along +Z; <code>opencv</code> looks along +Z with the image's up along -Y (OpenCV, COLMAP, ROS optical frames); <code>opengl</code> looks along -Z with up along +Y (NeRF, Blender).</td></tr>
                     <tr><td class="field-name">fov, aspect</td><td class="field-type">degrees or [h, v], width / height</td><td>Field of view: the horizontal one (default 60) or both. With one number the vertical one follows from <code>aspect</code> (default 4:3) or <code>resolution</code>.</td></tr>
                     <tr><td class="field-name">intrinsics, K, resolution</td><td class="field-type">[fx, fy, cx, cy], 3x3, [width, height]</td><td>Instead of <code>fov</code>: the calibration, with the image size in pixels. An off-center principal point gives a lopsided outline.</td></tr>
-                    <tr><td class="field-name">range, near</td><td class="field-type">number &gt; 0</td><td>How far the outline reaches along the view (default 5), and an optional second rectangle closer by.</td></tr>
-                    <tr><td class="field-name">color, fill, width, size</td><td class="field-type">CSS color, 0 to 1, numbers</td><td>Outline color (default yellow), opacity of the sides at the lens, fading out toward the range (default 0.18), line thickness and the size of the camera body.</td></tr>
+                    <tr><td class="field-name">model</td><td class="field-type">pinhole, fisheye, panoramic</td><td>The lens. <code>pinhole</code> (default) keeps straight lines straight and sees less than 180 degrees. <code>fisheye</code> (Kannala-Brandt, OpenCV's fisheye model) can see more than 180: with one <code>fov</code> and no <code>aspect</code> or <code>resolution</code> it is circular, seeing that angle in every direction. <code>panoramic</code> (equirectangular) sees up to 360 by 180. A fisheye or panorama is drawn as a dome at <code>range</code> from the lens.</td></tr>
+                    <tr><td class="field-name">distortion, circle</td><td class="field-type">numbers, degrees</td><td>The lens distortion from a calibration: <code>[k1, k2, p1, p2, k3]</code> (up to <code>k6</code>, as OpenCV) for a pinhole, <code>[k1, k2, k3, k4]</code> for a fisheye. The outline follows it, curving where the lens bends straight lines. <code>circle</code> is the field of view of a fisheye's image circle, when the corners of its image are black.</td></tr>
+                    <tr><td class="field-name">range, near</td><td class="field-type">number &gt; 0</td><td>How far the outline reaches (default 5): along the view for a pinhole, from the lens for a fisheye or panorama. <code>near</code> adds a second outline closer by.</td></tr>
+                    <tr><td class="field-name">color, fill, size</td><td class="field-type">CSS color, 0 to 1, number</td><td>Outline color (default yellow), opacity of the sides at the lens, fading out toward the range (default 0.18), and the size of the camera body.</td></tr>
                     <tr><td class="field-name">label</td><td class="field-type">true or text</td><td><code>true</code> writes the camera's name above it; text writes that text.</td></tr>
                 </tbody>
             </table>

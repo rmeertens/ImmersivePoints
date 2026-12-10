@@ -1483,6 +1483,7 @@ function pointsMaterial(size){
     if(!pointMaterials[base]){
         var material = new THREE.PointsMaterial( { size: base * pointSizeFactor, vertexColors: THREE.VertexColors, sizeAttenuation: true } );
         material.userData.baseSize = base;
+        material.userData.shared = true;
         material.onBeforeCompile = patchPointShader;
         pointMaterials[base] = material;
     }
@@ -1692,7 +1693,9 @@ else if(base64_str){
     }
 }
 else if(json_base64){
-    loadSceneConfig(JSON.parse(decodeBase64(json_base64)));
+    // The config is UTF-8 text, so names such as "Fisheye 190°" come through as written.
+    var configBytes = Uint8Array.from(decodeBase64(json_base64), function(c){ return c.charCodeAt(0); });
+    loadSceneConfig(JSON.parse(new TextDecoder().decode(configBytes)));
 }
 else{
     // For now: always load something just because it's cool... 
@@ -1904,6 +1907,7 @@ function boxMaterial(red, green, blue, opacity){
             opacity: opacity,
             transparent: true,
         });
+        boxMaterials[key].userData.shared = true;
     }
     return boxMaterials[key];
 }
@@ -2218,6 +2222,7 @@ function buildBoxes(floats){
 // Builds line segments from float32 rows of X1, Y1, Z1, X2, Y2, Z2. The rows are already
 // the vertex list (two XYZ vertices per segment), so the geometry uses them as they are.
 var lineMaterial = new THREE.LineBasicMaterial( { color: 0xffffff } );
+lineMaterial.userData.shared = true;
 function buildLines(floats){
     var geometry = new THREE.BufferGeometry();
     geometry.setAttribute( 'position', new THREE.BufferAttribute( floats.subarray(0, floats.length - floats.length % 6), 3 ) );
@@ -2266,6 +2271,7 @@ function getPathGeometries(){
             marker: new THREE.IcosahedronBufferGeometry(0.5, 1),
             arrow: cone
         };
+        Object.keys(pathGeometries).forEach(function(key){ pathGeometries[key].userData.shared = true; });
     }
     return pathGeometries;
 }
@@ -2643,12 +2649,13 @@ function addTexts(texts, target){
 //
 //   "cameras": [ { "name": "Front", "position": [1.5, 0, 1.4], "lookAt": [20, 0, 0], "fov": 90, "range": 25 } ]
 //
-// A camera is drawn as a small body with a lens at its position, and its view frustum: thin lines
-// from the lens to the corners of what it sees at "range", that rectangle, a fill that fades from
+// A camera is drawn as a small body with a lens at its position, and its view frustum: lines
+// from the lens to the corners of what it sees at "range", the border of its image there (curved
+// for a fisheye, panoramic or distorted lens: "model" and "distortion"), a fill that fades from
 // the lens to nothing at the range ("fill", its opacity at the lens, default 0.18) and a small
-// triangle on the top edge that shows which way up the image is. "color"
-// (default yellow), "width" (outline thickness), "size" (of the body), "label" (true writes the
-// name, text writes that text) and "near" (a second rectangle) change how it looks.
+// triangle on the top edge that shows which way up the image is. "color" (default yellow),
+// "size" (of the body), "label" (true writes the name, text writes that text) and "near" (a
+// second outline) change how it looks.
 // The panel in the top left lists the cameras by "name", to look through them.
 var DEFAULT_CAMERA_COLOR = '#ffd23f';
 
@@ -2671,18 +2678,19 @@ function buildCameraObject(entry, index){
     var color = (entry.color !== undefined && pathColorOption(entry.color)) || new THREE.Color(DEFAULT_CAMERA_COLOR);
     var group = new THREE.Group();
 
-    var tracks = built.outlines.map(function(outline, i){
-        var points = outline.closed ? outline.points.concat([outline.points[0]]) : outline.points;
-        var positions = new Float32Array(points.length * 3);
-        points.forEach(function(p, k){ positions.set(p, k * 3); });
-        return { id: i, positions: positions, times: null };
+    // The outline: plain lines, one pixel wide whatever the distance.
+    var segments = [];
+    built.outlines.forEach(function(outline){
+        var points = outline.points;
+        var count = outline.closed ? points.length : points.length - 1;
+        for(var k = 0; k < count; k++){
+            segments.push.apply(segments, points[k]);
+            segments.push.apply(segments, points[(k + 1) % points.length]);
+        }
     });
-    group.add(buildPaths(tracks, {
-        width: positiveNumber(entry.width) || 0.5 * defaultPointSize,
-        color: [color.r, color.g, color.b],
-        markers: false,
-        arrow: false
-    }));
+    var lines = new THREE.BufferGeometry();
+    lines.setAttribute('position', new THREE.BufferAttribute(new Float32Array(segments), 3));
+    group.add(new THREE.LineSegments(lines, new THREE.LineBasicMaterial({ color: color })));
 
     if(built.fillOpacity && built.fill.length){
         var surfaces = new THREE.BufferGeometry();
@@ -2892,7 +2900,7 @@ function getSourceUrlParam() {
         return getQueryVariable(match[1], null);
     }
     // Viewer parameters that can follow an unencoded url= or name= value.
-    var viewerParams = ['url', 'name', 'mode', 'format', 'up', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'legend', 'legendTitle', 'rings', 'hide', 'view', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
+    var viewerParams = ['url', 'name', 'mode', 'format', 'up', 'frames', 'fps', 'axes', 'pointSize', 'pointShape', 'background', 'legend', 'legendTitle', 'rings', 'hide', 'view', 'parallelFrames', 'keepFrames', 'version', 'showAxes', 'autoRotate', 'jsonb64', 'base64', 'config'];
     var parts = raw.split('&');
     while (parts.length > 1 && viewerParams.indexOf(parts[parts.length - 1].split('=')[0]) !== -1) {
         parts.pop();
@@ -3240,6 +3248,44 @@ function loadSequenceFrame(frame){
     return Promise.all(jobs).then(function(){ return group; });
 }
 
+// parallelFrames (how many frames load at the same time, default 12) and keepFrames (how many
+// stay loaded from the current one on, default all): from the URL, the config or its "sequence".
+function sequenceSetting(name, config, options){
+    var raw = getQueryVariable(name, '');
+    if(raw === ''){
+        raw = config[name] !== undefined ? config[name] : options[name];
+    }
+    if(raw === undefined || raw === null || raw === '' || raw === 'all'){
+        return undefined;
+    }
+    var value = Number(raw);
+    if(!(value >= 1 && Math.floor(value) === value)){
+        console.warn('Ignoring ' + name + '=' + JSON.stringify(raw) + ': it must be a whole number of frames, 1 or more');
+        return undefined;
+    }
+    return value;
+}
+
+// Frees what an object holds on the GPU: its geometries, materials and textures, except the
+// shared ones (marked userData.shared) that other objects still use.
+function disposeObject(object){
+    object.traverse(function(child){
+        if(child.geometry && !(child.geometry.userData && child.geometry.userData.shared)){
+            child.geometry.dispose();
+        }
+        [].concat(child.material || []).forEach(function(material){
+            if(material.userData && material.userData.shared){
+                return;
+            }
+            if(material.map){
+                material.map.dispose();
+            }
+            material.dispose();
+        });
+    });
+    requestRender();
+}
+
 function startSequencePlayback(config){
     var frames;
     try{
@@ -3254,6 +3300,7 @@ function startSequencePlayback(config){
     }
 
     var fpsParam = parseFloat(getQueryVariable('fps', ''));
+    var options = config.sequence && typeof config.sequence === 'object' ? config.sequence : {};
     sequenceRoot = new THREE.Group();
     world.add(sequenceRoot);
 
@@ -3264,6 +3311,9 @@ function startSequencePlayback(config){
         fps: fpsParam > 0 ? fpsParam : config.fps,
         loop: config.loop,
         autoplay: config.autoplay,
+        concurrency: sequenceSetting('parallelFrames', config, options),
+        keep: sequenceSetting('keepFrames', config, options),
+        unloadFrame: disposeObject,
         onChange: updateSequenceUI
     });
 
@@ -3361,10 +3411,23 @@ function updateSequenceUI(player){
         slider.value = String(player.current);
     }
     var done = player.loadedCount + player.failedCount;
-    document.getElementById('seq-buffered').style.width = (100 * done / player.length) + '%';
+    var wanted = Math.min(player.length, player.keep);
+    var buffered = document.getElementById('seq-buffered');
+    if(wanted < player.length){
+        // Only the frames from the current one on stay loaded: the bar starts at the playhead.
+        var ahead = 0;
+        while(ahead < wanted && player.isAvailable((player.current + ahead) % player.length)){
+            ahead++;
+        }
+        buffered.style.left = (100 * player.current / player.length) + '%';
+        buffered.style.width = (100 * Math.min(ahead, player.length - player.current) / player.length) + '%';
+    }
+    else{
+        buffered.style.width = (100 * done / player.length) + '%';
+    }
     var frameText = sequenceStatusText(player);
-    if(done < player.length){
-        frameText += '  · loaded ' + player.loadedCount + '/' + player.length;
+    if(done < wanted){
+        frameText += '  · loaded ' + player.loadedCount + '/' + wanted;
     }
     if(player.failedCount){
         frameText += '  · ' + player.failedCount + ' failed';

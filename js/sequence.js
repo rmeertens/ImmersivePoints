@@ -14,7 +14,9 @@
 //                 "time": 0.1 }, ... ],
 //                                                   "label" is optional and shown next to the frame number;
 //                                                   "time" is optional, see SequencePlayer.time()
-//   "fps": 10, "loop": true, "autoplay": true
+//   "fps": 10, "loop": true, "autoplay": true,
+//   "parallelFrames": 12, "keepFrames": 100      how many frames load at once (default 12), and
+//                                                   how many stay loaded (default all); also in the URL
 //
 // "frames" is an explicit list in which every frame uses the same schema as a static scene.
 // Top-level "points", "bboxes", "lines", "paths" and "objects" stay visible for the whole sequence.
@@ -175,9 +177,16 @@ function setColor(colors, i, r, g, b) {
 // options.loadFrame   (spec, index) => Promise of an object with a `visible` flag
 // options.parent      gets parent.add(object) for every loaded frame
 // options.onChange    called after anything visible changes (frame, play state, loading)
+// options.concurrency how many frames load at the same time (default 12)
+// options.keep        how many frames to keep loaded, from the current one on (default: all of
+//                     them; at least 2). Frames further away are removed again, and loaded again when needed.
+// options.unloadFrame (object, index) => called for a frame that is removed, to free it
 //
-// Frames load a few at a time, nearest to the current frame first. Playback waits on a frame
+// Playback starts as soon as the first frame is there. Frames load several at a time, nearest
+// to the current frame first, so loading keeps up with the playhead; playback waits on a frame
 // that has not loaded yet, and skips frames that failed to load.
+export const DEFAULT_CONCURRENCY = 12;
+
 export class SequencePlayer {
     constructor(options) {
         this.frames = options.frames;
@@ -187,7 +196,11 @@ export class SequencePlayer {
         this.fps = options.fps > 0 ? options.fps : 10;
         this.loop = options.loop !== false;
         this.playing = options.autoplay !== false;
-        this.concurrency = options.concurrency || 4;
+        this.concurrency = Math.max(1, Math.floor(options.concurrency) || DEFAULT_CONCURRENCY);
+        // At least the current frame and the next one, or playback would wait forever.
+        this.keep = options.keep > 0 ? Math.max(2, Math.floor(options.keep)) : Infinity;
+        this.unloadFrame = options.unloadFrame || null;
+        this.active = 0;
 
         var n = this.frames.length;
         this.objects = new Array(n).fill(null);
@@ -210,7 +223,9 @@ export class SequencePlayer {
         var self = this;
         return new Promise(function (resolve, reject) {
             self._first = { resolve: resolve, reject: reject };
-            for (var w = 0; w < self.concurrency; w++) self._loadNext();
+            // The first frame loads on its own, so it does not share the connection with the
+            // ones after it: playback starts sooner, and the rest follows once it is there.
+            self._load(self.current);
         });
     }
 
@@ -219,21 +234,31 @@ export class SequencePlayer {
         this.playing = false;
     }
 
+    // The next frame to load: the first one not loaded yet from the current frame on, among the
+    // frames to keep.
     _nextPending() {
         var n = this.length;
-        for (var k = 0; k < n; k++) {
+        var reach = Math.min(n, this.keep);
+        for (var k = 0; k < reach; k++) {
             var i = (this.current + k) % n;
             if (this.status[i] === 'pending') return i;
         }
         return -1;
     }
 
-    _loadNext() {
-        if (this.stopped) return;
-        var i = this._nextPending();
-        if (i < 0) return;
+    // Starts loading frames until `concurrency` of them are on their way.
+    _fill() {
+        while (!this.stopped && this.active < this.concurrency) {
+            var i = this._nextPending();
+            if (i < 0) return;
+            this._load(i);
+        }
+    }
+
+    _load(i) {
         var self = this;
         this.status[i] = 'loading';
+        this.active++;
         Promise.resolve()
             .then(function () { return self.loadFrame(self.frames[i], i); })
             .then(function (object) {
@@ -250,6 +275,7 @@ export class SequencePlayer {
                 console.warn('Sequence frame ' + (i + 1) + ' failed to load:', error);
             })
             .then(function () {
+                self.active--;
                 if (self._first && self.status[0] !== 'loading' && self.status[0] !== 'pending') {
                     var first = self._first;
                     self._first = null;
@@ -260,9 +286,37 @@ export class SequencePlayer {
                         first.reject(self.errors[0] || new Error('The first frame failed to load'));
                     }
                 }
+                self._evict();
                 self.onChange(self);
-                self._loadNext();
+                self._fill();
             });
+    }
+
+    // With a limited "keep", removes the loaded frames that are furthest ahead of the current one
+    // (the ones just played are the furthest: playback reaches them last).
+    _evict() {
+        if (this.keep >= this.length) return;
+        var n = this.length;
+        for (var k = n - 1; k >= this.keep && this.loadedCount > this.keep; k--) {
+            var i = (this.current + k) % n;
+            if (this.status[i] === 'ready') this._unload(i);
+        }
+    }
+
+    _unload(i) {
+        var object = this.objects[i];
+        this.objects[i] = null;
+        this.status[i] = 'pending';
+        this.loadedCount--;
+        if (!object) return;
+        if (this.parent && this.parent.remove) this.parent.remove(object);
+        if (this.unloadFrame) {
+            try {
+                this.unloadFrame(object, i);
+            } catch (error) {
+                console.warn('Could not free sequence frame ' + (i + 1) + ':', error);
+            }
+        }
     }
 
     isAvailable(i) {
@@ -307,6 +361,10 @@ export class SequencePlayer {
         this.current = i;
         var object = this.objects[i];
         if (object) object.visible = true;
+        if (this.keep < this.length) {
+            this._evict();
+            this._fill();
+        }
     }
 
     seek(i) {

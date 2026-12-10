@@ -168,20 +168,22 @@ Text faces the viewer and keeps the same size on screen, so it stays readable fr
 
 ### Cameras
 
-A camera shows where a camera is, which way it looks, and the outline of what it sees: thin lines from the lens to the corners of its view at `range`, a fill that fades out like a beam of light, and a small triangle on the top edge that shows which way up its image is. From a `"cameras"` list in a JSON config:
+A camera shows where a camera is, which way it looks, and the outline of what it sees: lines from the lens to the corners of its view at `range`, the border of its image there, a fill that fades out like a beam of light, and a small triangle on the top edge that shows which way up its image is. From a `"cameras"` list in a JSON config:
 
 ```json
 "cameras": [
   {"name": "Front", "position": [1.5, 0, 1.4], "lookAt": [20, 0, 0.5], "fov": 90, "aspect": 1.78, "range": 20, "label": true},
   {"name": "Left", "position": [0, 0.8, 1.4], "rotation": [0, 0, 1.57], "fov": [100, 60], "color": "#26bfff"},
   {"name": "Calibrated", "position": [1.2, -0.5, 1.5], "quaternion": [-0.5, 0.5, -0.5, 0.5], "convention": "opencv",
-   "intrinsics": [1266.4, 1266.4, 816.3, 491.5], "resolution": [1600, 900], "range": 30}
+   "intrinsics": [1266.4, 1266.4, 816.3, 491.5], "resolution": [1600, 900], "range": 30},
+  {"name": "Fisheye", "position": [3.7, 0, 0.6], "model": "fisheye", "fov": 190, "range": 3}
 ]
 ```
 
 - **Where it looks**: `lookAt` (a point, with the image upright), `rotation` (`[x, y, z]` in radians, like boxes and models), `quaternion` (`[x, y, z, w]`) or `pose` (a 4x4 camera-to-world matrix, which sets the position too). Without any, it looks forward (+X). A rotation turns the camera from its rest pose, given by `convention`: `body` (the default: looking forward along +X, up along +Z), `opencv` (looking along +Z with the image's up along -Y: OpenCV, COLMAP and ROS optical frames) or `opengl` (looking along -Z with up along +Y: NeRF and Blender).
 - **What it sees**: `fov` in degrees, the horizontal one (default 60) or `[horizontal, vertical]`, with `aspect` (width / height, default 4:3) or `resolution`; or the calibration, `intrinsics` (`[fx, fy, cx, cy]`) or `K` (the 3x3 camera matrix) with `resolution` (`[width, height]` in pixels). An off-center principal point gives a lopsided outline, as it should.
-- **Looks**: `range` (how far the outline reaches, default 5), `near` (a second rectangle at that distance), `color` (default yellow), `fill` (opacity of the sides at the lens, fading out toward the range; default 0.18, 0 for none), `width` (line thickness), `size` (of the camera body) and `label` (`true` writes its name, text writes that text).
+- **The lens**: `model` is `pinhole` (the default: straight lines stay straight), `fisheye` (Kannala-Brandt, OpenCV's fisheye model; it can see more than 180 degrees) or `panoramic` (equirectangular, up to 360 by 180). `distortion` gives the coefficients: `[k1, k2, p1, p2, k3]` (up to `k6`, as OpenCV) for a pinhole and `[k1, k2, k3, k4]` for a fisheye. A fisheye given by one `fov` and no `aspect` or `resolution` is circular: it sees that angle in every direction (`{"model": "fisheye", "fov": 190}`); with intrinsics, `circle` (degrees) sets its image circle. A wide, rounded or distorted lens is drawn as it sees: the border of its image is traced point by point, so its outline curves, and a fisheye or panorama reaches around at `range` from the lens, like a dome.
+- **Looks**: `range` (how far the outline reaches, default 5), `near` (a second outline at that distance), `color` (default yellow), `fill` (opacity of the sides at the lens, fading out toward the range; default 0.18, 0 for none), `size` (of the camera body) and `label` (`true` writes its name, text writes that text).
 
 **Looking through a camera**: the panel in the top left lists the cameras by `name`. Choosing one puts the view where the camera is, looking where it looks, with its whole field of view fitted into the window (the view stays upright, so a camera's roll is not shown). In a sequence the view follows the camera with the same name from frame to frame, until you move the view yourself; **Free view** goes back to where you were. The `C` key cycles through the cameras. `&view=Front` in a link, or `"view": "Front"` in a config, opens the scene looking through that camera. A frame of a sequence can have its own `"cameras"`, for a camera that moves with the data.
 
@@ -199,7 +201,7 @@ Every entry of a config (`points`, `bboxes`, `lines`, `paths`, `objects`, `shape
 
 Entries with the same group are shown and hidden together, in every frame of a sequence too. Without a `"group"`, entries are grouped by kind (`Points`, `Boxes`, `Lines`, `Paths`, `Models`, `Shapes`, `Texts`, `Cameras`), numbered when a list has several (`Points 1`, `Points 2`), so two point clouds can be toggled apart without naming them. `"visible": false` on an entry starts its group hidden, as does `&hide=Radar,Boxes` in a link. A top-level `"groups"` list sets the order of the panel and which groups start hidden: `"groups": ["Lidar", "Radar", {"name": "Distance rings", "visible": false}]`.
 
-The [self-driving car example](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/self_driving/scene.json) uses all of this: lidar, radar, six calibrated cameras, boxes per class, odometry and tracks, each a group you can switch off, with viewpoints that follow the car. From Python, `viewer_link({"Lidar": lidar, "Radar": radar}, hide=["Radar"])` makes a link with two groups of points.
+The [self-driving car example](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/self_driving/scene.json) uses all of this: lidar, radar, six calibrated cameras and four fisheyes, boxes per class, odometry and tracks, each a group you can switch off, with viewpoints that follow the car. From Python, `viewer_link({"Lidar": lidar, "Radar": radar}, hide=["Radar"])` makes a link with two groups of points.
 
 ### Paths (trajectories)
 
@@ -293,6 +295,8 @@ Play a series of point clouds over time, such as a lidar recording. Export one f
 
 For per-frame boxes, lines and paths, a static map, or files that aren't numbered, use a JSON config with a `sequence` or `frames` entry, passed as `jsonb64=` or hosted and passed with `config=<url>`. See [Sequences](https://immersivepoints.meertens.dev/upload.html#sequences) for the format. Space and the arrow keys control playback on desktop; in VR, A/X plays and pauses and B/Y steps.
 
+Playback starts as soon as the first frame is in, and loading keeps going from the playhead on, several frames at a time. `parallelFrames` sets how many frames load at the same time (default 12; more helps on a slow, far-away server) and `keepFrames` how many stay in memory, from the current one on (default: all of them, so a loop plays smoothly the second time; set it for sequences too large to keep whole, and frames further ahead are loaded again when playback gets there). Both go in the URL (`&parallelFrames=16&keepFrames=100`) or the config.
+
 Examples, generated by [`examples/sequences/generate_sequences.py`](examples/sequences/generate_sequences.py): a [lidar drive with boxes, paths, distance rings and a front camera](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/lidar_drive/scene.json), a [self-driving car with lidar, radar and six calibrated cameras in toggleable groups](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/self_driving/scene.json), a [galaxy merger](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/galaxy_merger/scene.json) and [looping ocean waves](https://immersivepoints.meertens.dev/oculus.html?config=/examples/sequences/ocean_waves/scene.json).
 
 ## Reference
@@ -310,6 +314,7 @@ Parameters go after `?`, or after `#` to keep the data out of server requests an
 | `config=<URL>` | The same scene config, hosted as a JSON file. |
 | `base64=<base64>` | Inline XYZI points (or an inline Cloudini file). |
 | `frames=0-199`, `fps=10` | Frames of a `url=` sequence (a range, or a count such as `200`), and playback speed. |
+| `parallelFrames=12`, `keepFrames=100` | How many frames of a sequence load at the same time (default 12), and how many stay in memory from the current one on (default all). |
 | `pointSize=0.02` | Point diameter in data units. |
 | `pointShape=circle` | Point shape: `square` (default), `circle`, `sphere`, `diamond`, `ring`, `cross` or `star`. |
 | `rings=10,20,30` or `rings=10-50/10` | Distance rings around the origin, labeled with their radius. See [Shapes](#shapes-circles-rectangles-polygons-and-lines). |

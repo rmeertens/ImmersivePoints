@@ -6,7 +6,8 @@ Each sequence is written to its own folder next to this script:
                     around the other cars, cyclists and pedestrians in every frame, the path the
                     car has driven (its odometry) and the recent tracks of everything moving
     self_driving/   the same street in world coordinates, seen by a car with six calibrated
-                    cameras, five radars and a lidar, with boxes per class and named groups
+                    cameras, four fisheyes, five radars and a lidar, with boxes per class and
+                    named groups
     galaxy_merger/  two disk galaxies flying past each other and pulling out tidal tails
     ocean_waves/    a patch of ocean whose waves loop seamlessly
 
@@ -376,6 +377,17 @@ RIG_CAMERAS = [  # name, position, yaw, intrinsics (fx, fy, cx, cy)
     ('Back right', (1.0, -0.5, 1.55), -110, (1262.0, 1262.0, 820.0, 490.0)),
     ('Back', (0.0, 0.0, 1.55), 180, (800.0, 800.0, 800.0, 450.0)),  # a wider lens
 ]
+# Four fisheye cameras low around the car, for parking and surround view, with the Kannala-Brandt
+# model (OpenCV's fisheye) and an image circle of 195 degrees. Their group starts hidden.
+FISHEYE_RESOLUTION = (1280, 966)
+FISHEYE_INTRINSICS = (330.0, 330.0, 640.0, 483.0)
+FISHEYE_DISTORTION = (0.05, -0.012, 0.002, 0.0)
+RIG_FISHEYES = [  # name, position, yaw, pitch down, in degrees
+    ('Fisheye front', (3.75, 0.0, 0.65), 0, 20),
+    ('Fisheye left', (2.0, 1.0, 1.05), 90, 45),
+    ('Fisheye right', (2.0, -1.0, 1.05), -90, 45),
+    ('Fisheye rear', (-0.95, 0.0, 0.9), 180, 25),
+]
 RIG_RADARS = [  # position, yaw, half the field of view, in degrees
     ((3.6, 0.0, 0.5), 0, 45), ((3.4, 0.8, 0.5), 60, 60), ((3.4, -0.8, 0.5), -60, 60),
     ((-0.9, 0.8, 0.5), 150, 60), ((-0.9, -0.8, 0.5), -150, 60),
@@ -389,6 +401,12 @@ RADAR_COLORS = {'approaching': (1.0, 0.25, 0.2), 'away': (0.3, 1.0, 0.45), 'stat
 def yaw_matrix(degrees):
     c, s = np.cos(np.radians(degrees)), np.sin(np.radians(degrees))
     return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+
+
+def pitch_matrix(degrees):
+    """Tilts the forward axis (x) down by this many degrees."""
+    c, s = np.cos(np.radians(degrees)), np.sin(np.radians(degrees))
+    return np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]])
 
 
 def rounded(values, digits=4):
@@ -483,6 +501,14 @@ def self_driving(frames=60, rate=10.0):
             cameras.append({'name': cam_name, 'group': 'Cameras', 'convention': 'opencv',
                             'pose': [rounded(row) for row in pose], 'intrinsics': [fx, fy, cx, cy],
                             'resolution': list(RIG_RESOLUTION), 'range': 7})
+        for cam_name, position, yaw, pitch in RIG_FISHEYES:
+            pose = np.eye(4)
+            pose[:3, :3] = yaw_matrix(yaw) @ pitch_matrix(pitch) @ OPTICAL_TO_BODY
+            pose[:3, 3] = car + position
+            cameras.append({'name': cam_name, 'group': 'Fisheye cameras', 'convention': 'opencv',
+                            'pose': [rounded(row) for row in pose], 'model': 'fisheye',
+                            'intrinsics': list(FISHEYE_INTRINSICS), 'distortion': list(FISHEYE_DISTORTION),
+                            'resolution': list(FISHEYE_RESOLUTION), 'circle': 195, 'range': 2.5, 'color': '#ff8a65'})
         # Two viewpoints that follow the car, to watch the drive from. Their group starts hidden
         # (see "groups" below), so they are not drawn, but the panel can still look through them.
         cameras.append({'name': 'Chase', 'group': 'Viewpoints', 'position': rounded(car + (-11.0, 9.0, 8.0)),
@@ -518,6 +544,7 @@ def self_driving(frames=60, rate=10.0):
         {'label': 'Radar: moving away', 'color': list(RADAR_COLORS['away']), 'shape': 'circle'},
         {'label': 'Radar: static', 'color': list(RADAR_COLORS['static']), 'shape': 'circle'},
         {'label': 'Cameras (what they see)', 'color': '#ffd23f', 'shape': 'line'},
+        {'label': 'Fisheye cameras', 'color': '#ff8a65', 'shape': 'line'},
         {'label': 'Odometry', 'color': '#ff9f1a', 'shape': 'line'},
         {'label': 'Tracks, last 2.5 s', 'color': '#bbbbbb', 'shape': 'line'},
     ]}
@@ -526,8 +553,9 @@ def self_driving(frames=60, rate=10.0):
         {'source': 'url', 'url': url('tracks.path'), 'type': 'IXYZT', 'trail': 2.5, 'width': 0.08,
          'markerSize': 0.2, 'group': 'Tracks'},
     ]
-    # The order of the groups in the viewer's panel; the viewpoints and rings start hidden.
-    groups = ['Lidar', 'Radar', 'Cameras', 'Ego vehicle', 'Cars', 'Cyclists', 'Pedestrians', 'Odometry', 'Tracks',
+    # The order of the groups in the viewer's panel; the fisheyes, viewpoints and rings start hidden.
+    groups = ['Lidar', 'Radar', 'Cameras', {'name': 'Fisheye cameras', 'visible': False}, 'Ego vehicle', 'Cars',
+              'Cyclists', 'Pedestrians', 'Odometry', 'Tracks',
               {'name': 'Distance rings', 'visible': False}, {'name': 'Viewpoints', 'visible': False}]
     write_scene(name, scene_frames, rate, 'Self-driving car: cameras, radar and lidar', 0.05,
                 extra={'groups': groups, 'legend': legend, 'paths': paths, 'view': 'Chase', 'pointShape': 'circle'})

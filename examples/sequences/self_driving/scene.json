@@ -300,6 +300,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       3.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       -0.95
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -649,6 +853,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       4.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       2.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       2.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       -0.15
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -1002,6 +1410,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       5.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       3.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       3.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       0.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -1351,6 +1963,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       6.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       4.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       4.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       1.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -1704,6 +2520,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       6.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       5.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       5.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       2.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -2053,6 +3073,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       7.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       3.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -2406,6 +3630,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       8.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       6.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       6.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       3.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -2755,6 +4183,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       9.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       7.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       7.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       4.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -3108,6 +4740,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       10.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       8.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       8.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       5.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -3457,6 +5293,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       10.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       9.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       9.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       6.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -3810,6 +5850,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       11.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       10
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       10
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       7.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -4159,6 +6403,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       12.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       10.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       10.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       7.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -4512,6 +6960,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       13.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       11.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       11.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       8.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -4861,6 +7513,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       14.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       12.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       12.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       9.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -5214,6 +8070,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       14.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       13.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       13.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       10.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -5563,6 +8623,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       15.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       14
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       14
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       11.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -5916,6 +9180,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       16.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       14.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       14.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       11.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -6265,6 +9733,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       17.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       15.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       15.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       12.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -6618,6 +10290,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       18.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       16.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       16.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       13.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -6967,6 +10843,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       18.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       17.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       17.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       14.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -7320,6 +11400,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       19.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       18
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       18
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       15.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -7669,6 +11953,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       20.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       18.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       18.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       15.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -8022,6 +12510,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       21.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       19.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       19.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       16.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -8371,6 +13063,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       22.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       20.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       20.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       17.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -8724,6 +13620,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       22.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       21.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       21.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       18.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -9073,6 +14173,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       23.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       22
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       22
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       19.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -9426,6 +14730,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       24.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       22.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       22.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       19.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -9775,6 +15283,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       25.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       23.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       23.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       20.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -10128,6 +15840,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       26.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       24.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       24.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       21.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -10477,6 +16393,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       26.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       25.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       25.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       22.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -10830,6 +16950,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       27.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       26
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       26
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       23.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -11179,6 +17503,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       28.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       26.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       26.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       23.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -11532,6 +18060,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       29.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       27.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       27.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       24.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -11881,6 +18613,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       30.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       28.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       28.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       25.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -12234,6 +19170,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       30.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       29.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       29.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       26.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -12583,6 +19723,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       31.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       30
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       30
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       27.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -12936,6 +20280,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       32.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       30.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       30.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       27.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -13285,6 +20833,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       33.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       31.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       31.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       28.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -13638,6 +21390,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       34.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       32.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       32.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       29.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -13987,6 +21943,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       34.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       33.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       33.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       30.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -14340,6 +22500,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       35.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       34
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       34
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       31.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -14689,6 +23053,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       36.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       34.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       34.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       31.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -15042,6 +23610,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       37.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       35.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       35.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       32.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -15391,6 +24163,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       38.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       36.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       36.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       33.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -15744,6 +24720,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       38.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       37.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       37.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       34.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -16093,6 +25273,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       39.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       38
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       38
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       35.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -16446,6 +25830,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       40.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       38.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       38.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       35.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -16795,6 +26383,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       41.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       39.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       39.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       36.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -17148,6 +26940,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       42.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       40.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       40.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       37.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -17497,6 +27493,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       42.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       41.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       41.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       38.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -17850,6 +28050,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       43.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       42
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       42
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       39.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -18199,6 +28603,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       44.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       42.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       42.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       39.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -18552,6 +29160,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       45.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       43.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       43.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       40.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -18901,6 +29713,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       46.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       44.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       44.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       41.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -19254,6 +30270,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       46.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       45.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       45.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       42.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -19603,6 +30823,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       47.75
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       46
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       46
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       43.05
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -19956,6 +31380,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       48.55
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       46.8
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       46.8
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       43.85
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -20305,6 +31933,210 @@
       900
      ],
      "range": 7
+    },
+    {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       49.35
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       47.6
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       47.6
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       44.65
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
     },
     {
      "name": "Chase",
@@ -20658,6 +32490,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       50.15
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       48.4
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       48.4
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       45.45
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -21009,6 +33045,210 @@
      "range": 7
     },
     {
+     "name": "Fisheye front",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       -0.342,
+       0.9397,
+       50.95
+      ],
+      [
+       -1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9397,
+       -0.342,
+       0.65
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye left",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       1,
+       0,
+       0,
+       49.2
+      ],
+      [
+       0,
+       -0.7071,
+       0.7071,
+       -0.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye right",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       -1,
+       0,
+       0,
+       49.2
+      ],
+      [
+       0,
+       0.7071,
+       -0.7071,
+       -2.75
+      ],
+      [
+       0,
+       -0.7071,
+       -0.7071,
+       1.05
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
+     "name": "Fisheye rear",
+     "group": "Fisheye cameras",
+     "convention": "opencv",
+     "pose": [
+      [
+       0,
+       0.4226,
+       -0.9063,
+       46.25
+      ],
+      [
+       1,
+       0,
+       0,
+       -1.75
+      ],
+      [
+       0,
+       -0.9063,
+       -0.4226,
+       0.9
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     "model": "fisheye",
+     "intrinsics": [
+      330,
+      330,
+      640,
+      483
+     ],
+     "distortion": [
+      0.05,
+      -0.012,
+      0.002,
+      0
+     ],
+     "resolution": [
+      1280,
+      966
+     ],
+     "circle": 195,
+     "range": 2.5,
+     "color": "#ff8a65"
+    },
+    {
      "name": "Chase",
      "group": "Viewpoints",
      "position": [
@@ -21071,6 +33311,10 @@
   "Lidar",
   "Radar",
   "Cameras",
+  {
+   "name": "Fisheye cameras",
+   "visible": false
+  },
   "Ego vehicle",
   "Cars",
   "Cyclists",
@@ -21151,6 +33395,11 @@
    {
     "label": "Cameras (what they see)",
     "color": "#ffd23f",
+    "shape": "line"
+   },
+   {
+    "label": "Fisheye cameras",
+    "color": "#ff8a65",
     "shape": "line"
    },
    {
